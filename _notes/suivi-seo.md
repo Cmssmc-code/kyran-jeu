@@ -10,6 +10,20 @@ Journal des titres (règle des 28 jours) : [`../docs/SUIVI-BLOG-SEO.md`](../docs
 
 ## Entrées
 
+### 2026-11-29 : run quotidien n° 36 (dimanche)
+
+**Verdict : Stable.**
+
+- **Contexte** : le passage de 00:33 s'était arrêté après le relevé des KPI (commit « wip » 08fd6e92 sur `claude/seo-geo-2026-11-29`). Ce run le reprend dans le worktree `wt-seo-2026-11-29` : `wt-routine-seo` est de nouveau sans dépôt (il ne contient que `.secrets/` et `reste-a-faire.json`, lu puis supprimé : « ouvrier sans IA en erreur, fais le passage comme d'habitude »).
+- **Google** (20 → 26/11, jours complets) : 97 clics (+70 %, contre 57), 2 958 impressions (+18 %). Les 27 et 28/11 sont provisoires (15 clics / 499 impressions et 5 clics / 257 impressions). Pages en baisse : `tarot-africain` (419 impressions contre 642, position 5,3 contre 7,0, 9 clics contre 10). `jeux-cartes-ados` passe de la position 19,5 à 11,0 depuis la FAQ de la PR #330 (mesure prévue le 02/12).
+- **Bing** : 76 à 78 pages dans l'index, 0 erreur d'exploration.
+- **Santé** (`seo-health.py --inspect 30 --psi`) : 0 noindex, 0 canonical faux, PageSpeed mobile accueil 96, 30 pages inspectées sur 30 indexées. Seule anomalie : `blog/jeux-cartes-adultes` a un titre de 66 caractères.
+- **Indexation** (`indexer.py run --site kyran`) : 78 URL au sitemap, 0 nouvelle ou modifiée, 20 inspectées par Google, 0 hors index, 0 page à demander, `a-pousser-kyran.md` vide. Rien à envoyer à Bing ni à Google.
+- **GEO** : dimanche, pas de mesure (jeudi). Dernière : 26/11.
+- **Action** : aucune page modifiée, et c'est voulu. Pistes de la rotation examinées : (1) positions 8 à 20 : « tarot africain en ligne » (section `#en-ligne` et FAQ en place), « jeu de carte à 4 » et ses 4 variantes, 52 impressions en tout (page avec réponse directe et 6 questions de FAQ, dont « Quel est le meilleur jeu de cartes à 4 joueurs ? »), « magilano wikipédia » (l'article `skyjo-magilano-chiffres-reference` existe et `jeux-comme-skyjo` y renvoie), « le jeu du paquet anniversaire » (8 impressions) ; (4) données structurées : aucune alerte ouverte, le correctif `license` de `/communaute.html` du 27/11 est en ligne. Le titre de `blog/jeux-cartes-adultes` (66 caractères) est verrouillé jusqu'au 07/12 par la règle des 28 jours (changé le 09/11) : réécriture à 60 caractères ou moins inscrite au backlog pour cette date.
+- **Vers le blog** : `sujets-kyran.md` réécrit, mêmes trois pistes à priorité basse, chiffres du jour.
+- **Doc partagé** : non mis à jour (lecture trop lourde pour une passe sans personne) ; le journal et la base du dépôt font foi.
+
 ### 2026-11-28 : run quotidien n° 35 (samedi)
 
 **Verdict : En progrès.**

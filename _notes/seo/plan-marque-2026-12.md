@@ -41,7 +41,7 @@ de place sur la page (deuxième lien du site, fiche de connaissances, extraits e
    indexés (`GetUrlInfo`).
 5. **llms.txt et llms-full.txt** : présents ; la première phrase dit déjà « jeu de cartes de plis » et itch.io
    figure dans « Présence externe ». Y ajouter les liens directs de la fiche Philibert et du compte TikTok
-   (avant le 08/12). Signaler à la directrice marketing que « 7 cartes de règles » (llms.txt) est à confirmer
+   (avant le 08/12). Signaler à la directrice marketing que « 4 cartes de règles » (llms.txt) est à confirmer
    par le game designer (écart connu avec la fiche Amazon).
 6. **Alertes** : toute alerte Search Console ou Bing traitée sous 48 h (PR, test des résultats enrichis,
    « Valider la correction »).

@@ -34,7 +34,7 @@ export const PRODUCT = {
   durationMinutes: 30,
   minAge: 8,
   // cgv.html art. 2, regle.html, _notes/memoire.md § 1.
-  contents: '36 cartes Nombre, 1 carte Mystique, 8 cartes Pouvoir, 30 cartes Vie et 7 cartes de règles en français',
+  contents: '36 cartes Nombre, 1 carte Mystique, 8 cartes Pouvoir, 30 cartes Vie et 4 cartes de règles en français',
   // cgv.html art. 2, commander.html (JSON-LD weight / width / height / depth).
   weight: { value: 205, unit: 'g' },
   dimensions: { length: 11.5, width: 8.5, height: 2.8, unit: 'cm', label: '11,5 × 8,5 × 2,8 cm' },

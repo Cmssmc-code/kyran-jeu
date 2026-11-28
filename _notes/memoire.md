@@ -16,7 +16,7 @@ Sources : `scripts/content/README.md` § « faits canoniques », `llms.txt`, `/r
 - **Sortie : 31 janvier 2026.** Date confirmée par l'éditeur ; le Ludochrono de Ludovox est paru le même jour. Ne jamais écrire « février 2026 » ni « 2024 ».
 - **Matériel :**
   - 36 cartes Nombre (1 à 36), 1 carte Mystique et 8 cartes Pouvoir, soit 45 cartes de jeu ;
-  - 30 cartes Vie (5 par joueur, de 1 à 5 étoiles) et **7 cartes de règles** ;
+  - 30 cartes Vie (5 par joueur, de 1 à 5 étoiles) et **4 cartes de règles** ;
   - cartes toilées, boîte rigide.
   - Ne jamais écrire « 55 cartes » : la mention a été retirée partout.
 - **Manche :** chacun annonce le nombre exact de plis qu'il va gagner. **La somme des paris ne peut jamais égaler le nombre de plis** : le dernier à parler ne peut pas « boucler ». Au moins un joueur se trompe donc à chaque manche.
@@ -31,7 +31,7 @@ Sources : `scripts/content/README.md` § « faits canoniques », `llms.txt`, `/r
   - La Mystique vaut 0 ou 37 au choix.
   - À 3 ou 4 joueurs : 4 Pouvoirs + la Mystique. À 5 ou 6 : toutes les cartes.
   - Variante d'initiation : sans Pouvoirs ni Mystique.
-- **Prix :** 9,99 € sur kyran-jeu.fr (`/commander.html`, Stripe Payment Link, port 2,99 € pour une boîte, grille dégressive depuis le 2026-11-20 dans js/tarifs.js (décision du propriétaire le 2026-10-13, comme Etsy ; page Stripe vérifiée le 2026-10-13 : total 12,98 € pour une boîte, pays FR BE LU MC CH, description « 45 cartes de jeu, 30 cartes Vie et 7 cartes de règles ») ; quantité modifiable sur la page Stripe, `?quantity=` est ignoré), 14,90 € sur Amazon.fr (ASIN B0G217LD87), 9,99 € + 2,99 € de port sur Etsy (boutique KyranJeu). `priceValidUntil` vaut 2026-12-31 dans le JSON-LD : **à renouveler avant cette date**.
+- **Prix :** 9,99 € sur kyran-jeu.fr (`/commander.html`, Stripe Payment Link, port 2,99 € pour une boîte, grille dégressive depuis le 2026-11-20 dans js/tarifs.js (décision du propriétaire le 2026-10-13, comme Etsy ; page Stripe vérifiée le 2026-10-13 : total 12,98 € pour une boîte, pays FR BE LU MC CH, description « 45 cartes de jeu, 30 cartes Vie et 4 cartes de règles ») ; quantité modifiable sur la page Stripe, `?quantity=` est ignoré), 14,90 € sur Amazon.fr (ASIN B0G217LD87), 9,99 € + 2,99 € de port sur Etsy (boutique KyranJeu). `priceValidUntil` vaut 2026-12-31 dans le JSON-LD : **à renouveler avant cette date**.
 - **Livraison :** France métropolitaine, Belgique, Luxembourg, Suisse, Monaco (seuls pays acceptés par la page Stripe). Retour sous 14 jours, frais de retour à la charge du vendeur (CGV art. 6, `FreeReturn`).
 - **Ton :** le site vouvoie ; le mini-jeu (`minijeu.html`, `dojo/`) tutoie, choix du propriétaire du 2026-10-13 : ne pas le changer.
 - **Héritage :** Tarot Africain / Whist 22 (pages `/tarot-africain.html`, `/whist-22.html`, `/tarot-africain-a-3-joueurs.html`).

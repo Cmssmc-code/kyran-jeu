@@ -96,7 +96,7 @@ Sources :
 Légende :
 
 > Dans la boîte : 36 cartes Nombre (de 1 à 36), 1 carte Mystique, 8 cartes Pouvoir, soit 45 cartes de jeu.
-> Plus 30 cartes Vie (5 par joueur) et 7 cartes de règles.
+> Plus 30 cartes Vie (5 par joueur) et 4 cartes de règles.
 > Cartes toilées, boîte rigide de 11,5 × 8,5 × 2,8 cm pour 205 g.
 >
 > #KYRAN #jeudecartes #jeudesociete #jeudevoyage #ideecadeau

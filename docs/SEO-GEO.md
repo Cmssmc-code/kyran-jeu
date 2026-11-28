@@ -107,7 +107,7 @@ Tranchés (2 octobre 2026) :
 
 | Sujet | Décision appliquée |
 |---|---|
-| Nombre de cartes | 36 Nombre + 1 Mystique + 8 Pouvoir (45 cartes de jeu) + 30 Vie + **7 cartes de règles** (confirmé par l'éditeur le 2 octobre 2026). « 55 cartes » retiré partout (site, CGV, flux Merchant, barre de stats). |
+| Nombre de cartes | 36 Nombre + 1 Mystique + 8 Pouvoir (45 cartes de jeu) + 30 Vie + **4 cartes de règles** (corrigé le 28 novembre 2026 d'après le fichier d'impression « KYRAN CARDS-63x88mm-DEF-FULL.pdf » : 4 cartes recto-verso ; l'ancien « 7 » du 2 octobre 2026 n'avait pas de preuve écrite). « 55 cartes » retiré partout (site, CGV, flux Merchant, barre de stats). |
 | Avis « Amélie » | Citation supprimée de l'accueil. Les citations de Toto et Patrick sont maintenant des extraits exacts de leurs avis. |
 | Retours | Retours gratuits confirmés : CGV (art. 6), page commander, FAQ et JSON-LD alignés (`FreeReturn`). |
 | Livraison | France métropolitaine, Belgique, Luxembourg, Suisse et Monaco : seuls pays acceptés par la page Stripe (vérifiée le 13/10/2026, `_notes/memoire.md` § 1). Corrigé le 20/10/2026 (la liste précédente, reprise d'un ancien flux Merchant, était fausse). |

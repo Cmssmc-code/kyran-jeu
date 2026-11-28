@@ -44,7 +44,7 @@ RÈGLES
 - Un seul message par site, aucune relance. Signature : « Corentin Sence, auteur de KYRAN — contact@kyran-jeu.fr ».
 - Faits, jamais d'autres : jeu de plis avec pari obligatoire et bluff ; 3 à 6 joueurs (pas à deux) ; dès 8 ans ;
   environ 30 minutes ; sorti le 31 janvier 2026 ; auteur et éditeur Corentin Sence ; illustrations Crea by Floh ;
-  36 cartes Nombre, 1 carte Mystique, 8 cartes Pouvoir (45 cartes de jeu), 30 cartes Vie, 7 cartes de règles.
+  36 cartes Nombre, 1 carte Mystique, 8 cartes Pouvoir (45 cartes de jeu), 30 cartes Vie, 4 cartes de règles.
   N'écris jamais « 55 cartes », « février 2026 », « sans élimination », « sans hasard », « jeu primé »,
   « Player Elimination ».
 - Textes prêts à coller : https://github.com/Cmssmc-code/kyran-jeu/blob/main/_notes/outreach/textes-fiches.md

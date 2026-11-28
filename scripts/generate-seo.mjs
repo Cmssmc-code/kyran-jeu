@@ -122,7 +122,7 @@ function buildLlmsTxt() {
 - Joueurs : 3 à 6 (3, 4, 5 ou 6 joueurs ; ne se joue pas à deux)
 - Durée d'une partie : environ 30 minutes
 - Âge : dès 8 ans
-- Matériel : 45 cartes de jeu (36 cartes Nombre de 1 à 36, 1 carte Mystique, 8 cartes Pouvoir), 30 cartes Vie et 7 cartes de règles ; cartes vernies toilées, boîte rigide
+- Matériel : 45 cartes de jeu (36 cartes Nombre de 1 à 36, 1 carte Mystique, 8 cartes Pouvoir), 30 cartes Vie et 4 cartes de règles ; cartes vernies toilées, boîte rigide
 - Auteur et éditeur : Corentin Sence (France) — présentation : ${SITE}/a-propos.html
 - Illustrations : Crea by Floh
 - Édition actuelle : 2026 (sortie le 31 janvier 2026)
@@ -230,7 +230,7 @@ KYRAN est un jeu de plis et de paris pour 3 à 6 joueurs. À chaque manche, les 
 - 8 cartes Pouvoir (4 pouvoirs en double exemplaire : 4/27, 11/23, 9/20, 3/34)
 - 1 carte Mystique (0 ou 37)
 - 30 cartes Vie (5 cartes par joueur, numérotées de 1 à 5 étoiles)
-- 7 cartes de règles
+- 4 cartes de règles
 - À 3 ou 4 joueurs : une seule carte de chaque pouvoir (Clairvoyance 11, Sceau 27, Bénédiction 20, Voile 3) et la carte Mystique.
 - À 5 ou 6 joueurs : toutes les cartes Pouvoir et la carte Mystique.
 
@@ -252,7 +252,7 @@ Chaque joueur place une carte sur son front, visible des autres et cachée de lu
 - Où acheter ? ${PRODUCT.price.label} sur ${SITE}/commander.html, ${PRODUCT.amazon.price} sur Amazon.fr, ou sur Etsy (boutique KyranJeu).
 - Dans quels pays est-il livré ? France métropolitaine, Belgique, Luxembourg, Suisse et Monaco ; hors de France, le port est calculé selon l'adresse et affiché avant le paiement.
 - Se joue-t-il à deux ? Non, KYRAN se joue de 3 à 6 joueurs.
-- Que contient la boîte ? 45 cartes de jeu (36 cartes Nombre, 8 cartes Pouvoir, 1 carte Mystique), 30 cartes Vie et 7 cartes de règles, dans une boîte rigide de ${PRODUCT.dimensions.label} (${PRODUCT.weight.value} g).
+- Que contient la boîte ? 45 cartes de jeu (36 cartes Nombre, 8 cartes Pouvoir, 1 carte Mystique), 30 cartes Vie et 4 cartes de règles, dans une boîte rigide de ${PRODUCT.dimensions.label} (${PRODUCT.weight.value} g).
 - Quand est-il sorti ? Le 31 janvier 2026.
 - Quel jeu de cartes consiste à parier le nombre exact de plis ? C'est le principe des jeux de plis à annonce : l'Ascenseur (Oh Hell!), Wizard, le Tarot Africain (Whist 22) et KYRAN. Comparatif : ${SITE}/blog/jeux-plis-comparatif.html
 - Quel est l'autre nom du Tarot Africain ? Whist 22 ; c'est le même jeu, joué avec 22 cartes du tarot : ${SITE}/whist-22.html

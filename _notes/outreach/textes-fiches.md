@@ -44,7 +44,7 @@ couvre que les fiches et les demandes de **correction** ou d'**ajout de lien**.
 >
 > Huit cartes Pouvoir (quatre pouvoirs, chacun en deux valeurs) changent un pli : Sceau du Destin (27 et 4), Clairvoyance Antique (11 et 23), Bénédiction des Ancêtres (20 et 9) et Voile du Néant (3 et 34). La carte Mystique vaut 0 ou 37. À 3 ou 4 joueurs, on garde 4 cartes Pouvoir et la Mystique ; à 5 ou 6, toutes les cartes. Une variante d'initiation se joue sans Pouvoirs ni Mystique.
 >
-> Contenu : 36 cartes Nombre (1 à 36), 1 carte Mystique et 8 cartes Pouvoir (45 cartes de jeu), 30 cartes Vie (5 par joueur, de 1 à 5 étoiles) et 7 cartes de règles. Cartes toilées, boîte rigide de 11,5 × 8,5 × 2,8 cm.
+> Contenu : 36 cartes Nombre (1 à 36), 1 carte Mystique et 8 cartes Pouvoir (45 cartes de jeu), 30 cartes Vie (5 par joueur, de 1 à 5 étoiles) et 4 cartes de règles. Cartes toilées, boîte rigide de 11,5 × 8,5 × 2,8 cm.
 >
 > Site officiel, règles et vidéo : https://kyran-jeu.fr/ — règles en PDF (une page) : https://kyran-jeu.fr/regle-kyran.pdf
 
@@ -60,7 +60,7 @@ couvre que les fiches et les demandes de **correction** ou d'**ajout de lien**.
 | Âge | dès 8 ans |
 | Durée | environ 30 minutes |
 | Langue | français |
-| Matériel | 45 cartes de jeu (36 Nombre, 1 Mystique, 8 Pouvoir), 30 cartes Vie, 7 cartes de règles |
+| Matériel | 45 cartes de jeu (36 Nombre, 1 Mystique, 8 Pouvoir), 30 cartes Vie, 4 cartes de règles |
 | Boîte | rigide, 11,5 × 8,5 × 2,8 cm, 205 g |
 | EAN | 3770040368015 |
 | Mécaniques | plis, pari / annonce exacte, bluff |
@@ -157,7 +157,7 @@ Où : formulaire https://www.lokidia-games.fr/contact (« on répond généralem
 > - jeu de plis avec pari obligatoire et bluff : chacun annonce le nombre exact de plis qu'il va gagner, et la somme des paris ne peut jamais égaler le nombre de plis ;
 > - 3 à 6 joueurs (il ne se joue pas à deux), dès 8 ans, environ 30 minutes ;
 > - sorti le 31 janvier 2026 ; auteur et éditeur : Corentin Sence ; illustrations : Crea by Floh ;
-> - 45 cartes de jeu, 30 cartes Vie et 7 cartes de règles.
+> - 45 cartes de jeu, 30 cartes Vie et 4 cartes de règles.
 >
 > Sources : le site officiel https://kyran-jeu.fr/ (règles : https://kyran-jeu.fr/regle.html), la fiche BoardGameGeek https://boardgamegeek.com/boardgame/480678/kyran et la fiche Tric Trac https://trictrac.net/jeu-de-societe/kyran.
 >
@@ -268,7 +268,7 @@ Où : https://www.myludo.fr/#!/game/kyran-95533 → « Proposer une modification
 > Bonjour, je suis l'auteur et éditeur de Kyran. Quelques corrections pour la fiche 95533 :
 > - année : 2026 (sortie le 31 janvier 2026), et non 2025 ;
 > - illustrations : Crea by Floh ; éditeur : Kyran (auto-édition, Corentin Sence) ;
-> - contenu : 36 cartes Nombre, 1 carte Mystique, 8 cartes Pouvoir, 30 cartes Vie et 7 cartes de règles ;
+> - contenu : 36 cartes Nombre, 1 carte Mystique, 8 cartes Pouvoir, 30 cartes Vie et 4 cartes de règles ;
 > - prix : 9,99 € sur le site de l'éditeur https://kyran-jeu.fr/ (14,90 € sur Amazon.fr) ; le 16,99 € affiché ne correspond à aucun prix de vente ;
 > - description : [coller la description longue FR] ;
 > - site officiel : https://kyran-jeu.fr/ ; règles en PDF : https://kyran-jeu.fr/regle-kyran.pdf.

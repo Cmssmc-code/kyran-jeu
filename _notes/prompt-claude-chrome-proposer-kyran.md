@@ -30,7 +30,7 @@ Illustrations : Crea by Floh. Édition française, 2026.
 Matériel (cartes toilées, boîte rigide) :
 - 36 cartes Nombre (de 1 à 36), 1 carte Mystique, 8 cartes Pouvoir : 45 cartes de jeu ;
 - 30 cartes Vie (5 par joueur) ;
-- 7 cartes de règles.
+- 4 cartes de règles.
 
 Comment on joue :
 1. On distribue les cartes. À chaque manche, chaque joueur annonce à voix haute le nombre EXACT de plis

@@ -123,7 +123,7 @@ export default {
       type: `Plis et paris`,
       pick: `Pour trois à six joueurs, avec de la place dans le coffre`,
       paragraphs: [
-        `KYRAN n’est pas un jeu de poche : plus de quatre-vingts cartes (36 cartes Nombre, une Mystique, 8 Pouvoir, 30 Vie et 7 cartes de règles) dans une boîte rigide. Il convient donc davantage à un séjour en gîte ou en location qu’à une randonnée. Prévoyez une table pour trois à six joueurs, une demi-heure par partie, et un âge minimum de huit ans.`,
+        `KYRAN n’est pas un jeu de poche : environ quatre-vingts cartes (36 cartes Nombre, une Mystique, 8 Pouvoir, 30 Vie et 4 cartes de règles) dans une boîte rigide. Il convient donc davantage à un séjour en gîte ou en location qu’à une randonnée. Prévoyez une table pour trois à six joueurs, une demi-heure par partie, et un âge minimum de huit ans.`,
         `Son intérêt en vacances : l’apprentissage se fait avant le départ, grâce à l’<a class="text-link" href="/minijeu.html">Initiation gratuite</a> ou à la vidéo de cinq minutes sur la <a class="text-link" href="/video-regles.html">page vidéo des règles de KYRAN</a>, puis la tablée découvre le principe en une manche : parier le nombre exact de plis avant de jouer. KYRAN ne se joue pas à deux : pour un duo en voyage, Love Letter ou The Mind sont mieux adaptés. La boîte coûte 9,99 € sur le site.`
       ]
     }
@@ -156,7 +156,7 @@ export default {
     },
     {
       q: `Peut-on jouer à KYRAN en vacances ?`,
-      a: `Oui, de trois à six joueurs, en une demi-heure environ. La boîte contient plus de quatre-vingts cartes : c’est un jeu de gîte plutôt que de poche. L’Initiation gratuite sur le site permet d’apprendre les paris avant le départ.`
+      a: `Oui, de trois à six joueurs, en une demi-heure environ. La boîte contient environ quatre-vingts cartes : c’est un jeu de gîte plutôt que de poche. L’Initiation gratuite sur le site permet d’apprendre les paris avant le départ.`
     }
   ],
   related: [`cadeau-anniversaire`, `jeux-30-minutes`, `jeux-duo-couples`]

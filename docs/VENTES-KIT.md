@@ -15,7 +15,7 @@ Image à associer : la manche finale, chacun la carte sur le front.
 Tableau de bord Stripe → Catalogue de produits → KYRAN — Jeu de cartes → Modifier la description.
 
 > Jeu de cartes de plis et de paris pour 3 à 6 joueurs, dès 8 ans, environ 30 minutes.
-> 45 cartes de jeu toilées, 30 cartes Vie, 7 cartes de règles, boîte rigide.
+> 45 cartes de jeu toilées, 30 cartes Vie, 4 cartes de règles, boîte rigide.
 
 Points à vérifier dans le même écran :
 

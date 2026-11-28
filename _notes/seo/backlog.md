@@ -8,6 +8,7 @@
 
 | Prio | Sujet | Constat (preuve) | Action proposée | Ajouté le |
 |---|---|---|---|---|
+| P2 | Titre de `blog/jeux-cartes-adultes` trop long (66 caractères, coupé dans les résultats) | `seo-health.py` du 29/11 ; titre changé le 09/11, verrouillé par la règle des 28 jours | le 07/12 : ramener `metaTitle` à 60 caractères ou moins en gardant « jeu de cartes pour adultes » et le nombre de jeux, noter la date dans `docs/SUIVI-BLOG-SEO.md` | 2026-11-29 |
 | P2 | Mesurer FAQ « jeu de société coopératif » de `blog/jeux-comme-codenames` | « meilleur jeu de société coopératif comme codenames ? » 46 impressions, position 6,5, 0 clic (GSC 28/10 → 24/11) | mesurer le 03/12 et le 15/12 ; si 0 clic à position < 7, revoir la description à partir du 15/12 | 2026-11-26 |
 | P2 | `tarot-africain` : CTR en chute sur « tarot africain règle » | 1 387 impressions, 2 clics, position 6,0 (28/10 → 24/11) contre 234 / 7 (12/10 → 08/11) | vérifier la page de résultats (réponse IA ou extrait) ; description verrouillée jusqu'au 08/12, puis réécrire titre et description autour de la réponse que les moteurs affichent | 2026-11-26 |
 | P2 | Mesurer FAQ « jeu de société » de `blog/jeux-cartes-ados` (PR #330) et FAQ « jeu de trahison » de `jeux-bluff-pari` (PR #321) | « jeu de société ados » 20 impressions, position 44,8 (GSC 27/10 → 23/11) ; « jeu de trahison » 16 impressions, position 17,0 | mesurer `jeux-cartes-ados` le 02/12 et `jeux-bluff-pari` le 01/12 et le 22/12 ; si rien ne bouge, passer à « jeu de plis moderne » (voir `sujets-kyran.md`) | 2026-11-25 |

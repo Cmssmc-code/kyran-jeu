@@ -10,6 +10,23 @@ Journal des titres (règle des 28 jours) : [`../docs/SUIVI-BLOG-SEO.md`](../docs
 
 ## Entrées
 
+### 2026-11-30 : run quotidien n° 37 (lundi)
+
+**Verdict : En progrès.**
+
+- **Contexte** : `wt-routine-seo` est toujours sans dépôt ; le run travaille dans `wt-seo-2026-11-30` (worktree de `kyran-site`, branche `claude/seo-geo-2026-11-30`). Le build des fichiers générés est fait par le workflow `build-commit.yml`, pas sur le PC.
+- **Google** (28 j au 29/11, dernier jour provisoire) : 254 clics, 10 048 impressions, CTR 2,53 %, position 8,7. Sur 7 jours (23 → 29/11) : 69 clics (-24 %, dimanche provisoire), 2 911 impressions (+9 %). Audit Opus, 28 j au 28/11 contre les 28 précédents : 257 clics contre 175, 10 019 impressions contre 8 072.
+- **Bing** (7 j au 27/11) : 9 clics (+12 %), 375 impressions (+45 %) ; 76 pages dans l'index.
+- **Santé** (`seo-health.py --inspect 30 --psi`) : 0 noindex, 0 canonical faux, PageSpeed mobile accueil 96, 30 pages inspectées sur 30 indexées. Seule anomalie : titre de 66 caractères de `blog/jeux-cartes-adultes` (verrouillé jusqu'au 07/12).
+- **Indexation** (`indexer.py run --site kyran`) : 78 URL au sitemap, 0 nouvelle ou modifiée, 20 inspectées, 0 hors index, rien à demander ni à envoyer à Bing.
+- **GEO** : lundi, pas de mesure (jeudi). Dernière : 26/11.
+- **Audit hebdomadaire** (sous-agent Opus) : [`seo/audit-hebdo-2026-11-30.md`](seo/audit-hebdo-2026-11-30.md). Constat principal : 10 pages modifiées en novembre n'ont pas été réexplorées par Google depuis octobre, donc plusieurs mesures en cours (FAQ #330 et #321, titre du 09/11) ne mesurent rien tant qu'elles ne le sont pas.
+- **Actions (source de changement : position 21 à 40 et audit, pas les requêtes 8 à 20 déjà couvertes)** : (1) `jeux-cartes-4-joueurs` : section « Jeux de cartes classiques à 4 joueurs » (tableau paquet 32, 52, 54 cartes, source regles-du-jeu.net relue le 30/11, requêtes « jeux de cartes a 4 » position 30 à 33) ; (2) maillage : 3 liens vers `jeux-comme-skull-king`, 1 vers `jeux-comme-dixit`, 2 vers `jeux-comme-skyjo#skyjo-cartes-classiques`. Aucun titre ni description touché.
+- **Non fait** : action 1 de l'audit (réexploration des 10 pages) : l'indexeur n'en a demandé aucune (0 hors index) et la mission interdit toute autre soumission ; ajoutée au backlog. Liens Exploding Kittens et Dixit restants : pas de mention naturelle trouvée.
+- **Vers le blog** : `sujets-kyran.md` réécrit (2 pistes à priorité basse, chiffres du jour).
+- **Doc partagé** : non mis à jour (lecture trop lourde pour une passe sans personne) ; le journal et la base du dépôt font foi.
+- **Réévaluation** : `jeux-cartes-4-joueurs` : mesurer les requêtes « jeux de cartes a 4 », « jeu de carte a 4 » le 14/12 (J+14) et le 28/12 (J+28).
+
 ### 2026-11-29 : run quotidien n° 36 (dimanche)
 
 **Verdict : Stable.**

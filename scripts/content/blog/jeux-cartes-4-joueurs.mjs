@@ -108,8 +108,21 @@ export default {
       pick: 'Pour une tablée mêlant adultes et enfants, sans trop réfléchir',
       paragraphs: [
         `À quatre, Skyjo distribue douze cartes face cachée à chacun, en grille de trois rangées de quatre, parmi un paquet de 150 cartes allant de -2 à 12. On cherche le total le plus bas. Trois cartes identiques dans une colonne s'annulent, ce qui donne tout son intérêt au choix entre piocher et prendre la défausse.`,
-        `La part de chance est élevée et les décisions se limitent à garder ou échanger, ce qui en fait un jeu idéal pour mêler enfants dès 8 ans et adultes. Il convient mal à ceux qui veulent un affrontement tactique. Le joueur qui retourne sa dernière carte met fin à la manche, mais voit son score doublé s'il n'a pas le total le plus bas : un petit piège qui mérite d'être connu avant la première partie.`
+        `La part de chance est élevée et les décisions se limitent à garder ou échanger, ce qui en fait un jeu idéal pour mêler enfants dès 8 ans et adultes. Il convient mal à ceux qui veulent un affrontement tactique. Le joueur qui retourne sa dernière carte met fin à la manche, mais voit son score doublé s'il n'a pas le total le plus bas : un petit piège qui mérite d'être connu avant la première partie. Sans le jeu d'origine, il existe une <a class="text-link" href="/blog/jeux-comme-skyjo.html#skyjo-cartes-classiques">adaptation de Skyjo avec un jeu de cartes classique</a>.`
       ]
+    }
+  ],
+  extraSections: [
+    {
+      id: 'classiques-a-4',
+      heading: 'Jeux de cartes classiques à 4 joueurs : que sortir avec un jeu de 32, 52 ou 54 cartes ?',
+      html: `<p>Sans jeu spécial, un simple paquet suffit à quatre. Selon la sélection de <a class="text-link" href="https://www.regles-du-jeu.net/les-meilleurs-jeux-de-cartes-a-4/" rel="noopener">regles-du-jeu.net</a>, mise à jour le 26 novembre 2026 et relue le 30 novembre, le paquet de 32 cartes est celui des classiques français en équipes de deux (Belote, Coinche, Manille), le paquet de 52 cartes celui du Bridge, du Whist, du Spades, du Hearts et du Rami, et les jokers du paquet de 54 cartes servent surtout au Rami.</p><div class="compare-table-wrap">
+<table class="compare-table">
+<caption>Jeux de cartes classiques jouables à quatre, avec le paquet nécessaire</caption>
+<thead><tr><th scope="col">Jeu</th><th scope="col">Paquet</th><th scope="col">À quatre</th><th scope="col">Principe</th></tr></thead>
+<tbody><tr><th scope="row">Belote</th><td>32 cartes</td><td>deux équipes de deux</td><td>remporter le maximum de plis pour accumuler des points</td></tr><tr><th scope="row">Coinche (Belote contrée)</th><td>32 cartes</td><td>comme la Belote</td><td>ajouter des annonces et des enchères à la Belote</td></tr><tr><th scope="row">Manille</th><td>32 cartes</td><td>deux équipes de deux</td><td>remporter des plis, la partie se jouant généralement en 1000 points</td></tr><tr><th scope="row">Bridge</th><td>52 cartes</td><td>deux équipes de deux</td><td>remporter des enchères, puis des plis</td></tr><tr><th scope="row">Whist</th><td>52 cartes</td><td>partenaires</td><td>version plus simple du Bridge : partenariats, annonces, plis</td></tr><tr><th scope="row">Spades</th><td>52 cartes</td><td>deux équipes de deux</td><td>annoncer le nombre de plis, avec les piques comme atout fixe</td></tr><tr><th scope="row">Hearts</th><td>52 cartes</td><td>chacun pour soi</td><td>éviter les cœurs et la dame de pique pour marquer le moins de points</td></tr><tr><th scope="row">Rami</th><td>52 ou 54 cartes (jokers)</td><td>se joue très bien à quatre</td><td>former des combinaisons et se débarrasser de ses cartes le plus vite possible</td></tr></tbody>
+</table>
+</div><p>La plupart de ces classiques se jouent en équipes de deux : à quatre, on choisit donc d'abord entre partenaires et chacun pour soi. Pour les jeux de plis plus récents, avec annonce du nombre de plis, voir <strong>Wizard</strong> et <strong>KYRAN</strong> ci-dessus.</p>`
     }
   ],
   verdict: {

@@ -126,7 +126,7 @@ export default {
   ],
   "verdict": {
     "heading": "Quel cadeau pour quelle personne",
-    "html": "<p>Pour des enfants ou une famille : Trio ou Flip 7. Pour un couple : Hanabi, ou The Mind pour jouer sans parler. Pour une grande bande : Skull King. Pour des amis qui aiment annoncer un score et se tromper de peu : KYRAN. Pour un joueur aguerri qui a déjà beaucoup de jeux : Faraway. Dans le doute, choisissez toujours le jeu dont le nombre de joueurs correspond à la table de la personne.</p>"
+    "html": "<p>Pour des enfants ou une famille : Trio ou Flip 7. Pour un couple : Hanabi, ou The Mind pour jouer sans parler. Pour une grande bande : Skull King (voir aussi les <a class=\"text-link\" href=\"/blog/jeux-comme-skull-king.html\">jeux comme Skull King</a> si vous le connaissez déjà). Pour des amis qui aiment annoncer un score et se tromper de peu : KYRAN. Pour un joueur aguerri qui a déjà beaucoup de jeux : Faraway. Dans le doute, choisissez toujours le jeu dont le nombre de joueurs correspond à la table de la personne.</p>"
   },
   "conclusion": "<p>Un jeu de cartes réussi en cadeau est celui qui sera réellement sorti de la boîte le soir de Noël. Vérifiez donc le nombre de joueurs, l’âge minimum et le prix du jour avant de commander. Pour comparer d’autres jeux sans quitter le sujet, voyez notre dossier sur les <a class=\"text-link\" href=\"/blog/cadeau-noel.html\">cadeaux de Noël</a>, ou notre sélection de <a class=\"text-link\" href=\"/blog/cadeau-moins-de-10-euros.html\">cadeaux à moins de 10 euros</a>. Prix relevés le 26 novembre 2026.</p>",
   "faq": [

@@ -888,6 +888,8 @@ if (typeof document !== 'undefined') whenParsed(initVideoFacades);
 // qu'aux statistiques.
 const FESTIVAL_KEY = 'kyranFestival';
 const COMMANDE_API = 'https://kyran-webhook-production.up.railway.app/api/commande';
+// Attente maximale de /api/commande avant de basculer sur le lien de paiement Stripe de repli.
+const COMMANDE_DELAI_MS = 8000;
 
 // Source d'arrivée (ref, utm_*) : gardée au premier passage sur le site, en sessionStorage, pour
 // survivre de page en page jusqu'au panneau d'achat ; le serveur la valide et la garde avec la commande.
@@ -1059,16 +1061,31 @@ function initPurchaseChoice() {
     payer.textContent = 'Ouverture du paiement…';
     const ref = new URLSearchParams(location.search).get('ref') || (festival === '1' ? 'festival' : '');
     const repli = livraisonHref;
+    // Serveur lent ou réseau mobile figé : sans réponse après COMMANDE_DELAI_MS, on part sur le lien
+    // Stripe de repli plutôt que de laisser l'acheteur bloqué sur « Ouverture du paiement… ».
+    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    let parti = false;
+    const minuteur = setTimeout(function () {
+      if (ctrl) ctrl.abort();
+      aller(repli);
+    }, COMMANDE_DELAI_MS);
+    function aller(url) {
+      if (parti) return;
+      parti = true;
+      clearTimeout(minuteur);
+      location.href = url;
+    }
     fetch(COMMANDE_API, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ mode: m, quantite: q, ref: ref, source: sourceCommande() })
+      body: JSON.stringify({ mode: m, quantite: q, ref: ref, source: sourceCommande() }),
+      signal: ctrl ? ctrl.signal : undefined
     }).then(function (res) {
       return res.ok ? res.json() : null;
     }).then(function (data) {
-      location.href = data && typeof data.url === 'string' && /^https:\/\/(checkout|buy)\.stripe\.com\//.test(data.url) ? data.url : repli;
+      aller(data && typeof data.url === 'string' && /^https:\/\/(checkout|buy)\.stripe\.com\//.test(data.url) ? data.url : repli);
     }).catch(function () {
-      location.href = repli;
+      aller(repli);
     });
   });
 

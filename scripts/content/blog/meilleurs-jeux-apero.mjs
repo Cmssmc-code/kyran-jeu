@@ -115,7 +115,7 @@ export default {
       pick: 'Tablées de 2 à 5 qui veulent une partie de quinze minutes',
       paragraphs: [
         `Exploding Kittens se joue avec une pioche et rien d’autre sur la table : à son tour, on pioche, et celui qui retourne un chaton explosif saute, sauf s’il détient une carte de désamorçage. D’autres cartes servent à se défendre, à faire piocher les voisins ou à regarder les cartes à venir, et le dernier joueur encore en jeu gagne. Cette règle se dit en une phrase, ce qui compte à l’apéro, et la table se regarde plus qu’elle ne regarde ses cartes.`,
-        `Le défaut est l’élimination : le premier à exploser attend la fin de la partie, mais à environ quinze minutes, il rejoint la suivante. La boîte de base se joue de 2 à 5, dès 7 ans ; pour une tablée plus large, Philibert référence une Édition Festive annoncée de 2 à 10 joueurs, plus chère (28,95 € contre 18,95 € pour le jeu de base, relevé le 19 octobre 2026). L’humour de chats et d’explosions est caricatural : il convient à un groupe détendu, moins à un afterwork très formel.`
+        `Le défaut est l’élimination : le premier à exploser attend la fin de la partie, mais à environ quinze minutes, il rejoint la suivante. La boîte de base se joue de 2 à 5, dès 7 ans ; pour une tablée plus large, Philibert référence une Édition Festive annoncée de 2 à 10 joueurs, plus chère (28,95 € contre 18,95 € pour le jeu de base, relevé le 19 octobre 2026). L’humour de chats et d’explosions est caricatural : il convient à un groupe détendu, moins à un afterwork très formel. Pour d’autres jeux du même genre, voyez les <a class="text-link" href="/blog/jeux-comme-exploding-kittens.html">jeux comme Exploding Kittens</a>.`
       ]
     },
     {

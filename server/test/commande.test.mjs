@@ -88,12 +88,12 @@ before(async () => {
       res.end(JSON.stringify({ id: 'cs_test_faux', url: 'https://checkout.stripe.com/c/pay/cs_test_faux' }));
     });
   });
-  await new Promise(r => fauxStripe.listen(39894, '127.0.0.1', r));
+  await new Promise(r => fauxStripe.listen(39896, '127.0.0.1', r));
   await new Promise((resolve, reject) => {
     child = spawn(process.execPath, [SERVER], {
       env: {
         PATH: process.env.PATH, PORT: '39893', STRIPE_WEBHOOK_SECRET: WHSEC, ADMIN_NOTIFICATION_EMAILS: 'admin@kyran-jeu.fr',
-        STRIPE_SECRET_KEY: 'rk_test_faux', STRIPE_API_BASE: 'http://127.0.0.1:39894'
+        STRIPE_SECRET_KEY: 'rk_test_faux', STRIPE_API_BASE: 'http://127.0.0.1:39896'
       },
       stdio: ['ignore', 'pipe', 'pipe']
     });

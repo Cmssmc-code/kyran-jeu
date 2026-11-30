@@ -439,3 +439,15 @@
   max-width: 400px;
   height: auto;
 }
+
+/* Page Pros : photos du jeu côte à côte */
+.pros-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.pros-photos img {
+  width: 100%;
+  height: auto;
+}

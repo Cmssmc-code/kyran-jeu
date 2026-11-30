@@ -46,6 +46,7 @@ const ACTIVE_BY_PATH = {
   'index.html': 'home',
   'commander.html': 'order',
   'ou-acheter.html': 'order',
+  'pros.html': 'order',
   'idee-cadeau.html': 'discover',
   'merci.html': 'order',
   'regle.html': 'rules',
@@ -99,7 +100,8 @@ const DISCOVER_ITEMS = [
   { href: '/blog/jeux-plis-comparatif.html', title: 'Jeux de plis', desc: 'KYRAN vs Wizard, Oh Hell…' },
   { href: '/communaute.html', title: 'Communauté', desc: 'Vos parties en photos et vidéos' },
   { menu: true, href: '/a-propos.html', title: 'À propos', desc: 'L\'auteur et notre méthode' },
-  { href: '/dossier-presse.html', title: 'Presse', desc: 'Communiqué, visuels et contact' }
+  { href: '/dossier-presse.html', title: 'Presse', desc: 'Communiqué, visuels et contact' },
+  { href: '/pros.html', title: 'Pros', desc: 'Boutiques, bars, CSE : prix en quantité' }
 ];
 
 const FALLBACK_FOOTER_BLOG_ITEMS = [

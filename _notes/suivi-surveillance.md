@@ -6,6 +6,25 @@ Historique de l'ancienne routine santé (jusqu'au 2026-10-21) : [`suivi-sante.md
 
 ---
 
+## 2026-11-30 — passage planifié (04:07 UTC)
+
+État : 🟠 synchronisation Instagram · 🟢 site et paiement · 🟢 serveur et incidents · 🟢 workflows et code. Pas de
+passage le 29/11 (consigne arrivée avec celle du 30/11) : 48 h couvertes. Rapport e-mail **envoyé** (jeton Instagram).
+Rapport complet : [`docs/rapports/surveillance/2026-11-30.md`](../docs/rapports/surveillance/2026-11-30.md).
+
+| Domaine | État | Constat (preuve) |
+|---|---|---|
+| CI `main` | réparé | rouge le 29/11 : port 39894 partagé par deux fichiers de test → 39896 et garde-fou (PR #386) |
+| Instagram | bloqué | jeton invalidé (OAuthException 190) depuis le 29/11 ; à renouveler par le propriétaire |
+| Liens d'achat | OK | Amazon.fr/.es `casse` vus du cloud : faux signal (retrait à tort du 28/11, remis par #379) → rien retiré |
+| Achat | OK | Stripe : 9,99 € + 2,99 € = 12,98 € |
+| Site | OK | 76 URL × 1280/390 px sans erreur ; 549 liens |
+| Serveur | OK | v1.13.0 ; 0 × 5xx en 48 h ; aucune vente |
+| Incidents | 0 | aucun en attente |
+| Versions | 1 mise à jour | wrangler 4.169.1, `compatibility_date` 2026-11-30 |
+
+Point ouvert : jeton Instagram.
+
 ## 2026-11-28 — passage planifié (04:07 UTC)
 
 État : 🟠 ventes externes · 🟢 site et paiement · 🟢 serveur et incidents · 🟢 workflows, code et veille. Rapport

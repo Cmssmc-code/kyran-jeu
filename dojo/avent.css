@@ -506,7 +506,7 @@ details.av-regles p { margin: 0; }
   border-radius: 10px;
   font: inherit;
 }
-.av-concours-accord { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.92rem; }
+.av-concours-accord { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.92rem; text-align: left; }
 .av-concours-accord input { margin-top: 0.2rem; width: 20px; height: 20px; flex: 0 0 auto; }
 .av-piege { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
 .av-concours-compteur { margin: 0 0 0.6rem; font-weight: 700; font-size: 1.1rem; }

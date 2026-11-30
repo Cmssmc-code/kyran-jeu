@@ -12,8 +12,13 @@ import { fileURLToPath } from 'node:url';
 import { DEFIS, DEFIS_ECARTES, DEFI_ESSAI, defiDuJour } from '../../dojo/avent-defis.js';
 import {
   joursOuverts, caseOuverte, joursAvantOuverture, dateParis, caseAuDepart,
-  compteARebours, lienDuDefi, texteDePartage, LIEN_ACHAT, REF_ACHAT
+  compteARebours, lienDuDefi, texteDePartage, LIEN_ACHAT, REF_ACHAT,
+  medaille, score, serie, grilleDePartage, bilanDePartage, LIEN_NU
 } from '../../dojo/avent.js';
+import { rejouer } from '../../dojo/avent-jeu.js';
+import { DEROULES } from '../../dojo/avent-deroules.js';
+import { INDICES } from '../../dojo/avent-indices.js';
+import { genererDeroules, genererIndices } from '../avent-deroules.mjs';
 import { validerDonne, resoudre } from '../lib/avent-solver.mjs';
 import { lireDefisMd } from '../lib/avent-md.mjs';
 
@@ -88,10 +93,53 @@ test('Avent : partage et lien d’achat', () => {
   assert.match(texteDePartage(3, true), /3 décembre/);
 });
 
+test('Avent : la partie animée redonne la réponse de chaque défi', () => {
+  for (const defi of [DEFI_ESSAI, ...DEFIS]) {
+    const ligne = DEROULES[defi.jour];
+    assert.ok(ligne && ligne.length, `jour ${defi.jour} : déroulé absent (node scripts/avent-deroules.mjs)`);
+    const r = rejouer(defi, ligne);
+    assert.equal(r.plis.length, defi.cartes, `jour ${defi.jour} : ${r.plis.length} plis joués`);
+    assert.equal(r.plisToi, defi.reponse, `jour ${defi.jour} : la partie animée donne ${r.plisToi}`);
+  }
+});
+
+test('Avent : déroulés et indices à jour (node scripts/avent-deroules.mjs)', () => {
+  const lf = t => t.replace(/\r\n/g, '\n');
+  assert.equal(lf(lire('dojo/avent-deroules.js')), genererDeroules());
+  assert.equal(lf(lire('dojo/avent-indices.js')), genererIndices());
+  for (const defi of [DEFI_ESSAI, ...DEFIS]) {
+    const t = INDICES[defi.jour];
+    assert.ok(t && t.length > 15, `jour ${defi.jour} : indice manquant`);
+    assert.doesNotMatch(t, new RegExp('\\b' + defi.reponse + ' plis?\\b'), `jour ${defi.jour} : l’indice donne la réponse`);
+  }
+});
+
+test('Avent : score, série, médailles et grille de partage', () => {
+  const res = { 1: { choix: 1, ok: true }, 2: { choix: 0, ok: false }, 3: { choix: 2, ok: true, indice: true }, 4: { choix: 1, ok: true } };
+  assert.equal(medaille(res[1]), 'or');
+  assert.equal(medaille(res[3]), 'argent');
+  assert.equal(medaille(res[2]), null);
+  assert.equal(medaille(undefined), null);
+  assert.equal(score(res, 4), 3);
+  assert.equal(serie(res, 4), 2);
+  assert.equal(serie(res, 5), 2, 'la case du jour pas encore jouée ne casse pas la série');
+  assert.equal(serie(res, 6), 0);
+  assert.equal(grilleDePartage(res, 7), '🟩🟥🟨🟩⬜⬜\n⬜');
+  const texte = bilanDePartage(4, res, 4);
+  assert.match(texte, /4 décembre/);
+  assert.match(texte, /Score 3\/4 · série de 2 jours/);
+  assert.ok(texte.endsWith(LIEN_NU), 'lien nu à la fin');
+  assert.equal(LIEN_NU, 'kyran-jeu.fr/avent');
+  assert.doesNotMatch(texte, /https?:|utm|avent\?/, 'lien nu, sans paramètre');
+  assert.match(bilanDePartage(0, {}, 0), /défi d’essai : à toi de jouer/);
+});
+
 test('Avent : règles de contenu (mots interdits, prix, téléphone)', () => {
   const textes = {
     'avent.html': lire('avent.html'),
     'dojo/avent.js': lire('dojo/avent.js'),
+    'dojo/avent-jeu.js': lire('dojo/avent-jeu.js'),
+    'dojo/avent-indices.js': lire('dojo/avent-indices.js'),
     'défis': JSON.stringify([DEFI_ESSAI, ...DEFIS])
   };
   // L'en-tête et le pied communs (pré-rendus par npm run build) ne sont pas propres à la page.

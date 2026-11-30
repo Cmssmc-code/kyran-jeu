@@ -8,13 +8,18 @@
  *     auMieux : plis que tu fais en jouant au mieux, quand tous les autres jouent pour t'en faire
  *               perdre (minimax ; c'est la « réponse » des défis) ;
  *     min/max : fourchette si tout le monde, toi compris, joue n'importe comment.
+ *     ligne   : une partie jouée au mieux par tous (liste de { action, tirage }), rejouée en
+ *               animation par avent.html (dojo/avent-deroules.js, scripts/avent-deroules.mjs).
  *   Tous les choix sont explorés : carte posée, valeur de la Mystique (0 ou 37), cible d'un
  *   Pouvoir (et refus du Voile du Néant). La carte tirée au hasard par le Sceau du Destin est
  *   comptée au pire pour toi.
  *
  * Utilisé par scripts/test/avent.test.mjs et scripts/avent-import.mjs (aucun DOM).
  */
-import { createGame, act, legalBets, buildDeck } from '../../dojo/engine.js';
+import { act, buildDeck } from '../../dojo/engine.js';
+import { partieDuDefi } from '../../dojo/avent-jeu.js';
+
+export { partieDuDefi };
 
 export function validerDonne(defi) {
   const erreurs = [];
@@ -36,29 +41,6 @@ export function validerDonne(defi) {
   }
   if (mains && Object.keys(mains).some(k => Number(k) >= joueurs)) erreurs.push('main d’un joueur inexistant');
   return erreurs;
-}
-
-/** Partie du moteur prête à jouer la donne (paris posés). */
-export function partieDuDefi(defi) {
-  const players = Array.from({ length: defi.joueurs }, (_, i) => ({ name: i === 0 ? 'Toi' : 'Joueur ' + i }));
-  const state = createGame({
-    players,
-    rounds: [defi.cartes],
-    cycles: 1,
-    dealer: defi.donneur,
-    noLifeLoss: true,
-    noTiebreak: true,
-    seed: 1,
-    deals: { 0: { dealer: defi.donneur, hands: defi.mains } }
-  });
-  act(state, { type: 'start' });
-  // Les paris ne changent rien au jeu des cartes (hors manche Mystique, exclue) : premier pari permis.
-  while (state.pending && state.pending.type === 'bet') {
-    const pid = state.pending.pid;
-    act(state, { type: 'bet', pid, value: legalBets(state, pid)[0] });
-  }
-  state.round.undealt = [];
-  return state;
 }
 
 /**
@@ -146,5 +128,28 @@ export function resoudre(defi) {
     memo.set(k, res);
     return res;
   }
-  return visiter(partieDuDefi(defi));
+  const depart = partieDuDefi(defi);
+  const res = visiter(depart);
+  // Ligne principale : à chaque décision, le premier coup qui garde la valeur minimax.
+  const ligne = [];
+  let state = depart;
+  while (state.pending && state.pending.type !== 'next') {
+    const moi = state.pending.pid === 0;
+    let choix = null;
+    for (const coup of coups(state)) {
+      let pire = null;
+      for (const tirage of tirages(state, coup)) {
+        const suite = cloner(state);
+        if (tirage) suite.rng = tirage;
+        act(suite, coup.action);
+        if (tirage) suite.rng = state.rng;
+        const v = visiter(suite).auMieux;
+        if (!pire || v < pire.v) pire = { v, tirage, suite };
+      }
+      if (!choix || (moi ? pire.v > choix.v : pire.v < choix.v)) choix = { ...pire, action: coup.action };
+    }
+    ligne.push(choix.tirage ? { action: choix.action, tirage: choix.tirage() } : { action: choix.action });
+    state = choix.suite;
+  }
+  return { ...res, ligne };
 }

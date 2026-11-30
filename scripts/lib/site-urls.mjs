@@ -50,6 +50,7 @@ export const STATIC_PAGES = [
       <video:family_friendly>yes</video:family_friendly>
     </video:video>`
   },
+  { path: '/nl/', title: 'KYRAN in het Nederlands : kaartspel met slagen en inzetten', section: 'KYRAN' },
   { path: '/minijeu.html', title: 'Initiation KYRAN — tutoriel interactif gratuit', section: 'KYRAN' },
   {
     path: '/jouer-en-ligne.html',

@@ -81,3 +81,11 @@ Méthode, pour chaque moteur :
    l'Initiation.
 4. Liens tiers : citer la page dans les fiches BoardGameGeek, Tric Trac et annuaires (texte « tarot africain »).
 5. Mesure chaque lundi dans le relevé ; bilan le 03/12 puis le 15/12.
+## Relevé du 30/11
+
+- DuckDuckGo : 3 positions lues (kyran 4, kyran jeu 1, kyran jeu de cartes 1). Les 37 autres sont « bloqué » : la page est revenue vide puis le service a refusé la connexion. Pas de « absent » ni de valeur devinée ; relance lundi.
+- Google : Search Console non joignable dans cette routine (outil `mcp__gsc__search_analytics` absent) : aucune ligne gsc-28j, position Google non mesurée.
+- Brave (navigateur concours) : 40 requêtes lues. Marque : kyran 3, kyran jeu 1, kyran jeu de cartes 1, kyran jeu de pli 1, kyran maître des mystiques 1. Tarot africain : 4 ; règle 1 ; en ligne 5.
+- Top 3 larges Brave : « jeux de cartes 2027 » 1er (blog marché 2026-2027) ; les 29 autres hors top 3 (« idée cadeau jeu de cartes » 14, « jeu de cartes voyage » 15, « jeux de cartes 2026 » 20).
+- Cibles 31/12 : n°1 « kyran jeu » et « kyran jeu de cartes » sur Brave et DuckDuckGo ; « kyran jeu de pli » 1er sur Brave (DuckDuckGo bloqué). Kyran top 3 Google : non mesuré. Tarot africain Google : non mesuré.
+- IA : KYRAN non cité par Google IA (un lien sans titre vers `meilleurs-jeux-de-cartes-2026` figure dans les sources), Copilot non lu (page vide), Brave IA non cité, ChatGPT non cité (sans compte, sans source).

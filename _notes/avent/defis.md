@@ -53,7 +53,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
   - Joueur 2 : n30, n17, n9
 - Question : Combien de plis fais-tu ?
 - Réponse : 2
-- Explication : Ton 36 et ton 35 gagnent chacun leur pli. Ton 1 est la plus petite carte du jeu : il ne bat jamais rien.
+- Explication : Ton 36 et ton 35 gagnent chacun leur pli. Ton 1 est la plus petite carte Nombre : il ne bat jamais rien.
 - Contrôle : 2 plis au mieux contre tous ; toujours le même chiffre, quoi que fasse chacun.
 
 ## Jour 4
@@ -84,7 +84,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
   - Joueur 2 : n20, n12, n5
 - Question : Combien de plis fais-tu ?
 - Réponse : 0
-- Explication : Trois cartes rouges, et pourtant… Joueur 1 a le 34, le 35 et le 36. À chaque pli, il pose une carte plus forte que la tienne : 0 pli.
+- Explication : Trois belles cartes, et pourtant… Joueur 1 a le 34, le 35 et le 36. À chaque pli, il pose une carte plus forte que la tienne : 0 pli.
 - Contrôle : 0 pli au mieux contre tous ; toujours le même chiffre, quoi que fasse chacun.
 
 ## Jour 6
@@ -133,7 +133,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
   - Joueur 5 : n24, n2
 - Question : Combien de plis fais-tu ?
 - Réponse : 1
-- Explication : Ton 36 gagne son pli, même à 6 joueurs. Ton 1 est la plus petite carte du jeu : il ne bat personne.
+- Explication : Ton 36 gagne son pli, même à 6 joueurs. Ton 1 est la plus petite carte Nombre : il ne bat personne.
 - Contrôle : 1 pli au mieux contre tous ; toujours le même chiffre, quoi que fasse chacun.
 
 ## Jour 9

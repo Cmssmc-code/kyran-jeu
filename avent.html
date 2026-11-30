@@ -42,7 +42,7 @@
   <link rel="stylesheet" href="/css/motion.css?v=044b037c75" />
   <script src="/js/motion.js?v=044b037c75" defer></script>
   <script src="components.js?v=044b037c75" defer></script>
-  <link rel="stylesheet" href="/dojo/avent.css?v=2c3f75c327" />
+  <link rel="stylesheet" href="/dojo/avent.css?v=ce8c22b0c3" />
   <link rel="modulepreload" href="/dojo/engine.js?v=617bc536b5" />
   <link rel="modulepreload" href="/dojo/avent-defis.js?v=18bbd7f780" />
   <link rel="modulepreload" href="/dojo/avent-jeu.js?v=489fd67021" />
@@ -170,50 +170,48 @@
         </a>
       </nav>
     </kyran-header>
-  <main id="contenu-principal">
-    <section class="page-hero">
+  <main id="contenu-principal" class="av-page">
+    <section class="av-hero">
       <div class="container">
-        <p class="eyebrow">Du 1er au 24 décembre</p>
+        <p class="av-hero-date">Du 1er au 24 décembre</p>
         <h1>Le calendrier de l'Avent <span class="accent">KYRAN</span></h1>
-        <p class="hero-lead">Chaque jour, une case s'ouvre à minuit (heure de Paris) : une main de KYRAN est posée sur la table, toutes les cartes visibles. À toi de dire combien de plis tu fais. Les cases passées restent ouvertes.</p>
+        <p class="av-hero-lead">Une case par jour. Un petit défi de cartes, à jouer ici, même sans avoir le jeu.</p>
       </div>
     </section>
 
-    <section>
+    <section class="av-section">
       <div class="container">
         <div id="avent" class="av-app" aria-busy="true">
-          <noscript><p>Le calendrier a besoin de JavaScript pour afficher les défis.</p></noscript>
+          <noscript><p>Le calendrier a besoin de JavaScript pour s'afficher.</p></noscript>
         </div>
       </div>
     </section>
 
-    <section>
-      <div class="container">
-        <kyran-inscription source="avent" titre="Recevoir les nouveaux défis par mail"></kyran-inscription>
+    <section class="av-section">
+      <div class="container av-etroit">
+        <details class="av-regles">
+          <summary>Comment ça marche ?</summary>
+          <ul>
+            <li>Chaque joueur pose une carte : c'est un <strong>pli</strong>. La plus forte carte le gagne.</li>
+            <li>Toutes les cartes sont visibles. Les autres joueurs jouent contre toi.</li>
+            <li>Devine combien de plis tu vas gagner, puis regarde la partie se jouer.</li>
+          </ul>
+          <p>Toutes les règles : <a href="/regle.html">la règle du jeu</a>.</p>
+        </details>
       </div>
     </section>
 
-    <section>
-      <div class="container">
-        <h2>Comment lire un défi</h2>
-        <ul class="av-regles">
-          <li><strong>Tu joues au mieux, les autres jouent tous contre toi.</strong> La réponse est le nombre de plis que tu es sûr de faire, quoi qu'ils jouent.</li>
-          <li><strong>Le pli va à la carte la plus forte.</strong> À valeur égale, une carte Pouvoir bat une carte Nombre.</li>
-          <li><strong>Le joueur à gauche du donneur ouvre le premier pli</strong>, puis le gagnant de chaque pli ouvre le suivant.</li>
-          <li><strong>La carte Mystique</strong> vaut 0 ou 37, au choix de celui qui la pose. Les cartes Pouvoir agissent comme dans les <a href="/regle.html">règles officielles</a>.</li>
-        </ul>
-        <p>Envie de t'entraîner avant ? <a href="/minijeu.html">L'Initiation</a> t'apprend les règles en sept rites, et tu peux <a href="/jouer-en-ligne.html">jouer en ligne contre l'ordinateur</a>.</p>
+    <section class="av-section">
+      <div class="container av-etroit">
+        <kyran-inscription source="avent" titre="Recevoir la case du jour par mail"></kyran-inscription>
       </div>
     </section>
 
-    <section>
-      <div class="container av-cta">
-        <h2>Les vrais plis se jouent autour d'une table</h2>
-        <p>KYRAN, le jeu de cartes de plis et de paris : à partir de 3 joueurs (jusqu'à 6), environ 30 minutes, 9,99 €. Une idée de cadeau à glisser sous le sapin.</p>
-        <div class="av-actions">
-          <a class="btn btn-primary" href="/commander.html?ref=avent">Acheter le jeu KYRAN (9,99 €)</a>
-          <a class="btn btn-secondary" href="/idee-cadeau.html">Idée cadeau de Noël</a>
-        </div>
+    <section class="av-section">
+      <div class="container av-etroit av-cta">
+        <h2>Envie d'y jouer en vrai ?</h2>
+        <p>KYRAN, de 3 à 6 joueurs, dès 8 ans. 9,99 €.</p>
+        <a class="btn btn-primary av-gros-btn" href="/commander.html?ref=avent">Acheter le jeu (9,99 €)</a>
       </div>
     </section>
   </main>

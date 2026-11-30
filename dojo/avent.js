@@ -17,10 +17,10 @@
  * démarre que dans une page qui contient #avent.
  */
 import { cardById, POWERS } from './engine.js?v=617bc536b5';
-import { defiDuJour } from './avent-defis.js?v=a740ac90e8';
+import { defiDuJour } from './avent-defis.js?v=4c874cc975';
 import { rejouer } from './avent-jeu.js?v=489fd67021';
 import { DEROULES } from './avent-deroules.js?v=79b1f4eef5';
-import { INDICES } from './avent-indices.js?v=21a19e9546';
+import { INDICES } from './avent-indices.js?v=f470edf694';
 
 export const ANNEE = 2026;
 export const DERNIER_JOUR = 24;

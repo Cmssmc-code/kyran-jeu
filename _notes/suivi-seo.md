@@ -10,6 +10,19 @@ Journal des titres (règle des 28 jours) : [`../docs/SUIVI-BLOG-SEO.md`](../docs
 
 ## Entrées
 
+### 2026-12-01 : run quotidien n° 38 (mardi)
+
+**Verdict : En progrès.**
+
+- **Contexte** : worktree `wt-seo-2026-12-01` (créé depuis `kyran-site`, `wt-routine-seo` est toujours sans dépôt). Build des fichiers générés par le workflow `build-commit.yml`, pas sur le PC.
+- **Google** (28 j au 30/11, dernier jour provisoire) : 252 clics, 10 336 impressions, CTR 2,44 %, position 8,7. Sur 7 jours (24 → 30/11) : 65 clics (-32 %), 3 049 impressions (+12 %). Dernières 24 h : 8 clics contre 22 aux mêmes heures 7 jours plus tôt (jour provisoire, pas d'action).
+- **Bing** (7 j au 28/11) : 9 clics (+0 %), 400 impressions (+47 %) ; 77 pages dans l'index (29/11).
+- **Santé** (`seo-health.py --inspect 30 --psi`) : 68 pages testées, toutes en 200, 0 noindex, 0 canonical faux, 0 JSON-LD invalide, PageSpeed mobile accueil 96, 29 pages indexées sur 30 inspectées (la 30e est `pros.html`, page du 30/11). Seule anomalie : titre de 66 caractères de `pros.html` ; page créée le 30/11, titre verrouillé 28 jours, non touché.
+- **Indexation** (`indexer.py run --site kyran`) : 79 URL au sitemap, 10 nouvelles ou modifiées envoyées à Bing et par IndexNow, 30 inspectées, 1 hors index (`pros.html`). Demandes d'indexation Google faites dans Search Console : `pros`, puis les pages du backlog du 30/11 jamais réexplorées depuis octobre (`jeux-cartes-adultes`, `jeux-cartes-ados`, `jeux-bluff-pari`, `jeux-cartes-moins-de-15-euros`), 5 au total, toutes confirmées « Indexation demandée ». Restent à demander : `jeu-apero`, `jeux-famille`, `cadeau-anniversaire`, `marche-jeux-de-cartes-2026-2027`, `jeux-cartes-seniors`, `regles-rikiki`.
+- **Action livrée** (maillage, fin du backlog du 30/11) : lien « jeux comme Dixit » depuis `jeux-soiree-amis` (ligne « soirée calme ») et `prix-jeux-de-cartes-releve` (paragraphe sur l'écart de prix de Dixit) ; lien « jeux comme Exploding Kittens » depuis `meilleurs-jeux-apero` (section Exploding Kittens, qui n'avait aucun lien entrant). Aucun titre ni description touché. Mesure : 14/12 (position et clics de `jeux-comme-dixit`, `jeux-comme-exploding-kittens`).
+- **Merchant Center Bing** : contrôle du statut de KYRAN-01 non fait, l'adresse de la console Merchant Center n'a pas été retrouvée depuis le navigateur de Trio (pages « introuvable »). Reporté au 02/12 ; ne rien créer sur la page « Créer un compte ».
+- **GEO** : mardi, pas de mesure (jeudi). Dernière : 26/11.
+
 ### 2026-11-30 : Microsoft Merchant Center (specialiste-seo-et-geo)
 
 - Boutique « KYRAN » créée dans Microsoft Merchant Center (storeId 50179030), domaine validé par Bing Webmaster, statut « Approuvé ».

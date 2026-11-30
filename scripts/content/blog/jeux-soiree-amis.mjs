@@ -184,7 +184,7 @@ export default {
 <ul>
 <li><strong>Deux heures, quatre à six amis :</strong> Dobble pour démarrer, Skull ou KYRAN comme jeu principal, puis une revanche de Coup.</li>
 <li><strong>Soirée longue, six à huit amis :</strong> Just One pendant l’arrivée du dernier invité, Codenames en deux manches, Saboteur pour finir quand les esprits sont échauffés.</li>
-<li><strong>Soirée calme, digestif et conversation :</strong> Dixit, puis Just One, sans chronomètre ni élimination.</li>
+<li><strong>Soirée calme, digestif et conversation :</strong> Dixit, puis Just One, sans chronomètre ni élimination ; les <a class="text-link" href="/blog/jeux-comme-dixit.html">jeux comme Dixit</a> prolongent la liste.</li>
 </ul>
 <p>Rien n’oblige à tout jouer. Si la conversation prend, rangez les boîtes : un jeu qui a servi de prétexte a rempli son rôle.</p>`
     },

@@ -268,7 +268,7 @@
 .av-pose-valeur.est-change { animation: av-change 0.6s ease-out; }
 .av-pose.est-gagnante { background: rgba(230, 171, 38, 0.28); box-shadow: 0 0 0 2px var(--k-saffron, #E6AB26); }
 .av-tapis-note { margin: 0.2rem 0 0.5rem; min-height: 1.4em; text-align: center; }
-.av-historique { margin: 0 0 0.6rem; padding-left: 1.2rem; font-size: 0.9rem; opacity: 0.9; }
+.av-historique { margin: 0 0 0.6rem; padding-left: 0; list-style: none; font-size: 0.9rem; opacity: 0.9; }
 .av-historique .est-toi { color: #FFE29A; font-weight: 700; }
 .av-passer[hidden] { display: none; }
 .av-carte.est-jouee { opacity: 0.3; filter: grayscale(1); transition: opacity 0.3s ease; }
@@ -311,4 +311,176 @@
   .av-case.est-neuve .av-case-marque, .av-pose, .av-pose-valeur.est-change, .av-medaille-emoji { animation: none; }
   .av-porte, .av-flocons { display: none; }
   .av-carte.est-jouee { transition: none; }
+}
+.av-defi [hidden] { display: none !important; }
+
+/* ── Refonte du 30/11/2026 : page avent.html seule (.av-page), centrée, mobile d'abord ── */
+.av-page { text-align: center; }
+.av-page .container { max-width: 640px; }
+.av-page .av-etroit { max-width: 520px; }
+.av-section { padding: 0.5rem 0 1.75rem; }
+.av-hero { padding: 1.75rem 0 1rem; }
+.av-hero h1 { margin: 0.2rem 0 0.6rem; font-size: clamp(1.75rem, 7vw, 2.6rem); line-height: 1.15; }
+.av-hero-date {
+  display: inline-block;
+  margin: 0;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  background: #1E4D3A;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.av-hero-lead { margin: 0 auto; max-width: 30em; font-size: 1.05rem; color: var(--text-muted, #5E5651); }
+
+.av-page .av-app { max-width: 560px; }
+.av-page .av-statut {
+  margin: 0 auto 1rem;
+  max-width: 26em;
+  padding: 0.6rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent-cream, #FDF3DC);
+  font-size: 0.95rem;
+}
+
+/* Calendrier : cadre vert sapin, cases rouges à ruban doré */
+.av-calendrier {
+  margin: 0 auto 1.5rem;
+  padding: 0.9rem;
+  border-radius: 20px;
+  background: #1E4D3A;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  box-shadow: 0 14px 30px -18px rgba(20, 50, 36, 0.8);
+}
+.av-page .av-grille { margin: 0; gap: 0.55rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (min-width: 520px) { .av-page .av-grille { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.av-page .av-case {
+  min-height: 64px;
+  border: 0;
+  border-radius: 12px;
+  background: #B8322A;
+  background-image: linear-gradient(90deg, transparent 44%, rgba(230, 171, 38, 0.9) 44%, rgba(230, 171, 38, 0.9) 56%, transparent 56%);
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.18);
+}
+.av-page .av-case-num {
+  min-width: 1.9em;
+  padding: 0.1em 0.3em;
+  border-radius: 999px;
+  background: #fff;
+  color: #8A2620;
+  font-size: 1.2rem;
+}
+.av-page .av-case-marque { position: absolute; right: 4px; top: 3px; font-size: 0.85rem; min-height: 0; }
+.av-page .av-case.est-verrouillee { background: rgba(255, 255, 255, 0.12); background-image: none; box-shadow: none; color: #fff; }
+.av-page .av-case.est-verrouillee .av-case-num { background: transparent; color: rgba(255, 255, 255, 0.75); }
+.av-page .av-case.est-verrouillee .av-case-marque { opacity: 0.6; }
+.av-page .av-case.est-reussie { background: #E6AB26; background-image: none; }
+.av-page .av-case.est-reussie .av-case-num { color: #6B4A05; }
+.av-page .av-case.est-ratee { background: #5A1F1B; background-image: none; }
+.av-page .av-case.est-active { box-shadow: 0 0 0 3px #fff; }
+.av-page .av-case.est-du-jour:not(.est-reussie):not(.est-ratee) { animation: av-pulse 1.8s ease-in-out infinite; }
+@keyframes av-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 226, 154, 0.9); } 50% { box-shadow: 0 0 0 7px rgba(255, 226, 154, 0); } }
+.av-page .av-case-li--essai .av-case { min-height: 56px; }
+.av-page .av-case-li--essai .av-case-num { font-size: 1.05rem; }
+.av-page .av-case.est-neuve .av-case-marque { animation: none; }
+.av-page .av-bilan { display: block; margin: 0.8rem 0 0; color: #FFE29A; font-weight: 700; }
+.av-page .av-bilan[hidden] { display: none; }
+
+/* Défi */
+.av-page .av-defi { padding: 1.25rem 1rem 1.5rem; border-radius: 20px; }
+.av-page .av-titre { font-size: 1.35rem; margin-bottom: 0.5rem; }
+.av-consigne { margin: 0 auto 1rem; max-width: 24em; font-size: 1.1rem; font-weight: 700; line-height: 1.35; }
+.av-page .av-main { margin: 0 auto 0.75rem; }
+.av-page .av-cartes { justify-content: center; }
+.av-page .av-main--toi { padding: 0.8rem; }
+.av-page .av-main--toi .av-carte { --w: 84px; }
+.av-autres { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: 1.1rem; }
+.av-autres .av-main { margin: 0; padding: 0.4rem 0.5rem 0.5rem; }
+.av-autres .av-main-nom { margin-bottom: 0.3rem; font-size: 0.85rem; }
+.av-autres .av-cartes { gap: 0.25rem; }
+.av-autres .av-carte { --w: 40px; border-radius: 4px; }
+.av-page .av-choix { justify-content: center; gap: 0.7rem; margin-bottom: 0.6rem; }
+.av-rep {
+  width: 60px;
+  height: 60px;
+  border: 0;
+  border-radius: 50%;
+  background: #B8322A;
+  color: #fff;
+  font: inherit;
+  font-family: var(--font-display, 'Fredoka', sans-serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.2);
+  transition: transform 0.12s ease;
+}
+.av-rep:hover:not(:disabled) { transform: scale(1.08); }
+.av-rep:focus-visible { outline: 3px solid var(--k-ink, #231F22); outline-offset: 3px; }
+.av-rep:disabled { cursor: default; background: #CFC6B4; }
+.av-rep.est-faux { background: #CFC6B4; text-decoration: line-through; }
+.av-page .av-rep.est-choisi { outline: 3px solid var(--k-ink, #231F22); outline-offset: 3px; }
+.av-page .av-rep.est-bonne { background: #1B7F3A; color: #fff; }
+.av-retour { margin: 0 0 0.5rem; min-height: 1.4em; font-weight: 700; color: #8A2620; }
+.av-retour:empty { min-height: 0; }
+.av-page .av-indice-btn { margin: 0 auto 0.8rem; }
+.av-page .av-indice { margin: 0 auto 1rem; max-width: 28em; border-left: 0; border-radius: 12px; }
+.av-page .av-resultat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0.6rem;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  font-size: 1.25rem;
+  color: #fff;
+}
+.av-page .av-resultat.est-ok { background: #1B7F3A; color: #fff; }
+.av-page .av-resultat.est-ko { background: #C2561E; color: #fff; }
+.av-resultat-emoji { font-size: 1.8rem; line-height: 1; animation: av-medaille 0.7s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.av-page .av-explication { margin: 0 auto 1rem; max-width: 30em; }
+.av-apres { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+.av-page .av-actions { justify-content: center; }
+.av-gros-btn { min-height: 54px; padding-left: 1.6rem; padding-right: 1.6rem; font-size: 1.1rem; }
+.av-page .av-tapis { text-align: center; }
+.av-passer { margin-top: 0.3rem; padding: 0.4rem 0.9rem; min-height: 40px; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 999px; background: transparent; color: #fff; font: inherit; cursor: pointer; }
+.av-page .av-note { text-align: center; }
+
+/* Comment ça marche ? (repliable) */
+details.av-regles { padding: 0.8rem 1rem; border-radius: 14px; background: var(--accent-cream, #FDF3DC); text-align: left; }
+details.av-regles summary { cursor: pointer; font-weight: 700; text-align: center; }
+details.av-regles ul { margin: 0.7rem 0 0.5rem; padding-left: 1.2rem; }
+details.av-regles li { margin-bottom: 0.35rem; }
+details.av-regles p { margin: 0; }
+.av-page .av-cta h2 { margin-bottom: 0.3rem; }
+.av-page .av-cta p { margin: 0 0 1rem; }
+
+/* Porte : deux battants rouges, ruban et numéro doré au centre */
+.av-page .av-porte-battant { background: #B8322A; border: 0; }
+.av-page .av-porte-g { background-image: linear-gradient(90deg, transparent 88%, rgba(230, 171, 38, 0.95) 88%); }
+.av-page .av-porte-d { background-image: linear-gradient(90deg, rgba(230, 171, 38, 0.95) 12%, transparent 12%); }
+.av-page .av-porte-num {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 2em;
+  height: 2em;
+  border-radius: 50%;
+  background: #E6AB26;
+  color: #fff;
+  font-size: 2.4rem;
+  transition: opacity 0.4s ease, transform 0.6s ease;
+}
+.av-page .av-porte.est-ouverte .av-porte-num { opacity: 0; transform: translate(-50%, -50%) scale(1.6); }
+
+@media (prefers-reduced-motion: reduce) {
+  .av-page .av-case.est-du-jour, .av-resultat-emoji { animation: none !important; }
+  .av-rep { transition: none; }
 }

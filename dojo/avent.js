@@ -4,11 +4,12 @@
  * - Date de Paris (Intl, Europe/Paris) : une case s'ouvre le jour J et reste ouverte ensuite ;
  *   les jours futurs restent verrouillés, même demandés par ?jour=.
  * - Avant le 1er décembre : défi d'essai jouable et compte à rebours.
- * - Ouverture animée au clic (porte, neige), puis le défi se joue : choix du nombre de plis, la main
- *   se déroule pli par pli (ligne jouée au mieux : avent-jeu.js, avent-deroules.js), réponse expliquée.
- * - Indice facultatif (avent-indices.js) : médaille d'argent au lieu d'or.
- * - Score, série et médailles gardés sur l'appareil (localStorage) ; partage en grille d'émojis
- *   avec le lien nu kyran-jeu.fr/avent (Web Share API ou presse-papiers).
+ * - Ouverture animée au clic (porte, neige). Une consigne courte, ta main en grand, les autres en petit.
+ * - Réponse en nombre de plis, avec une 2e chance (l'indice s'affiche après la 1re erreur), puis le
+ *   verdict tout de suite ; la partie rejouée pli par pli vient sur demande (« Voir la partie » :
+ *   avent-jeu.js, avent-deroules.js).
+ * - Résultats gardés sur l'appareil (localStorage) ; « Défier un ami » partage le lien nu du jour
+ *   kyran-jeu.fr/avent?jour=N (Web Share API ou presse-papiers).
  * - prefers-reduced-motion : ni porte, ni neige, ni déroulé animé.
  * - Lien d’achat suivi (/commander.html?ref=avent, transmis à Stripe en client_reference_id).
  *
@@ -16,7 +17,7 @@
  * démarre que dans une page qui contient #avent.
  */
 import { cardById, POWERS } from './engine.js?v=617bc536b5';
-import { defiDuJour } from './avent-defis.js?v=18bbd7f780';
+import { defiDuJour } from './avent-defis.js?v=a740ac90e8';
 import { rejouer } from './avent-jeu.js?v=489fd67021';
 import { DEROULES } from './avent-deroules.js?v=79b1f4eef5';
 import { INDICES } from './avent-indices.js?v=21a19e9546';
@@ -64,6 +65,14 @@ export function compteARebours(maintenant = Date.now()) {
   if (reste <= 0) return null;
   const minutesTotal = Math.ceil(reste / 60000);
   return { jours: Math.floor(minutesTotal / 1440), heures: Math.floor((minutesTotal % 1440) / 60), minutes: minutesTotal % 60 };
+}
+
+/** Temps avant le prochain minuit de Paris : { heures, minutes }. */
+export function avantMinuit(date = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(date);
+  const val = type => Number(parts.find(p => p.type === type).value);
+  const reste = 1440 - (val('hour') * 60 + val('minute'));
+  return { heures: Math.floor(reste / 60), minutes: reste % 60 };
 }
 
 /** Case à montrer à l'arrivée : celle demandée par ?jour= si elle est ouverte, sinon la dernière ouverte, sinon l'essai (0). */
@@ -145,6 +154,19 @@ export function bilanDePartage(jour, resultats, jourMax) {
 
 // ── Interface ──────────────────────────────────────────────────────────────
 
+/** Consigne courte de chaque case (game designer, 30/11/2026) : qui commence et la question. */
+const QUESTION = 'Combien de plis es-tu sûr de gagner, même contre tous ?';
+const CONSIGNES = {
+  17: 'Ta Mystique vaut 0 ou 37, au choix. Combien de plis sûrs ?',
+  18: 'Ton Pouvoir 27 bat un Nombre 27. Combien de plis sûrs ?',
+  19: 'Ton Pouvoir force un rival à poser sa plus faible carte. Plis sûrs ?',
+  20: 'Ton Voile échange sa valeur avec la plus forte carte posée. Plis sûrs ?',
+  21: 'Tu as la Mystique (0 ou 37) et le Voile. Combien de plis sûrs ?',
+  22: 'Ton Voile échange avec une carte déjà posée, pas avant. Combien de plis sûrs ?',
+  23: 'Un rival a un Voile qui vole ta première grosse carte. Combien de plis ?',
+  24: 'Ta Mystique vaut 0 ou 37, un rival a un Voile. Combien de plis ?'
+};
+
 const CARD_DIR = '/dojo/img/cartes/';
 
 function cardImage(card) {
@@ -195,7 +217,7 @@ function garderResultat(jour, choix, ok, indice) {
 // Même numérotation que les explications : joueur 1 à ta gauche, puis dans le sens des aiguilles d'une montre.
 const nomJoueur = (pid) => (pid === 0 ? 'Toi' : 'Joueur ' + pid);
 const calme = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-const EMOJI_MEDAILLE = { or: '🥇', argent: '🥈' };
+const dateDuJour = (jour) => (jour === 1 ? '1er décembre' : jour + ' décembre');
 
 /** Quelques flocons ou étincelles dans un conteneur, retirés après l'animation. */
 function flocons(parent, n, classe) {
@@ -221,50 +243,38 @@ function init(root) {
   let jeton = 0; // change à chaque nouveau panneau : arrête l'animation en cours
 
   const statut = h('p', { class: 'av-statut', 'aria-live': 'polite' });
-  const bilan = h('div', { class: 'av-bilan' });
+  const bilan = h('p', { class: 'av-bilan' });
   const grille = h('ol', { class: 'av-grille', 'aria-label': 'Les 24 cases du calendrier' });
   const panneau = h('section', { class: 'av-defi', id: 'avent-defi', 'aria-live': 'polite' });
   root.textContent = '';
-  root.append(statut, bilan, grille, panneau);
+  root.append(statut, h('div', { class: 'av-calendrier' }, [grille, bilan]), panneau);
   root.removeAttribute('aria-busy');
 
   function rendreStatut() {
     const n = joursOuverts(today);
     const rebours = n === 0 ? compteARebours() : null;
+    const duree = (hh, mm) => (hh ? hh + ' h ' + String(mm).padStart(2, '0') : mm + ' min');
     if (rebours) {
-      const pl = (v, mot) => v + ' ' + mot + (v > 1 ? 's' : '');
-      statut.textContent = 'La première case s’ouvre le 1er décembre à minuit (heure de Paris), dans '
-        + (rebours.jours ? pl(rebours.jours, 'jour') + ', ' : '') + pl(rebours.heures, 'heure') + ' et ' + pl(rebours.minutes, 'minute')
-        + '. En attendant, fais le défi d’essai.';
+      statut.textContent = 'Première case dans ' + (rebours.jours ? rebours.jours + ' j ' : '') + duree(rebours.heures, rebours.minutes)
+        + '. En attendant, essaie le défi d’entraînement.';
     } else if (n === 0) {
       statut.textContent = 'La première case s’ouvre dans un instant.';
     } else if (n < DERNIER_JOUR) {
-      statut.textContent = 'Aujourd’hui, la case ' + n + ' est ouverte. Une nouvelle case chaque jour à minuit, heure de Paris.';
+      const m = avantMinuit();
+      statut.textContent = 'Case du jour : ' + n + '. La suivante dans ' + duree(m.heures, m.minutes) + '.';
     } else {
-      statut.textContent = 'Les 24 cases sont ouvertes. Rattrape celles qui te manquent !';
+      statut.textContent = 'Les 24 cases sont ouvertes. Joyeux Noël !';
     }
   }
 
   function rendreBilan() {
     const n = joursOuverts(today);
     const res = lireResultats();
-    bilan.textContent = '';
-    bilan.hidden = n === 0;
-    if (n === 0) return;
-    let or = 0;
-    let argent = 0;
-    for (let j = 1; j <= n; j++) { const m = medaille(res[j]); if (m === 'or') or++; else if (m === 'argent') argent++; }
-    const s = serie(res, n);
+    let joues = 0;
+    for (let j = 1; j <= n; j++) if (res[j]) joues++;
+    bilan.hidden = joues === 0;
     const sc = score(res, n);
-    const item = (emoji, texte, label) => h('span', { class: 'av-bilan-item', title: label }, [
-      h('span', { 'aria-hidden': 'true', text: emoji + ' ' }), h('span', { class: 'av-sr', text: label }), h('span', { 'aria-hidden': 'true', text: texte })
-    ]);
-    bilan.append(
-      item('🎯', sc + '/' + n, 'Score : ' + sc + ' sur ' + n),
-      item('🔥', String(s), 'Série : ' + s + ' jour' + (s > 1 ? 's' : '') + ' d’affilée'),
-      item('🥇', String(or), 'Médailles d’or : ' + or),
-      item('🥈', String(argent), 'Médailles d’argent : ' + argent)
-    );
+    bilan.textContent = '⭐ ' + sc + ' sur ' + n + (n === DERNIER_JOUR && sc === DERNIER_JOUR ? ' : calendrier complet, bravo !' : '');
   }
 
   function rendreGrille() {
@@ -283,18 +293,19 @@ function init(root) {
   }
 
   function caseBouton(jour, ouverte, resultat) {
-    const m = medaille(resultat);
-    const etat = !ouverte ? 'verrouillée' : resultat ? (m ? 'réussie, médaille ' + (m === 'or' ? 'd’or' : 'd’argent') : 'ratée') : 'ouverte';
-    const label = (jour === 0 ? 'Défi d’essai' : 'Jour ' + jour) + ', case ' + etat;
+    const etat = !ouverte ? 'pas encore ouverte' : resultat ? (resultat.ok ? 'réussie' : 'ratée') : 'à jouer';
+    const label = (jour === 0 ? 'Défi d’entraînement' : dateDuJour(jour)) + ', ' + etat;
+    const duJour = ouverte && jour === joursOuverts(today);
     const btn = h('button', {
       type: 'button',
-      class: 'av-case' + (ouverte ? ' est-ouverte' : ' est-verrouillee') + (resultat ? (resultat.ok ? ' est-reussie' : ' est-ratee') : ouverte ? ' est-neuve' : '') + (jour === actif ? ' est-active' : ''),
+      class: 'av-case' + (ouverte ? ' est-ouverte' : ' est-verrouillee') + (resultat ? (resultat.ok ? ' est-reussie' : ' est-ratee') : ouverte ? ' est-neuve' : '')
+        + (duJour ? ' est-du-jour' : '') + (jour === actif ? ' est-active' : ''),
       'aria-label': label,
       'aria-pressed': jour === actif ? 'true' : 'false',
       disabled: !ouverte
     }, [
-      h('span', { class: 'av-case-num', text: jour === 0 ? 'Essai' : String(jour) }),
-      h('span', { class: 'av-case-marque', 'aria-hidden': 'true', text: !ouverte ? '🔒' : resultat ? (m ? EMOJI_MEDAILLE[m] : '✗') : '🎁' })
+      h('span', { class: 'av-case-num', text: jour === 0 ? 'Entraînement' : String(jour) }),
+      h('span', { class: 'av-case-marque', 'aria-hidden': 'true', text: !ouverte ? '🔒' : resultat ? (resultat.ok ? '⭐' : '✗') : '' })
     ]);
     if (ouverte) btn.addEventListener('click', () => choisir(jour, true, !resultat));
     return btn;
@@ -315,12 +326,13 @@ function init(root) {
   function ouvrirPorte(jour) {
     if (calme()) return;
     const porte = h('div', { class: 'av-porte', 'aria-hidden': 'true' }, [
-      h('div', { class: 'av-porte-battant av-porte-g' }, [h('span', { class: 'av-porte-num', text: jour === 0 ? '★' : String(jour) })]),
-      h('div', { class: 'av-porte-battant av-porte-d' })
+      h('div', { class: 'av-porte-battant av-porte-g' }),
+      h('div', { class: 'av-porte-battant av-porte-d' }),
+      h('span', { class: 'av-porte-num', text: jour === 0 ? '★' : String(jour) })
     ]);
     panneau.appendChild(porte);
     requestAnimationFrame(() => requestAnimationFrame(() => porte.classList.add('est-ouverte')));
-    setTimeout(() => porte.remove(), 1300);
+    setTimeout(() => porte.remove(), 1400);
     flocons(panneau, 16, 'est-neige');
   }
 
@@ -330,23 +342,23 @@ function init(root) {
     panneau.textContent = '';
     const jour = actif;
     if (demande && !caseOuverte(demande, today) && demande >= 1 && demande <= DERNIER_JOUR && jour !== demande) {
-      panneau.appendChild(h('p', { class: 'av-note', text: 'Patience : la case ' + demande + ' s’ouvre le ' + demande + ' décembre.' }));
+      panneau.appendChild(h('p', { class: 'av-note', text: 'La case ' + demande + ' s’ouvre le ' + dateDuJour(demande) + '.' }));
     }
     const defi = defiDuJour(jour);
-    panneau.appendChild(h('h2', { class: 'av-titre', text: jour === 0 ? 'Défi d’essai' : 'Jour ' + jour + ' : ' + jour + ' décembre' }));
+    panneau.appendChild(h('h2', { class: 'av-titre', text: jour === 0 ? 'Défi d’entraînement' : 'Case du ' + dateDuJour(jour) }));
     if (!defi) {
-      panneau.appendChild(h('p', { class: 'av-bientot', text: 'Défi bientôt prêt. Reviens un peu plus tard !' }));
+      panneau.appendChild(h('p', { class: 'av-bientot', text: 'Bientôt prêt. Reviens un peu plus tard !' }));
       return;
     }
     const ouvreur = (defi.donneur + 1) % defi.joueurs;
-    panneau.appendChild(h('p', { class: 'av-meta', text: defi.joueurs + ' joueurs · ' + defi.cartes + ' cartes chacun · ' + (ouvreur === 0 ? 'tu ouvres le premier pli' : nomJoueur(ouvreur) + ' ouvre le premier pli') }));
+    const consigne = CONSIGNES[jour] || ((ouvreur === 0 ? 'Tu commences. ' : nomJoueur(ouvreur) + ' commence. ') + QUESTION);
+    panneau.appendChild(h('p', { class: 'av-consigne', text: consigne }));
 
+    // Ta main en grand, les autres en petit.
     const cartesEnMain = {};
-    const table = h('div', { class: 'av-table' });
-    for (let pid = 0; pid < defi.joueurs; pid++) {
-      const main = h('div', { class: 'av-main' + (pid === 0 ? ' av-main--toi' : '') });
-      const roles = [pid === defi.donneur ? 'donneur' : '', pid === ouvreur ? 'ouvre' : ''].filter(Boolean).join(', ');
-      main.appendChild(h('p', { class: 'av-main-nom', text: (pid === 0 ? 'Ta main' : nomJoueur(pid)) + (roles ? ' (' + roles + ')' : '') }));
+    const main = (pid) => {
+      const bloc = h('div', { class: 'av-main' + (pid === 0 ? ' av-main--toi' : '') });
+      bloc.appendChild(h('p', { class: 'av-main-nom', text: pid === 0 ? 'Tes cartes' : nomJoueur(pid) }));
       const cartes = h('div', { class: 'av-cartes' });
       const ids = defi.mains[pid] || [];
       for (let k = 0; k < defi.cartes; k++) {
@@ -354,55 +366,66 @@ function init(root) {
         if (ids[k]) cartesEnMain[ids[k]] = el;
         cartes.appendChild(el);
       }
-      main.appendChild(cartes);
-      table.appendChild(main);
-    }
-    panneau.appendChild(table);
+      bloc.appendChild(cartes);
+      return bloc;
+    };
+    const autres = h('div', { class: 'av-autres' });
+    for (let pid = 1; pid < defi.joueurs; pid++) autres.appendChild(main(pid));
+    panneau.append(main(0), autres);
 
-    // Tapis : la partie se déroule ici, pli par pli.
+    // Réponse : une 2e chance avec l'indice.
+    const choix = h('div', { class: 'av-choix', role: 'group', 'aria-label': 'Ta réponse, en nombre de plis' });
+    for (let b = 0; b <= defi.cartes; b++) {
+      const btn = h('button', { type: 'button', class: 'av-rep', text: String(b), 'aria-label': b + (b > 1 ? ' plis' : ' pli') });
+      btn.addEventListener('click', () => repondre(b));
+      choix.appendChild(btn);
+    }
+    const indiceTexte = INDICES[jour];
+    const indiceBtn = indiceTexte ? h('button', { type: 'button', class: 'av-indice-btn', 'aria-expanded': 'false', text: '💡 Un indice' }) : null;
+    const indiceEl = h('p', { class: 'av-indice', hidden: true, text: indiceTexte || '' });
+    const retour = h('p', { class: 'av-retour', 'aria-live': 'assertive' });
+    const verdict = h('div', { class: 'av-verdict' });
+    let indiceVu = false;
+    let essais = 0;
+    const montrerIndice = () => {
+      if (!indiceTexte) return;
+      indiceVu = true;
+      indiceEl.hidden = false;
+      if (indiceBtn) { indiceBtn.hidden = true; indiceBtn.setAttribute('aria-expanded', 'true'); }
+    };
+    if (indiceBtn) indiceBtn.addEventListener('click', montrerIndice);
+
+    // Tapis : la partie rejouée pli par pli, sur demande.
     const tapis = h('section', { class: 'av-tapis', 'aria-label': 'La partie, pli par pli', hidden: true });
     const tapisTete = h('p', { class: 'av-tapis-tete' });
     const tapisCompte = h('p', { class: 'av-tapis-compte' });
     const tapisPoses = h('div', { class: 'av-tapis-poses' });
     const tapisNote = h('p', { class: 'av-tapis-note' });
-    const historique = h('ol', { class: 'av-historique' });
-    const passer = h('button', { type: 'button', class: 'btn btn-secondary av-passer', text: 'Voir la fin tout de suite' });
-    tapis.append(h('div', { class: 'av-tapis-haut' }, [tapisTete, tapisCompte]), tapisPoses, tapisNote, historique, passer);
+    const passer = h('button', { type: 'button', class: 'av-passer', text: 'Passer ⏩', hidden: true });
+    tapis.append(h('div', { class: 'av-tapis-haut' }, [tapisTete, tapisCompte]), tapisPoses, tapisNote, passer);
 
-    const question = h('p', { class: 'av-question', text: 'Combien de plis fais-tu ?' });
-    const aide = h('p', { class: 'av-aide', text: 'Choisis ton nombre de plis : la partie se joue ensuite sous tes yeux, chacun jouant au mieux contre toi.' });
-    const choix = h('div', { class: 'av-choix', role: 'group', 'aria-label': 'Ta réponse' });
-    const indiceTexte = INDICES[jour];
-    const indiceBtn = indiceTexte ? h('button', { type: 'button', class: 'av-indice-btn', 'aria-expanded': 'false', text: '💡 Un indice ? (médaille d’argent au lieu d’or)' }) : null;
-    const indiceEl = h('p', { class: 'av-indice', hidden: true, text: indiceTexte ? 'Indice : ' + indiceTexte : '' });
-    const verdict = h('div', { class: 'av-verdict' });
-    const partage = h('div', { class: 'av-partage', hidden: true });
-    const deja = lireResultats()[jour];
-    let indiceVu = false;
-    for (let b = 0; b <= defi.cartes; b++) {
-      const btn = h('button', { type: 'button', class: 'btn btn-secondary av-rep', text: String(b), 'aria-label': b + (b > 1 ? ' plis' : ' pli') });
-      btn.addEventListener('click', () => repondre(b));
-      choix.appendChild(btn);
-    }
-    if (indiceBtn) {
-      indiceBtn.addEventListener('click', () => {
-        indiceVu = true;
-        indiceEl.hidden = false;
-        indiceBtn.hidden = true;
-        indiceBtn.setAttribute('aria-expanded', 'true');
-      });
-    }
-    const actions = h('div', { class: 'av-actions' });
-    const revoir = h('button', { type: 'button', class: 'btn btn-secondary', text: 'Revoir la partie', hidden: true });
-    revoir.addEventListener('click', () => { const r = lireResultats()[jour]; if (r) jouerPartie(r); });
-    actions.append(revoir, h('a', { class: 'btn btn-primary', href: LIEN_ACHAT, text: 'Acheter le jeu KYRAN (9,99 €)' }));
-    panneau.append(question, aide, choix);
+    const apres = h('div', { class: 'av-apres', hidden: true });
+    const voir = h('button', { type: 'button', class: 'btn btn-secondary', text: '▶ Voir la partie', hidden: !DEROULES[jour] });
+    voir.addEventListener('click', () => { const r = lireResultats()[jour]; if (r) jouerPartie(r); });
+    const defier = h('button', { type: 'button', class: 'btn btn-secondary', text: '📤 Défier un ami' });
+    const info = h('p', { class: 'av-info', 'aria-live': 'polite' });
+    defier.addEventListener('click', () => partagerTexte(
+      'Calendrier de l’Avent KYRAN, ' + (jour === 0 ? 'défi d’entraînement' : 'case du ' + dateDuJour(jour)) + ' : combien de plis vas-tu gagner ? ',
+      LIEN_NU + (jour ? '?jour=' + jour : ''), info));
+    apres.append(
+      h('div', { class: 'av-actions' }, [voir, defier]),
+      info,
+      h('a', { class: 'btn btn-primary av-gros-btn', href: LIEN_ACHAT, text: 'Le jeu en vrai : 9,99 €' })
+    );
+
+    panneau.append(choix, retour);
     if (indiceBtn) panneau.append(indiceBtn);
-    panneau.append(indiceEl, tapis, verdict, partage, actions);
+    panneau.append(indiceEl, verdict, tapis, apres);
 
+    const deja = lireResultats()[jour];
     if (deja) {
       marquerChoix(deja.choix);
-      if (deja.indice) { indiceEl.hidden = false; if (indiceBtn) indiceBtn.hidden = true; }
+      if (deja.indice) montrerIndice();
       montrerVerdict(deja, true);
     }
 
@@ -411,35 +434,43 @@ function init(root) {
         btn.disabled = true;
         btn.classList.toggle('est-choisi', i === b);
       });
-      if (indiceBtn) indiceBtn.disabled = true;
+      if (indiceBtn) indiceBtn.hidden = true;
     }
 
     function repondre(b) {
       if (lireResultats()[jour]) return;
-      garderResultat(jour, b, b === defi.reponse, indiceVu);
-      const r = lireResultats()[jour] || { choix: b, ok: b === defi.reponse, indice: indiceVu };
+      const ok = b === defi.reponse;
+      if (!ok && essais === 0) {
+        essais = 1;
+        const btn = choix.children[b];
+        btn.disabled = true;
+        btn.classList.add('est-faux');
+        retour.textContent = 'Pas tout à fait, réessaie' + (indiceTexte ? ' avec l’indice.' : '.');
+        montrerIndice();
+        return;
+      }
+      garderResultat(jour, b, ok, indiceVu || essais > 0);
+      const r = lireResultats()[jour] || (indiceVu || essais > 0 ? { choix: b, ok, indice: true } : { choix: b, ok });
+      retour.textContent = '';
       marquerChoix(r.choix);
-      jouerPartie(r);
+      montrerVerdict(r, false);
     }
 
     const pause = (ms, rapide) => (calme() || rapide.fini ? Promise.resolve() : new Promise(ok => setTimeout(ok, ms)));
+    let tour = 0;
 
     async function jouerPartie(r) {
       const monTour = ++tour;
       const vivant = () => enCours() && monTour === tour;
       const deroule = DEROULES[jour] ? rejouer(defi, DEROULES[jour]) : null;
-      verdict.textContent = '';
-      partage.hidden = true;
-      revoir.hidden = true;
-      if (!deroule) { montrerVerdict(r, false); return; }
+      if (!deroule) return;
       const rapide = { fini: false };
       passer.hidden = calme();
       passer.onclick = () => { rapide.fini = true; passer.hidden = true; };
       tapis.hidden = false;
-      historique.textContent = '';
       Object.values(cartesEnMain).forEach(el => el.classList.remove('est-jouee'));
       let plisToi = 0;
-      tapisCompte.textContent = 'Tes plis : 0 · tu as dit ' + r.choix;
+      tapisCompte.textContent = 'Tes plis : 0';
       if (!calme() && tapis.scrollIntoView) tapis.scrollIntoView({ behavior: 'smooth', block: 'center' });
       for (const pli of deroule.plis) {
         if (!vivant()) return;
@@ -454,7 +485,7 @@ function init(root) {
             poses[e.pid] = { pose, valeur };
             tapisPoses.appendChild(pose);
             if (cartesEnMain[e.cardId]) cartesEnMain[e.cardId].classList.add('est-jouee');
-            await pause(650, rapide);
+            await pause(550, rapide);
           } else if (e.type === 'valeur' && poses[e.pid]) {
             poses[e.pid].valeur.textContent = String(e.value);
             poses[e.pid].valeur.classList.remove('est-change');
@@ -469,53 +500,29 @@ function init(root) {
         const g = poses[pli.gagnant];
         if (g) g.pose.classList.add('est-gagnante');
         if (pli.gagnant === 0) plisToi++;
-        const phrase = (pli.gagnant === 0 ? 'Tu gagnes le pli' : nomJoueur(pli.gagnant) + ' gagne le pli') + ' avec ' + pli.valeur + '.';
-        tapisNote.textContent = phrase;
-        tapisCompte.textContent = 'Tes plis : ' + plisToi + ' · tu as dit ' + r.choix;
-        historique.appendChild(h('li', { class: pli.gagnant === 0 ? 'est-toi' : '', text: 'Pli ' + pli.no + ' : ' + phrase }));
+        tapisNote.textContent = (pli.gagnant === 0 ? 'Tu gagnes ce pli' : nomJoueur(pli.gagnant) + ' gagne ce pli') + ' avec ' + pli.valeur + '.';
+        tapisCompte.textContent = 'Tes plis : ' + plisToi;
         await pause(1200, rapide);
       }
       if (!vivant()) return;
       passer.hidden = true;
-      montrerVerdict(r, false);
+      tapisTete.textContent = 'Fin : ' + plisToi + (plisToi > 1 ? ' plis' : ' pli') + ' pour toi';
     }
-    let tour = 0;
 
     function montrerVerdict(r, ancien) {
       const ok = r.ok;
       choix.querySelectorAll('button').forEach((btn, i) => btn.classList.toggle('est-bonne', i === defi.reponse));
       verdict.textContent = '';
-      const m = medaille(r);
-      if (m) {
-        verdict.appendChild(h('p', { class: 'av-medaille est-' + m }, [
-          h('span', { class: 'av-medaille-emoji', 'aria-hidden': 'true', text: EMOJI_MEDAILLE[m] }),
-          m === 'or' ? 'Médaille d’or !' : 'Médaille d’argent (avec indice) !'
-        ]));
-        if (!ancien) flocons(verdict, 18, 'est-etincelles');
-      }
-      verdict.appendChild(h('p', { class: 'av-resultat ' + (ok ? 'est-ok' : 'est-ko'), text: (ancien ? 'Ta réponse : ' + r.choix + '. ' : '') + (ok ? 'Bonne réponse : ' + defi.reponse + (defi.reponse > 1 ? ' plis.' : ' pli.') : 'Raté ! La bonne réponse est ' + defi.reponse + '.') }));
+      const plis = defi.reponse + (defi.reponse > 1 ? ' plis' : ' pli');
+      verdict.appendChild(h('p', { class: 'av-resultat ' + (ok ? 'est-ok' : 'est-ko') }, [
+        h('span', { class: 'av-resultat-emoji', 'aria-hidden': 'true', text: ok ? '⭐' : '🎄' }),
+        h('span', { text: ok ? 'Bravo, ' + plis + ' !' : 'Raté : c’était ' + plis + '.' })
+      ]));
+      if (ok && !ancien) flocons(verdict, 18, 'est-etincelles');
       verdict.appendChild(h('p', { class: 'av-explication', text: defi.explication }));
-      revoir.hidden = !DEROULES[jour];
-      rendrePartage();
+      apres.hidden = false;
       rendreGrille();
       rendreBilan();
-    }
-
-    function rendrePartage() {
-      const texte = bilanDePartage(jour, lireResultats(), joursOuverts(today));
-      const info = h('p', { class: 'av-info', 'aria-live': 'polite' });
-      const btnPartager = h('button', { type: 'button', class: 'btn btn-primary', text: 'Partager mon résultat' });
-      const btnCopier = h('button', { type: 'button', class: 'btn btn-secondary', text: 'Copier' });
-      btnPartager.addEventListener('click', () => partagerTexte(texte, info));
-      btnCopier.addEventListener('click', () => copierTexte(texte, info));
-      partage.textContent = '';
-      partage.append(
-        h('p', { class: 'av-partage-titre', text: 'Ton résultat à partager' }),
-        h('pre', { class: 'av-partage-texte', text: texte }),
-        h('div', { class: 'av-actions' }, [btnPartager, btnCopier]),
-        info
-      );
-      partage.hidden = false;
     }
   }
 
@@ -524,40 +531,38 @@ function init(root) {
   rendreGrille();
   rendrePanneau();
 
-  // Passage de minuit (page restée ouverte) : la nouvelle case s'ouvre sans recharger.
+  // Chaque minute : compte à rebours ; au passage de minuit, la nouvelle case s'ouvre sans recharger.
   setInterval(() => {
     const d = dateParis();
-    if (d.jour === today.jour && d.mois === today.mois && d.annee === today.annee) {
-      if (joursOuverts(today) === 0) rendreStatut();
-      return;
+    if (d.jour !== today.jour || d.mois !== today.mois || d.annee !== today.annee) {
+      today = d;
+      rendreBilan();
+      rendreGrille();
     }
-    today = d;
     rendreStatut();
-    rendreBilan();
-    rendreGrille();
   }, 60000);
 }
 
 async function copierTexte(texte, info) {
   try {
     await navigator.clipboard.writeText(texte);
-    info.textContent = 'Résultat copié : colle-le où tu veux.';
+    info.textContent = 'Lien copié : colle-le à qui tu veux.';
   } catch (e) {
-    info.textContent = 'Sélectionne le texte ci-dessus pour le copier.';
+    info.textContent = texte;
   }
 }
 
-async function partagerTexte(texte, info) {
+async function partagerTexte(phrase, lien, info) {
   info.textContent = '';
   if (navigator.share) {
     try {
-      await navigator.share({ title: 'Calendrier de l’Avent KYRAN', text: texte });
+      await navigator.share({ title: 'Calendrier de l’Avent KYRAN', text: phrase + lien });
       return;
     } catch (e) {
       if (e && e.name === 'AbortError') return;
     }
   }
-  copierTexte(texte, info);
+  copierTexte(phrase + lien, info);
 }
 
 if (typeof document !== 'undefined') {

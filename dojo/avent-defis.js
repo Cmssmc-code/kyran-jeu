@@ -80,7 +80,7 @@ export const DEFIS = [
       '2': ['n30', 'n17', 'n9']
     },
     reponse: 2,
-    explication: "Ton 36 et ton 35 gagnent chacun leur pli. Ton 1 est la plus petite carte du jeu : il ne bat jamais rien."
+    explication: "Ton 36 et ton 35 gagnent chacun leur pli. Ton 1 est la plus petite carte Nombre : il ne bat jamais rien."
   },
   {
     jour: 4,
@@ -109,7 +109,7 @@ export const DEFIS = [
       '2': ['n20', 'n12', 'n5']
     },
     reponse: 0,
-    explication: "Trois cartes rouges, et pourtant… Joueur 1 a le 34, le 35 et le 36. À chaque pli, il pose une carte plus forte que la tienne : 0 pli."
+    explication: "Trois belles cartes, et pourtant… Joueur 1 a le 34, le 35 et le 36. À chaque pli, il pose une carte plus forte que la tienne : 0 pli."
   },
   {
     jour: 6,
@@ -155,7 +155,7 @@ export const DEFIS = [
       '5': ['n24', 'n2']
     },
     reponse: 1,
-    explication: "Ton 36 gagne son pli, même à 6 joueurs. Ton 1 est la plus petite carte du jeu : il ne bat personne."
+    explication: "Ton 36 gagne son pli, même à 6 joueurs. Ton 1 est la plus petite carte Nombre : il ne bat personne."
   },
   {
     jour: 9,

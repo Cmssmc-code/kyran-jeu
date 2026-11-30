@@ -102,7 +102,7 @@ export const STATIC_PAGES = [
       <image:title>Un pli de Rikiki (Ascenseur) avec un jeu de 52 cartes</image:title>
     </image:image>`
   },
-  { path: '/ressources-gratuites.html', title: 'Ressources gratuites : feuille de score, règles à imprimer', section: 'Guides' },
+  { path: '/ressources-gratuites.html', title: 'Ressources à imprimer : feuille de score, règles à imprimer', section: 'Guides' },
   { path: '/faq.html', title: 'FAQ KYRAN — règles, achat, Tarot Africain', section: 'Guides' },
   { path: '/a-propos.html', title: 'À propos de KYRAN : l\'auteur, le jeu et notre méthode', section: 'KYRAN' },
   {

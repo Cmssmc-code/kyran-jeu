@@ -13,6 +13,7 @@ import {
 import { createReviewQueue, defaultReviewFile } from './reviewRequests.js';
 import { IncidentStore, isBenignClientError } from './incidents.js';
 import { verifyGithubOidcToken } from './githubOidc.js';
+import { createAventStore, defaultAventFile, AVENT_CONCOURS, AVENT_CONSENT_TEXT } from './avent-chances.js';
 import { renderDailyReport } from './autoHealReport.js';
 import { createMailer } from './mailer.js';
 import { shippingDetails } from './stripeSession.js';
@@ -57,6 +58,10 @@ const brevo = createBrevoClient(process.env);
 // Fenêtre d'inscription au concours de Noël ; CONCOURS_DEBUT / CONCOURS_FIN (ISO) servent aux tests.
 const CONCOURS_DEBUT = Date.parse(process.env.CONCOURS_DEBUT || '') || CONCOURS.debut;
 const CONCOURS_FIN = Date.parse(process.env.CONCOURS_FIN || '') || CONCOURS.fin;
+
+// Concours de Noël du calendrier de l'Avent (avent-chances.js). AVENT_HORLOGE (ISO) fige l'heure : tests seulement.
+const avent = createAventStore({ file: defaultAventFile() });
+const aventNow = () => Date.parse(process.env.AVENT_HORLOGE || '') || Date.now();
 
 // Tolérance sur l'horodatage de signature Stripe (valeur par défaut des SDK Stripe)
 const STRIPE_TOLERANCE_SECONDS = 300;
@@ -637,6 +642,15 @@ const server = http.createServer((req, res) => {
     });
   }
 
+  // Concours de Noël de l'Avent (avent.html) : participation, chances, partage ; export et effacement admin.
+  if (pathname.startsWith('/api/avent/')) {
+    return handleAvent(req, res, pathname).catch(err => {
+      console.error('[Avent] Erreur :', err.message);
+      recordServerIncident(err, { path: pathname, errorCode: 'AVENT', httpStatus: 500 });
+      if (!res.headersSent) sendJson(res, err.status === 507 ? 507 : 500, { error: 'Concours indisponible' });
+    });
+  }
+
   // Inscription par mail depuis le site (bloc <kyran-inscription> de components.js).
   if (req.method === 'POST' && pathname === '/api/inscription') {
     return handleInscription(req, res).catch(err => {
@@ -834,6 +848,65 @@ async function handleCommande(req, res) {
 
 // Navigateur → serveur : inscription par mail (email, source, consentement, utm).
 // Origine du site obligatoire, 10 essais par IP et par heure, champ piège « site_web » pour les robots.
+async function handleAvent(req, res, pathname) {
+  const now = aventNow();
+  avent.purge(now);
+  // Administration : export pour le tirage et effacement (chance test, demande d'effacement).
+  if (req.method === 'GET' && pathname === '/api/avent/chances') {
+    if (!requireAdmin(req, res)) return;
+    const list = avent.list();
+    return sendJson(res, 200, { participants: list.length, chances: list.reduce((n, p) => n + p.chances, 0), liste: list });
+  }
+  if (req.method === 'POST' && pathname === '/api/avent/effacer') {
+    if (!requireAdmin(req, res)) return;
+    let data;
+    try { data = parseJsonBody(await readBody(req, 4096)); } catch (err) { return sendJson(res, err.status || 400, { error: 'Bad Request' }); }
+    const email = normalizeEmail(data && data.email);
+    if (!email) return sendJson(res, 400, { error: 'Adresse e-mail invalide' });
+    const efface = avent.effacer(email);
+    await avent.flush();
+    return sendJson(res, 200, { efface });
+  }
+  if (req.method !== 'POST' || !['/api/avent/participer', '/api/avent/chance', '/api/avent/partage'].includes(pathname)) {
+    return sendJson(res, 404, { error: 'Not Found' });
+  }
+  const origin = req.headers.origin;
+  if (!origin || !ALLOWED_ORIGINS.includes(origin)) return sendJson(res, 403, { error: 'Forbidden' });
+  if (rateLimited(`avent:${clientIp(req)}`, 120, 60 * 60 * 1000)) return sendJson(res, 429, { error: 'Trop d’essais, réessaie plus tard' });
+  let data;
+  try {
+    data = parseJsonBody(await readBody(req, 4096));
+  } catch (err) {
+    return sendJson(res, err.status || 400, { error: 'Bad Request' });
+  }
+  if (!data) return sendJson(res, 400, { error: 'JSON invalide' });
+  const email = normalizeEmail(data.email);
+  if (!email) return sendJson(res, 400, { error: 'Adresse mail invalide' });
+  if (now < AVENT_CONCOURS.debut) return sendJson(res, 403, { error: 'Le concours ouvre le 1er décembre à minuit.' });
+  if (now >= AVENT_CONCOURS.fin) return sendJson(res, 403, { error: 'Le concours est terminé depuis le 24 décembre à midi.' });
+
+  if (pathname === '/api/avent/participer') {
+    // Robot : le champ caché est rempli. Réponse identique à un succès, rien n'est enregistré.
+    if (typeof data.site_web === 'string' && data.site_web.trim()) return sendJson(res, 200, { ok: true, chances: 0, cases: [] });
+    if (data.consentement !== true) return sendJson(res, 400, { error: 'Coche la case d’accord pour participer.' });
+    if (rateLimited(`avent-inscrire:${clientIp(req)}`, 10, 60 * 60 * 1000)) return sendJson(res, 429, { error: 'Trop d’essais, réessaie plus tard' });
+    const etat = avent.participer(email, now);
+    await avent.flush();
+    return sendJson(res, etat === 'created' ? 201 : 200, { ok: true, nouveau: etat === 'created', consentement: AVENT_CONSENT_TEXT, ...avent.bilan(email, now) });
+  }
+  if (pathname === '/api/avent/chance') {
+    const etat = avent.chance(email, Number(data.jour), Number.isInteger(data.choix) ? data.choix : -1, now);
+    if (etat === 'inconnu') return sendJson(res, 404, { error: 'Adresse non inscrite au concours' });
+    if (etat === 'ferme') return sendJson(res, 400, { error: 'Case pas encore ouverte' });
+    await avent.flush();
+    return sendJson(res, 200, { resultat: etat, ...avent.bilan(email, now) });
+  }
+  const etat = avent.partage(email, now);
+  if (etat === 'inconnu') return sendJson(res, 404, { error: 'Adresse non inscrite au concours' });
+  await avent.flush();
+  return sendJson(res, 200, { resultat: etat, ...avent.bilan(email, now) });
+}
+
 async function handleInscription(req, res) {
   const origin = req.headers.origin;
   if (!origin || !ALLOWED_ORIGINS.includes(origin)) return sendJson(res, 403, { error: 'Forbidden' });

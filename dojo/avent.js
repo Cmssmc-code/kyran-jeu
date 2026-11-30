@@ -263,8 +263,9 @@ function init(root) {
   const bilan = h('p', { class: 'av-bilan' });
   const grille = h('ol', { class: 'av-grille', 'aria-label': 'Les 24 cases du calendrier' });
   const panneau = h('section', { class: 'av-defi', id: 'avent-defi', 'aria-live': 'polite' });
+  const concours = creerConcours();
   root.textContent = '';
-  root.append(statut, h('div', { class: 'av-calendrier' }, [grille, bilan]), panneau);
+  root.append(statut, concours.el, h('div', { class: 'av-calendrier' }, [grille, bilan]), panneau);
   root.removeAttribute('aria-busy');
 
   function rendreStatut() {
@@ -426,7 +427,7 @@ function init(root) {
     voir.addEventListener('click', () => { const r = lireResultats()[jour]; if (r) jouerPartie(r); });
     const defier = h('button', { type: 'button', class: 'btn btn-secondary', text: '📤 Défier un ami' });
     const info = h('p', { class: 'av-info', 'aria-live': 'polite' });
-    defier.addEventListener('click', () => partagerTexte(
+    defier.addEventListener('click', () => concours.partager() || partagerTexte(
       'Calendrier de l’Avent KYRAN, ' + (jour === 0 ? 'défi d’entraînement' : 'case du ' + dateDuJour(jour)) + ' : combien de tours vas-tu gagner ? ',
       LIEN_NU + (jour ? '?jour=' + jour : ''), info));
     apres.append(
@@ -457,6 +458,7 @@ function init(root) {
     function repondre(b) {
       if (lireResultats()[jour]) return;
       const ok = b === defi.reponse;
+      if (jour) concours.repondre(jour, b);
       if (!ok && essais === 0) {
         essais = 1;
         const btn = choix.children[b];
@@ -558,6 +560,113 @@ function init(root) {
     }
     rendreStatut();
   }, 60000);
+}
+
+// ── Concours de Noël (règlement : /concours-noel.html) ────────────────────
+// Le mail est donné une fois (case d'accord) puis gardé sur l'appareil. Chaque réponse part au
+// serveur, qui vérifie la bonne réponse : 1 chance par case réussie, 2 essais par case. À
+// l'inscription, les cases déjà réussies sur l'appareil sont envoyées (rattrapage). Le bouton
+// « Partager » donne +1 chance par jour.
+const API_CONCOURS = 'https://kyran-webhook-production.up.railway.app/api/avent/';
+const CLE_MAIL = 'kyran-avent-mail';
+
+async function appelConcours(route, corps) {
+  const rep = await fetch(API_CONCOURS + route, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps)
+  });
+  const data = await rep.json().catch(() => ({}));
+  if (!rep.ok) throw Object.assign(new Error(data.error || 'Concours indisponible pour le moment.'), { status: rep.status });
+  return data;
+}
+
+function creerConcours() {
+  const el = h('section', { class: 'av-concours', 'aria-labelledby': 'av-concours-titre' });
+  let mail = '';
+  try { mail = localStorage.getItem(CLE_MAIL) || ''; } catch (e) { /* stockage indisponible */ }
+  let chances = null;
+  const titre = h('h2', { class: 'av-concours-titre', id: 'av-concours-titre', text: '🎁 Concours de Noël : des KYRAN à gagner' });
+  const regle = h('p', { class: 'av-concours-regle', text: '1 KYRAN à gagner par tranche de 20 participants, jusqu’à 5 (au moins 1). Chaque case réussie = 1 chance. Partager le calendrier = 1 chance de plus par jour. Tirages le 14 et le 24 décembre.' });
+  const compteur = h('p', { class: 'av-concours-compteur', 'aria-live': 'polite' });
+  const info = h('p', { class: 'av-concours-info', 'aria-live': 'polite' });
+  const partagerBtn = h('button', { type: 'button', class: 'btn btn-secondary', text: '📤 Partager (+1 chance par jour)' });
+  const lienRegle = h('a', { href: '/concours-noel.html', text: 'Règlement' });
+
+  const champ = h('input', { type: 'email', name: 'email', required: 'required', autocomplete: 'email', placeholder: 'ton@mail.fr', 'aria-label': 'Ton adresse mail' });
+  const piege = h('input', { type: 'text', name: 'site_web', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true', class: 'av-piege' });
+  const accord = h('input', { type: 'checkbox', name: 'accord', required: 'required', id: 'av-accord' });
+  const envoyer = h('button', { type: 'submit', class: 'btn btn-primary', text: 'Je participe' });
+  const form = h('form', { class: 'av-concours-form', novalidate: 'novalidate' }, [
+    h('div', { class: 'av-concours-ligne' }, [champ, envoyer]),
+    piege,
+    h('label', { class: 'av-concours-accord', for: 'av-accord' }, [accord,
+      h('span', { text: ' J’accepte le règlement et que KYRAN garde mon mail pour le tirage, puis l’efface après.' })])
+  ]);
+
+  function rendre() {
+    form.hidden = Boolean(mail);
+    compteur.hidden = partagerBtn.hidden = !mail;
+    if (mail) compteur.textContent = 'Tes chances : ' + (chances === null ? '…' : chances);
+  }
+  const garder = (d) => { if (d && typeof d.chances === 'number') chances = d.chances; rendre(); };
+
+  // Cases réussies sur l'appareil mais pas encore comptées par le serveur.
+  async function rattraper(casesServeur) {
+    const res = lireResultats();
+    for (const j of Object.keys(res).map(Number)) {
+      if (j >= 1 && res[j].ok && !casesServeur.includes(j)) {
+        try { garder(await appelConcours('chance', { email: mail, jour: j, choix: res[j].choix })); } catch (e) { /* case suivante */ }
+      }
+    }
+  }
+
+  async function participer(adresse, avecAccord) {
+    const d = await appelConcours('participer', { email: adresse, consentement: avecAccord, site_web: piege.value });
+    mail = adresse;
+    try { localStorage.setItem(CLE_MAIL, mail); } catch (e) { /* stockage indisponible */ }
+    garder(d);
+    await rattraper(d.cases || []);
+  }
+
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    info.textContent = '';
+    const adresse = champ.value.trim();
+    if (!champ.checkValidity() || !adresse) { info.textContent = 'Écris une adresse mail valide.'; return; }
+    if (!accord.checked) { info.textContent = 'Coche la case d’accord pour participer.'; return; }
+    envoyer.disabled = true;
+    try {
+      await participer(adresse, true);
+      info.textContent = 'C’est noté ! Chaque case réussie compte maintenant.';
+    } catch (e) {
+      info.textContent = e.message;
+    } finally {
+      envoyer.disabled = false;
+    }
+  });
+
+  partagerBtn.addEventListener('click', () => {
+    partagerTexte('Calendrier de l’Avent KYRAN : une case par jour, et des jeux à gagner. ', LIEN_NU, info);
+    partager();
+  });
+
+  // +1 chance par jour : renvoie false pour que l'appelant fasse aussi son partage.
+  function partager() {
+    if (mail) appelConcours('partage', { email: mail }).then(garder).catch(() => {});
+    return false;
+  }
+
+  el.append(titre, regle, form, compteur, h('div', { class: 'av-concours-actions' }, [partagerBtn, lienRegle]), info);
+  rendre();
+  // Déjà inscrit sur cet appareil : relit le compteur et rattrape les cases réussies hors ligne.
+  if (mail) participer(mail, true).catch(() => { compteur.textContent = 'Tes chances : à revoir plus tard (serveur injoignable).'; });
+
+  return {
+    el,
+    partager,
+    repondre(jour, choix) {
+      if (mail) appelConcours('chance', { email: mail, jour, choix }).then(garder).catch(() => {});
+    }
+  };
 }
 
 async function copierTexte(texte, info) {

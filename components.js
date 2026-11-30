@@ -249,10 +249,10 @@ function whenParsed(callback) {
 }
 
 // Du 1er novembre au 16 décembre, le bandeau d'annonce rappelle la date limite de commande pour Noël
-// (même règle que js/livraison.js : 16 décembre + 6 jours ouvrés = 24 décembre) ; du 17 au 24 décembre,
-// il reprend son texte normal (plus de remise en main propre : règle du 19/11/2026). Fait au chargement,
-// car le HTML prérendu ne doit pas dépendre de la date du build.
-var CONCOURS_BANDEAU = { debut: Date.parse('2026-12-04T17:30:00Z'), fin: Date.parse('2026-12-14T23:00:00Z') };
+// (même règle que js/livraison.js : 16 décembre + 6 jours ouvrés = 24 décembre), en texte court qui tient
+// sur une ligne à 390 px (contrôle qualité du 30/11/2026). Du 17 au 24 décembre midi, il mène au concours
+// du calendrier de l'Avent. Fait au chargement, car le HTML prérendu ne doit pas dépendre de la date du build.
+var CONCOURS_BANDEAU = { debut: Date.parse('2026-12-16T23:00:00Z'), fin: Date.parse('2026-12-24T11:00:00Z') };
 
 function initNoelAnnouncement() {
   var now = new Date();
@@ -260,13 +260,12 @@ function initNoelAnnouncement() {
   if (now < new Date(y, 10, 1) || now >= new Date(y, 11, 25)) return;
   var text = document.querySelector('.announcement-text');
   if (!text) return;
-  // Concours de Noël (04/12 18h30 → 14/12 inclus) : le bandeau mène au règlement et à l'inscription.
   if (now.getTime() >= CONCOURS_BANDEAU.debut && now.getTime() < CONCOURS_BANDEAU.fin) {
-    text.innerHTML = '<a href="/concours-noel.html" style="color:inherit"><strong>5 jeux KYRAN à gagner</strong> sur Instagram, TikTok et par mail<span class="announcement-extra">, jusqu’au 13&nbsp;décembre</span></a>';
+    text.innerHTML = '<a href="/avent.html" style="color:inherit"><strong>Calendrier de l’Avent</strong>&nbsp;: des KYRAN à gagner<span class="announcement-extra">, jusqu’au 24&nbsp;décembre midi</span></a>';
     return;
   }
   if (now <= new Date(y, 11, 16, 23, 59)) {
-    text.innerHTML = '<strong>9,99&nbsp;&euro;</strong> &middot; Noël&nbsp;: commandez avant le 16&nbsp;décembre<span class="announcement-extra"> pour l’avoir sous le sapin</span>';
+    text.innerHTML = '<strong>9,99&nbsp;&euro;</strong> &middot; Noël&nbsp;: commande avant le 16/12<span class="announcement-extra"> pour l’avoir sous le sapin</span>';
   }
 }
 
@@ -415,7 +414,7 @@ function renderFooterHtml() {
             <p><a href="${ROOT}regle.html">R&egrave;gles du jeu</a></p>
             <p><a href="${ROOT}minijeu.html">Jouer à KYRAN</a></p>
             <p><a href="${ROOT}ou-acheter.html">Où acheter KYRAN</a></p>
-            <p><a href="${ROOT}ressources-gratuites.html">Ressources gratuites</a></p>
+            <p><a href="${ROOT}ressources-gratuites.html">Ressources à imprimer</a></p>
             <p><a href="${ROOT}dossier-presse.html">Espace Presse</a></p>
             <p><a href="mailto:contact@kyran-jeu.fr">contact@kyran-jeu.fr</a></p>
           </div>

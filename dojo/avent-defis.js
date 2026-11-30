@@ -35,24 +35,24 @@ export const DEFI_ESSAI = {
     '2': ['n30', 'n3']
   },
   reponse: 1,
-  explication: 'Ton 36 est la carte la plus forte de la table : il gagne son pli, quoi que jouent les autres. Ton 1 est la plus faible : n’importe quelle carte le bat. Tu fais donc exactement 1 pli.'
+  explication: 'Ton 36 est la carte la plus forte de la table : il gagne son tour, quoi que jouent les autres. Ton 1 est la plus faible : n’importe quelle carte le bat. Tu fais donc exactement 1 tour.'
 };
 
 // <defis:debut> (généré par scripts/avent-import.mjs depuis _notes/avent/defis.md)
 export const DEFIS = [
   {
     jour: 1,
-    niveau: "facile",
+    niveau: "moyen",
     joueurs: 3,
-    cartes: 2,
+    cartes: 3,
     donneur: 2,
     mains: {
-      '0': ['n36', 'n35'],
-      '1': ['n12', 'n3'],
-      '2': ['n20', 'n7']
+      '0': ['n36', 'n26', 'n10'],
+      '1': ['n30', 'n8', 'n7'],
+      '2': ['n25', 'n9', 'n1']
     },
     reponse: 2,
-    explication: "Le 36 et le 35 sont les deux plus fortes cartes de la table. Personne ne peut les battre : tu ramasses les deux plis."
+    explication: "Ton 36 gagne toujours. Le 30 de Joueur 1 bat ton 26 ou ton 10, mais une seule fois, et le 25 de Joueur 2 ne bat que ton 10. Quoi qu'ils fassent, tu gardes de quoi gagner un deuxième tour : 2."
   },
   {
     jour: 2,
@@ -66,7 +66,7 @@ export const DEFIS = [
       '2': ['n27', 'n9']
     },
     reponse: 0,
-    explication: "Ton 2 et ton 1 sont les plus petites cartes de la table : toutes les cartes des autres sont plus fortes. Aucun pli pour toi. Si tu as parié 0, c'est parfait !"
+    explication: "Ton 2 et ton 1 sont les plus petites cartes de la table : toutes les cartes des autres sont plus fortes. Aucun tour pour toi. Si tu as parié 0, c'est parfait !"
   },
   {
     jour: 3,
@@ -80,7 +80,7 @@ export const DEFIS = [
       '2': ['n30', 'n17', 'n9']
     },
     reponse: 2,
-    explication: "Ton 36 et ton 35 gagnent chacun leur pli. Ton 1 est la plus petite carte Nombre : il ne bat jamais rien."
+    explication: "Ton 36 et ton 35 gagnent chacun leur tour. Ton 1 est la plus petite carte Nombre : il ne bat jamais rien."
   },
   {
     jour: 4,
@@ -109,7 +109,7 @@ export const DEFIS = [
       '2': ['n20', 'n12', 'n5']
     },
     reponse: 0,
-    explication: "Trois belles cartes, et pourtant… Joueur 1 a le 34, le 35 et le 36. À chaque pli, il pose une carte plus forte que la tienne : 0 pli."
+    explication: "Trois belles cartes, et pourtant… Joueur 1 a le 34, le 35 et le 36. À chaque tour, il pose une carte plus forte que la tienne : 0 tour."
   },
   {
     jour: 6,
@@ -138,7 +138,7 @@ export const DEFIS = [
       '2': ['n36', 'n6', 'n5']
     },
     reponse: 2,
-    explication: "Joueur 2 a le 36 : il prend un pli, c'est sûr. Sur les deux autres plis, tes cartes battent tout ce qui reste en face (9 au plus)."
+    explication: "Joueur 2 a le 36 : il prend un tour, c'est sûr. Sur les deux autres tours, tes cartes battent tout ce qui reste en face (9 au plus)."
   },
   {
     jour: 8,
@@ -155,7 +155,7 @@ export const DEFIS = [
       '5': ['n24', 'n2']
     },
     reponse: 1,
-    explication: "Ton 36 gagne son pli, même à 6 joueurs. Ton 1 est la plus petite carte Nombre : il ne bat personne."
+    explication: "Ton 36 gagne son tour, même à 6 joueurs. Ton 1 est la plus petite carte Nombre : il ne bat personne."
   },
   {
     jour: 9,
@@ -169,7 +169,7 @@ export const DEFIS = [
       '2': ['n29', 'n28', 'n27', 'n4', 'n3']
     },
     reponse: 4,
-    explication: "Tes 36, 35, 34 et 33 sont les quatre plus fortes : 4 plis sûrs. Ton 7 bat le 1, le 2, le 3 et le 4, mais quand tu le poses, les autres répondent avec une grosse carte. 4 plis."
+    explication: "Tes 36, 35, 34 et 33 sont les quatre plus fortes : 4 tours sûrs. Ton 7 bat le 1, le 2, le 3 et le 4, mais quand tu le poses, les autres répondent avec une grosse carte. 4 tours."
   },
   {
     jour: 10,
@@ -183,7 +183,7 @@ export const DEFIS = [
       '2': ['n8', 'n7', 'n6', 'n5']
     },
     reponse: 2,
-    explication: "Tes 35, 34 et 33 battent tout, sauf le 36 de Joueur 1. Il le garde et le pose juste après toi, sur une de tes grosses cartes : tu n'arrives jamais à glisser ton 1 dessous. 2 plis."
+    explication: "Tes 35, 34 et 33 battent tout, sauf le 36 de Joueur 1. Il le garde et le pose juste après toi, sur une de tes grosses cartes : tu n'arrives jamais à glisser ton 1 dessous. 2 tours."
   },
   {
     jour: 11,
@@ -198,7 +198,7 @@ export const DEFIS = [
       '3': ['n7', 'n6', 'n5', 'n4']
     },
     reponse: 2,
-    explication: "Ton 36 gagne. Tes 20, 19 et 18 ne craignent que le 22 et le 21 de Joueur 1 : il peut en battre deux, pas trois. 2 plis, quoi qu'il arrive."
+    explication: "Ton 36 gagne. Tes 20, 19 et 18 ne craignent que le 22 et le 21 de Joueur 1 : il peut en battre deux, pas trois. 2 tours, quoi qu'il arrive."
   },
   {
     jour: 12,
@@ -213,7 +213,7 @@ export const DEFIS = [
       '3': ['n10', 'n9', 'n8', 'n7']
     },
     reponse: 1,
-    explication: "En face, trois cartes battent toutes les tiennes : le 36, le 35 et le 34. Chacune te prend un pli. Sur 4 plis, il t'en reste 1."
+    explication: "En face, trois cartes battent toutes les tiennes : le 36, le 35 et le 34. Chacune te prend un tour. Sur 4 tours, il t'en reste 1."
   },
   {
     jour: 13,
@@ -229,7 +229,7 @@ export const DEFIS = [
       '4': ['n33', 'n18', 'n17', 'n16']
     },
     reponse: 0,
-    explication: "Quatre adversaires ont chacun une carte plus forte que ton 32 : 36, 35, 34 et 33. Il y a 4 plis, et chaque fois l'un d'eux peut poser la sienne au-dessus de toi. 0 pli : même ton 32 ne passe pas."
+    explication: "Quatre adversaires ont chacun une carte plus forte que ton 32 : 36, 35, 34 et 33. Il y a 4 tours, et chaque fois l'un d'eux peut poser la sienne au-dessus de toi. 0 tour : même ton 32 ne passe pas."
   },
   {
     jour: 14,
@@ -246,7 +246,7 @@ export const DEFIS = [
       '5': ['n13', 'n12', 'n11']
     },
     reponse: 0,
-    explication: "Trois adversaires ont une carte plus forte que ton 33 : le 36, le 35 et le 34. Toi, tu n'as que deux grosses cartes. Même si tu jettes ton 1 quand l'une d'elles tombe, il leur en reste une pour chacune des tiennes : 0 pli."
+    explication: "Trois adversaires ont une carte plus forte que ton 33 : le 36, le 35 et le 34. Toi, tu n'as que deux grosses cartes. Même si tu jettes ton 1 quand l'une d'elles tombe, il leur en reste une pour chacune des tiennes : 0 tour."
   },
   {
     jour: 15,
@@ -261,7 +261,7 @@ export const DEFIS = [
       '3': ['n11', 'n10', 'n9', 'n8']
     },
     reponse: 1,
-    explication: "Tu joues en dernier au premier pli : si personne ne pose plus de 30, ton 30 gagne ; si une grosse carte tombe, tu glisses ton 1 dessous et elle est gâchée. Mais ils ont trois cartes plus fortes que tes 31 et 30 (36, 35, 32) : ils t'en prennent au moins une. 1 pli."
+    explication: "Tu joues en dernier au premier tour : si personne ne pose plus de 30, ton 30 gagne ; si une grosse carte tombe, tu glisses ton 1 dessous et elle est gâchée. Mais ils ont trois cartes plus fortes que tes 31 et 30 (36, 35, 32) : ils t'en prennent au moins une. 1 tour."
   },
   {
     jour: 16,
@@ -275,7 +275,7 @@ export const DEFIS = [
       '2': ['n34', 'n28', 'n20', 'n9', 'n3']
     },
     reponse: 1,
-    explication: "Ton 36 gagne un pli. Pour chacune de tes autres cartes, il y a plus fort en face : 35 ou 34 sur ton 33, 30 ou 28 sur ton 24, 22 ou 20 sur ton 12, 10 ou 9 sur ton 6. Les autres en ont assez pour toutes les battre : 1 pli."
+    explication: "Ton 36 gagne un tour. Pour chacune de tes autres cartes, il y a plus fort en face : 35 ou 34 sur ton 33, 30 ou 28 sur ton 24, 22 ou 20 sur ton 12, 10 ou 9 sur ton 6. Les autres en ont assez pour toutes les battre : 1 tour."
   },
   {
     jour: 17,
@@ -290,7 +290,7 @@ export const DEFIS = [
       '3': ['n32', 'n31', 'n4', 'n1']
     },
     reponse: 1,
-    explication: "Ta Mystique, posée à 37, bat toutes les cartes de la table : 1 pli sûr. Le reste ne passe pas : six cartes en face battent ton 30 (du 31 au 36), et les autres ont bien plus de grosses cartes que toi."
+    explication: "Ta Mystique, posée à 37, bat toutes les cartes de la table : 1 tour sûr. Le reste ne passe pas : six cartes en face battent ton 30 (du 31 au 36), et les autres ont bien plus de grosses cartes que toi."
   },
   {
     jour: 18,
@@ -304,7 +304,7 @@ export const DEFIS = [
       '2': ['n26', 'n3']
     },
     reponse: 1,
-    explication: "Ton Sceau du Destin vaut 27, comme le 27 de Joueur 1. À égalité, une carte Pouvoir bat une carte Nombre : ton 27 bat le sien et le 26. Ton 1 ne gagne rien : 1 pli."
+    explication: "Ton Sceau du Destin vaut 27, comme le 27 de Joueur 1. À égalité, une carte Pouvoir bat une carte Nombre : ton 27 bat le sien et le 26. Ton 1 ne gagne rien : 1 tour."
   },
   {
     jour: 19,
@@ -318,7 +318,7 @@ export const DEFIS = [
       '2': ['n4', 'n3', 'n2']
     },
     reponse: 1,
-    explication: "Joueur 1 a le 36 et le 35 pour couvrir ton 20 et ton 19. Mais ta Bénédiction des Ancêtres l'oblige à poser tout de suite sa plus faible carte, le 5 : ton 20 gagne ce pli-là. Il lui reste ses deux grosses pour le reste : 1 pli."
+    explication: "Joueur 1 a le 36 et le 35 pour couvrir ton 20 et ton 19. Mais ta Bénédiction des Ancêtres l'oblige à poser tout de suite sa plus faible carte, le 5 : ton 20 gagne ce tour-là. Il lui reste ses deux grosses pour le reste : 1 tour."
   },
   {
     jour: 20,
@@ -333,7 +333,7 @@ export const DEFIS = [
       '3': ['n34', 'n18', 'n8']
     },
     reponse: 1,
-    explication: "Tu joues en dernier au premier pli. Pose ton Voile du Néant : il échange sa valeur (3) avec la plus forte carte déjà posée. Tu prends sa force, l'autre récupère ton 3 : tu gagnes le pli. Ton 2 et ton 1 ne battent personne : 1 pli."
+    explication: "Tu joues en dernier au premier tour. Pose ton Voile du Néant : il échange sa valeur (3) avec la plus forte carte déjà posée. Tu prends sa force, l'autre récupère ton 3 : tu gagnes le tour. Ton 2 et ton 1 ne battent personne : 1 tour."
   },
   {
     jour: 21,
@@ -348,7 +348,7 @@ export const DEFIS = [
       '3': ['n32', 'n31', 'n5']
     },
     reponse: 2,
-    explication: "Au premier pli, tu joues en dernier : ton Voile du Néant vole la plus forte carte posée et gagne. Tu ouvres alors le pli suivant avec ta Mystique à 37 : personne ne la bat. 2 plis. Garde le Voile pour le premier pli : plus tard, tu risques de ne plus jouer en dernier, et posé en premier il ne fait rien."
+    explication: "Au premier tour, tu joues en dernier : ton Voile du Néant vole la plus forte carte posée et gagne. Tu ouvres alors le tour suivant avec ta Mystique à 37 : personne ne la bat. 2 tours. Garde le Voile pour le premier tour : plus tard, tu risques de ne plus jouer en dernier, et posé en premier il ne fait rien."
   },
   {
     jour: 22,
@@ -365,7 +365,7 @@ export const DEFIS = [
       '5': ['n9', 'n8']
     },
     reponse: 0,
-    explication: "Si tu ouvres avec ton Voile du Néant, il n'a rien à échanger : il vaut juste 34, et le 35 ou le 36 passe derrière. Si tu ouvres avec ton 1, les autres jettent leurs petites cartes : c'est Joueur 3, 4 ou 5 qui ouvre le pli suivant, ton Voile ne peut voler qu'une petite carte et Joueur 1 pose son 36 après toi. 0 pli."
+    explication: "Si tu ouvres avec ton Voile du Néant, il n'a rien à échanger : il vaut juste 34, et le 35 ou le 36 passe derrière. Si tu ouvres avec ton 1, les autres jettent leurs petites cartes : c'est Joueur 3, 4 ou 5 qui ouvre le tour suivant, ton Voile ne peut voler qu'une petite carte et Joueur 1 pose son 36 après toi. 0 tour."
   },
   {
     jour: 23,
@@ -380,7 +380,7 @@ export const DEFIS = [
       '3': ['n34', 'n8', 'n7']
     },
     reponse: 1,
-    explication: "Joueur 1 joue juste après toi et son Voile du Néant vole la première grosse carte que tu poses : il prend sa valeur, tu récupères son 3. Mais il n'a qu'un Voile : une fois qu'il l'a joué, ta deuxième grosse carte (Mystique à 37 ou 36) passe. 1 pli."
+    explication: "Joueur 1 joue juste après toi et son Voile du Néant vole la première grosse carte que tu poses : il prend sa valeur, tu récupères son 3. Mais il n'a qu'un Voile : une fois qu'il l'a joué, ta deuxième grosse carte (Mystique à 37 ou 36) passe. 1 tour."
   },
   {
     jour: 24,
@@ -396,7 +396,7 @@ export const DEFIS = [
       '4': ['n22', 'n12']
     },
     reponse: 0,
-    explication: "Joueur 1, juste à ta gauche, joue toujours après toi et garde son Voile du Néant (34). Dès que tu poses ta Mystique à 37, il pose son Voile et échange : il prend ton 37, toi son 34, et il gagne. Ton 2 ne bat personne : 0 pli."
+    explication: "Joueur 1, juste à ta gauche, joue toujours après toi et garde son Voile du Néant (34). Dès que tu poses ta Mystique à 37, il pose son Voile et échange : il prend ton 37, toi son 34, et il gagne. Ton 2 ne bat personne : 0 tour."
   }
 ];
 

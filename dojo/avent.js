@@ -91,7 +91,7 @@ export function lienDuDefi(jour) {
 export function texteDePartage(jour, resultat) {
   const quoi = jour === 0 ? 'le défi d’essai' : 'le défi du ' + jour + ' décembre';
   const bilan = resultat == null ? '' : resultat ? ' Réussi !' : ' Raté, à toi de faire mieux !';
-  return 'Calendrier de l’Avent KYRAN : ' + quoi + '. Combien de plis fais-tu ?' + bilan;
+  return 'Calendrier de l’Avent KYRAN : ' + quoi + '. Combien de tours fais-tu ?' + bilan;
 }
 
 /** Repère d'achat transmis à Stripe (client_reference_id). */
@@ -148,23 +148,40 @@ export function bilanDePartage(jour, resultats, jourMax) {
     const s = serie(resultats, jourMax);
     lignes.push('Score ' + score(resultats, jourMax) + '/' + jourMax + (s > 1 ? ' · série de ' + s + ' jours 🔥' : ''));
   }
-  lignes.push('Combien de plis fais-tu ? ' + LIEN_NU);
+  lignes.push('Combien de tours fais-tu ? ' + LIEN_NU);
   return lignes.join('\n');
 }
 
 // ── Interface ──────────────────────────────────────────────────────────────
 
-/** Consigne courte de chaque case (game designer, 30/11/2026) : qui commence et la question. */
-const QUESTION = 'Combien de plis es-tu sûr de gagner, même contre tous ?';
+/** Consigne courte de chaque case (game designer, 30/11/2026) : qui commence et la question, sans jargon (« tour » pour un pli). */
+const QUESTION = 'Combien de tours es-tu sûr de gagner, même contre tous ?';
 const CONSIGNES = {
-  17: 'Ta Mystique vaut 0 ou 37, au choix. Combien de plis sûrs ?',
-  18: 'Ton Pouvoir 27 bat un Nombre 27. Combien de plis sûrs ?',
-  19: 'Ton Pouvoir force un rival à poser sa plus faible carte. Plis sûrs ?',
-  20: 'Ton Voile échange sa valeur avec la plus forte carte posée. Plis sûrs ?',
-  21: 'Tu as la Mystique (0 ou 37) et le Voile. Combien de plis sûrs ?',
-  22: 'Ton Voile échange avec une carte déjà posée, pas avant. Combien de plis sûrs ?',
-  23: 'Un rival a un Voile qui vole ta première grosse carte. Combien de plis ?',
-  24: 'Ta Mystique vaut 0 ou 37, un rival a un Voile. Combien de plis ?'
+  0: 'Le plus fort gagne chaque tour. Tu commences. Combien de tours es-tu sûr de gagner ?',
+  1: 'Tu commences. Combien de tours es-tu sûr de gagner, même contre tous ?',
+  2: 'Joueur 1 commence. Combien de tours es-tu sûr de gagner, même contre tous ?',
+  3: 'Joueur 2 commence. Combien de tours es-tu sûr de gagner, même contre tous ?',
+  4: 'Tu commences. Combien de tours es-tu sûr de gagner, même contre tous ?',
+  5: 'Tu commences. Combien de tours es-tu sûr de gagner, même contre tous ?',
+  6: 'Joueur 1 commence. Combien de tours es-tu sûr de gagner, même contre tous ?',
+  7: 'Joueur 2 commence. Combien de tours es-tu sûr de gagner, même contre tous ?',
+  8: 'Joueur 5 commence. Combien de tours es-tu sûr de gagner, même contre tous ?',
+  9: 'Tu commences. Combien de tours es-tu sûr de gagner, même contre tous ?',
+  10: 'Joueur 1 commence. Combien de tours es-tu sûr de gagner, même contre tous ?',
+  11: 'Joueur 3 commence. Combien de tours es-tu sûr de gagner, même contre tous ?',
+  12: 'Tu commences. Combien de tours es-tu sûr de gagner, même contre tous ?',
+  13: 'Tu commences. Combien de tours es-tu sûr de gagner, même contre tous ?',
+  14: 'Joueur 1 commence. Combien de tours es-tu sûr de gagner, même contre tous ?',
+  15: 'Joueur 1 commence. Combien de tours es-tu sûr de gagner, même contre tous ?',
+  16: 'Tu commences. Combien de tours es-tu sûr de gagner, même contre tous ?',
+  17: 'Ta carte spéciale vaut 0 ou 37, au choix. Combien de tours sûrs ?',
+  18: 'Ta carte à pouvoir 27 bat une carte 27 ordinaire. Combien de tours sûrs ?',
+  19: 'Ta carte 20 oblige un rival à jouer sa plus faible carte. Tours sûrs ?',
+  20: 'Ta carte 3 échange sa valeur avec la plus forte carte posée. Tours sûrs ?',
+  21: 'Ta carte 3 échange sa valeur, ta carte spéciale vaut 0 ou 37. Tours sûrs ?',
+  22: 'Ta carte 34 échange avec une carte déjà posée, pas avant. Combien de tours sûrs ?',
+  23: 'Un rival a une carte qui vole ta première grosse carte. Combien de tours ?',
+  24: 'Ta carte spéciale vaut 0 ou 37, un rival peut l’échanger. Combien de tours ?'
 };
 
 const CARD_DIR = '/dojo/img/cartes/';
@@ -374,9 +391,9 @@ function init(root) {
     panneau.append(main(0), autres);
 
     // Réponse : une 2e chance avec l'indice.
-    const choix = h('div', { class: 'av-choix', role: 'group', 'aria-label': 'Ta réponse, en nombre de plis' });
+    const choix = h('div', { class: 'av-choix', role: 'group', 'aria-label': 'Ta réponse, en nombre de tours' });
     for (let b = 0; b <= defi.cartes; b++) {
-      const btn = h('button', { type: 'button', class: 'av-rep', text: String(b), 'aria-label': b + (b > 1 ? ' plis' : ' pli') });
+      const btn = h('button', { type: 'button', class: 'av-rep', text: String(b), 'aria-label': b + (b > 1 ? ' tours' : ' tour') });
       btn.addEventListener('click', () => repondre(b));
       choix.appendChild(btn);
     }
@@ -396,7 +413,7 @@ function init(root) {
     if (indiceBtn) indiceBtn.addEventListener('click', montrerIndice);
 
     // Tapis : la partie rejouée pli par pli, sur demande.
-    const tapis = h('section', { class: 'av-tapis', 'aria-label': 'La partie, pli par pli', hidden: true });
+    const tapis = h('section', { class: 'av-tapis', 'aria-label': 'La partie, tour par tour', hidden: true });
     const tapisTete = h('p', { class: 'av-tapis-tete' });
     const tapisCompte = h('p', { class: 'av-tapis-compte' });
     const tapisPoses = h('div', { class: 'av-tapis-poses' });
@@ -410,7 +427,7 @@ function init(root) {
     const defier = h('button', { type: 'button', class: 'btn btn-secondary', text: '📤 Défier un ami' });
     const info = h('p', { class: 'av-info', 'aria-live': 'polite' });
     defier.addEventListener('click', () => partagerTexte(
-      'Calendrier de l’Avent KYRAN, ' + (jour === 0 ? 'défi d’entraînement' : 'case du ' + dateDuJour(jour)) + ' : combien de plis vas-tu gagner ? ',
+      'Calendrier de l’Avent KYRAN, ' + (jour === 0 ? 'défi d’entraînement' : 'case du ' + dateDuJour(jour)) + ' : combien de tours vas-tu gagner ? ',
       LIEN_NU + (jour ? '?jour=' + jour : ''), info));
     apres.append(
       h('div', { class: 'av-actions' }, [voir, defier]),
@@ -470,11 +487,11 @@ function init(root) {
       tapis.hidden = false;
       Object.values(cartesEnMain).forEach(el => el.classList.remove('est-jouee'));
       let plisToi = 0;
-      tapisCompte.textContent = 'Tes plis : 0';
+      tapisCompte.textContent = 'Tours gagnés : 0';
       if (!calme() && tapis.scrollIntoView) tapis.scrollIntoView({ behavior: 'smooth', block: 'center' });
       for (const pli of deroule.plis) {
         if (!vivant()) return;
-        tapisTete.textContent = 'Pli ' + pli.no + ' sur ' + deroule.plis.length;
+        tapisTete.textContent = 'Tour ' + pli.no + ' sur ' + deroule.plis.length;
         tapisPoses.textContent = '';
         tapisNote.textContent = '';
         const poses = {};
@@ -500,20 +517,20 @@ function init(root) {
         const g = poses[pli.gagnant];
         if (g) g.pose.classList.add('est-gagnante');
         if (pli.gagnant === 0) plisToi++;
-        tapisNote.textContent = (pli.gagnant === 0 ? 'Tu gagnes ce pli' : nomJoueur(pli.gagnant) + ' gagne ce pli') + ' avec ' + pli.valeur + '.';
-        tapisCompte.textContent = 'Tes plis : ' + plisToi;
+        tapisNote.textContent = (pli.gagnant === 0 ? 'Tu gagnes ce tour' : nomJoueur(pli.gagnant) + ' gagne ce tour') + ' avec ' + pli.valeur + '.';
+        tapisCompte.textContent = 'Tours gagnés : ' + plisToi;
         await pause(1200, rapide);
       }
       if (!vivant()) return;
       passer.hidden = true;
-      tapisTete.textContent = 'Fin : ' + plisToi + (plisToi > 1 ? ' plis' : ' pli') + ' pour toi';
+      tapisTete.textContent = 'Fin : ' + plisToi + (plisToi > 1 ? ' tours' : ' tour') + ' pour toi';
     }
 
     function montrerVerdict(r, ancien) {
       const ok = r.ok;
       choix.querySelectorAll('button').forEach((btn, i) => btn.classList.toggle('est-bonne', i === defi.reponse));
       verdict.textContent = '';
-      const plis = defi.reponse + (defi.reponse > 1 ? ' plis' : ' pli');
+      const plis = defi.reponse + (defi.reponse > 1 ? ' tours' : ' tour');
       verdict.appendChild(h('p', { class: 'av-resultat ' + (ok ? 'est-ok' : 'est-ko') }, [
         h('span', { class: 'av-resultat-emoji', 'aria-hidden': 'true', text: ok ? '⭐' : '🎄' }),
         h('span', { text: ok ? 'Bravo, ' + plis + ' !' : 'Raté : c’était ' + plis + '.' })

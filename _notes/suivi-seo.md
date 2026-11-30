@@ -524,3 +524,6 @@ Journal des titres (règle des 28 jours) : [`../docs/SUIVI-BLOG-SEO.md`](../docs
 - 28/11/2026 : `priceValidUntil` prolongé au 2027-12-31 (index, commander, secret-santa) : le prix 9,99 € reste valide (specialiste-seo-et-geo). Contrôle Rich Results après fusion.
 - 28/11/2026 : `sameAs` : compte TikTok @kyran.jeu ajouté à l'Organisation (index, a-propos), page itch.io de l'Initiation ajoutée au Product (index). Philibert non ajouté : fiche invisible, à revalider (specialiste-seo-et-geo).
 - 28/11/2026 : `sameAs` du Product (index) : fiche Philibert 186794 ajoutée après relecture de la fiche publique par la directrice marketing (en ligne, 9,99 €, vendu et expédié par Kyran). Aucun titre touché (specialiste-seo-et-geo).
+
+## 30/11/2026 — Modèles de mails netlinking
+- `_notes/outreach/modeles-mails.md` : première personne, plus de « petit éditeur », plus d offre d exemplaire, de « gratuit » ni de démo (règles permanentes de Corentin). L URL ressources-gratuites.html reste telle quelle.

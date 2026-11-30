@@ -585,8 +585,7 @@ function creerConcours() {
   try { mail = localStorage.getItem(CLE_MAIL) || ''; } catch (e) { /* stockage indisponible */ }
   let chances = null;
   const titre = h('h2', { class: 'av-concours-titre', id: 'av-concours-titre', text: '🎁 Concours de Noël : des KYRAN à gagner' });
-  const regle = h('p', { class: 'av-concours-regle', text: 'Chaque case réussie = 1 chance de gagner un KYRAN.
-Partage = 1 chance de plus par jour.' });
+  const regle = h('p', { class: 'av-concours-regle', text: 'Chaque case réussie = 1 chance de gagner un KYRAN.\nPartage = 1 chance de plus par jour.' });
   const compteur = h('p', { class: 'av-concours-compteur', 'aria-live': 'polite' });
   const info = h('p', { class: 'av-concours-info', 'aria-live': 'polite' });
   const partagerBtn = h('button', { type: 'button', class: 'btn btn-secondary', text: '📤 Partager (+1 chance par jour)' });

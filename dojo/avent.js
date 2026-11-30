@@ -599,7 +599,7 @@ function creerConcours() {
     h('div', { class: 'av-concours-ligne' }, [champ, envoyer]),
     piege,
     h('label', { class: 'av-concours-accord', for: 'av-accord' }, [accord,
-      h('span', { text: ' J’accepte le règlement et que KYRAN garde mon mail pour le tirage, puis l’efface après.' })])
+      h('span', { text: ' J’accepte le règlement et que KYRAN garde mon mail pour le tirage, puis l’efface après. Moins de 18 ans : avec l’accord d’un parent.' })])
   ]);
 
   function rendre() {

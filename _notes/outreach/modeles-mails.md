@@ -44,7 +44,7 @@ Je suis votre chaîne depuis [vidéo ou épisode précis].
 
 Je suis l'auteur de KYRAN, un jeu de cartes français de 3 à 6 joueurs (30 minutes) : on annonce le nombre exact de plis qu'on fera, et une manche se joue la carte sur le front. Je peux vous envoyer un exemplaire, sans engagement de vidéo.
 
-Si vous en parlez, un lien vers https://kyran-jeu.fr en description aiderait beaucoup un petit éditeur indépendant.
+Si vous en parlez, un lien vers https://kyran-jeu.fr en description m’aiderait beaucoup.
 
 Merci,
 Corentin Sence — corentin.sence@gmail.com

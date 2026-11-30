@@ -10,6 +10,13 @@ Journal des titres (règle des 28 jours) : [`../docs/SUIVI-BLOG-SEO.md`](../docs
 
 ## Entrées
 
+### 2026-11-30 : Microsoft Merchant Center (specialiste-seo-et-geo)
+
+- Boutique « KYRAN » créée dans Microsoft Merchant Center (storeId 50179030), domaine validé par Bing Webmaster, statut « Approuvé ».
+- Flux « Flux kyran-jeu.fr » (2141423, France, français, EUR) : téléchargement chaque nuit à minuit depuis `https://kyran-jeu.fr/google-merchant-feed.xml`. Pas encore chargé à 10 h 40 ; fichier chargé à la main dans « Default Catalog » (2141420) : 1 produit traité, 0 rejeté. Avertissement sans effet : colonnes `adwords_grouping`, `adwords_labels` ignorées.
+- Fiche KYRAN-01 (9,99 €, `commander.html`) : « En instance » (revue Microsoft). Fiches gratuites seulement : aucune campagne, aucun moyen de paiement.
+- À suivre : statut « Actif » les 01 et 02/12 ; puis un seul flux.
+
 ### 2026-11-30 : run quotidien n° 37 (lundi)
 
 **Verdict : En progrès.**

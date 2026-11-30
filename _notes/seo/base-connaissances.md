@@ -203,7 +203,7 @@ ne pas le réutiliser tel quel.
 
 - ~~Clés Search Console, Bing et PageSpeed pour la routine Trio~~ : fait le 2026-11-04 (`.secrets/` du worktree,
   `docs/MCP_SEO.md` § 3).
-- Mesure d'audience sans cookie (à décider) ; Merchant Center (flux prêt) ; livraison et retours dans Search Console.
+- Mesure d'audience sans cookie (à décider) ; Merchant Center (flux prêt ; Microsoft Merchant Center : boutique 50179030 créée le 30/11, fiche en revue) ; livraison et retours dans Search Console.
 - BGG (description, mécanique « Trick-taking », site), Trictrac, MyLudo, Philibert, références Wikidata.
 - Relevé mensuel « AI Performance » (Bing) et « IA générative » (Search Console).
 - Décision : `priceValidUntil` 2027 ; prix et port inchangés sans accord.

@@ -18,7 +18,7 @@ import { readLf, toLf } from './lib/lf.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // Ordre des dépendances : un module n'importe que des modules situés avant lui.
-const MODULES = ['engine.js', 'lessons.js', 'ai.js', 'ui-state.js', 'app.js', 'avent-defis.js', 'avent.js', 'pli.js'];
+const MODULES = ['engine.js', 'lessons.js', 'ai.js', 'ui-state.js', 'app.js', 'avent-defis.js', 'avent-jeu.js', 'avent-deroules.js', 'avent-indices.js', 'avent.js', 'pli.js'];
 const FEUILLES = ['dojo.css', 'avent.css', 'pli.css'];
 const PAGES = ['minijeu.html', 'avent.html', 'quel-pli-gagne.html'];
 // Empreinte calculée sur le texte en LF : même résultat sous Windows (CRLF) et sur la CI.

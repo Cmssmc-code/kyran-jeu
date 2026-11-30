@@ -141,4 +141,174 @@
 .av-cta { text-align: center; }
 .av-cta .av-actions { justify-content: center; }
 
-@media (prefers-reduced-motion: reduce) { .av-case { transition: none; } .av-case:hover:not(:disabled) { transform: none; } }
+/* ── Bilan : score, série, médailles ───────────────────────────────────── */
+.av-bilan { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: -0.5rem 0 1.1rem; }
+.av-bilan[hidden] { display: none; }
+.av-bilan-item {
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--k-line, rgba(35, 31, 34, 0.12));
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.av-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.av-case.est-neuve .av-case-marque { animation: av-brille 2.4s ease-in-out infinite; }
+@keyframes av-brille { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+.av-case.est-reussie .av-case-marque { font-size: 1.1rem; }
+
+/* ── Porte qui s'ouvre et neige (au clic seulement) ───────────────────── */
+.av-defi { position: relative; overflow: hidden; }
+.av-porte {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  perspective: 900px;
+  pointer-events: none;
+}
+.av-porte-battant {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  background: var(--k-terra, #B8432A);
+  border: 3px solid var(--k-terra-dark, #8A3220);
+  transition: transform 0.85s cubic-bezier(0.55, 0.05, 0.35, 1), opacity 0.85s ease;
+  backface-visibility: hidden;
+}
+.av-porte-g { transform-origin: left center; border-right-width: 1px; }
+.av-porte-d { transform-origin: right center; border-left-width: 1px; }
+.av-porte-num {
+  margin-right: -0.4em;
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display, 'Fredoka', sans-serif);
+  font-size: 3rem;
+  font-weight: 700;
+  color: #fff;
+}
+.av-porte.est-ouverte .av-porte-g { transform: rotateY(-105deg); opacity: 0; }
+.av-porte.est-ouverte .av-porte-d { transform: rotateY(105deg); opacity: 0; }
+
+.av-flocons { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
+.av-verdict { position: relative; }
+.av-flocon {
+  position: absolute;
+  top: -12px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 4px rgba(35, 31, 34, 0.35);
+  opacity: 0;
+  animation: av-neige var(--t) ease-in var(--d) forwards;
+}
+.est-etincelles .av-flocon { top: 50%; background: var(--k-saffron, #E6AB26); box-shadow: 0 0 6px var(--k-saffron, #E6AB26); animation-name: av-etincelle; }
+@keyframes av-neige { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: 0.95; } 100% { opacity: 0; transform: translateY(320px); } }
+@keyframes av-etincelle { 0% { opacity: 0; transform: scale(0.3); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-70px) scale(1.2); } }
+
+/* ── Indice ───────────────────────────────────────────────────────────── */
+.av-aide { margin: -0.3rem 0 0.7rem; color: var(--text-muted, #5E5651); font-size: 0.92rem; }
+.av-indice-btn {
+  margin: 0 0 0.8rem;
+  padding: 0.45rem 0.8rem;
+  min-height: 44px;
+  border: 1px dashed var(--k-saffron-deep, #C98A0E);
+  border-radius: 10px;
+  background: var(--accent-cream, #FDF3DC);
+  color: var(--text-main, #231F22);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.av-indice-btn:disabled { opacity: 0.6; cursor: default; }
+.av-indice {
+  margin: 0 0 0.9rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 4px solid var(--k-saffron-deep, #C98A0E);
+  background: var(--accent-cream, #FDF3DC);
+  border-radius: 0 10px 10px 0;
+}
+
+/* ── Tapis : la partie pli par pli ─────────────────────────────────────── */
+.av-tapis {
+  margin: 0 0 1rem;
+  padding: 0.8rem;
+  border-radius: 14px;
+  background: #1F5B3C;
+  color: #fff;
+  scroll-margin-top: 90px;
+}
+.av-tapis-haut { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 1rem; }
+.av-tapis-tete, .av-tapis-compte { margin: 0; font-weight: 700; }
+.av-tapis-compte { color: #FFE29A; }
+.av-tapis-poses { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; min-height: 130px; margin: 0.7rem 0 0.4rem; }
+.av-pose {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.3rem;
+  border-radius: 10px;
+  animation: av-pose 0.35s ease-out;
+}
+.av-pose .av-carte { --w: 58px; }
+.av-pose-nom { font-size: 0.8rem; font-weight: 600; }
+.av-pose.est-toi .av-pose-nom { color: #FFE29A; }
+.av-pose-valeur {
+  min-width: 2em;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  text-align: center;
+  font-weight: 700;
+}
+.av-pose-valeur.est-change { animation: av-change 0.6s ease-out; }
+.av-pose.est-gagnante { background: rgba(230, 171, 38, 0.28); box-shadow: 0 0 0 2px var(--k-saffron, #E6AB26); }
+.av-tapis-note { margin: 0.2rem 0 0.5rem; min-height: 1.4em; text-align: center; }
+.av-historique { margin: 0 0 0.6rem; padding-left: 1.2rem; font-size: 0.9rem; opacity: 0.9; }
+.av-historique .est-toi { color: #FFE29A; font-weight: 700; }
+.av-passer[hidden] { display: none; }
+.av-carte.est-jouee { opacity: 0.3; filter: grayscale(1); transition: opacity 0.3s ease; }
+@keyframes av-pose { from { opacity: 0; transform: translateY(-18px) scale(0.92); } to { opacity: 1; transform: none; } }
+@keyframes av-change { 0% { transform: scale(1.6); background: var(--k-saffron, #E6AB26); } 100% { transform: scale(1); } }
+
+/* ── Médaille et partage ───────────────────────────────────────────────── */
+.av-medaille {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+.av-medaille-emoji { font-size: 2.2rem; line-height: 1; animation: av-medaille 0.7s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes av-medaille { from { transform: scale(0) rotate(-30deg); } to { transform: none; } }
+.av-partage {
+  margin: 0 0 1rem;
+  padding: 0.8rem;
+  border-radius: 12px;
+  background: var(--k-cream, #FBF6EC);
+  border: 1px solid var(--k-line, rgba(35, 31, 34, 0.12));
+}
+.av-partage[hidden] { display: none; }
+.av-partage-titre { margin: 0 0 0.4rem; font-weight: 700; }
+.av-partage-texte {
+  margin: 0 0 0.7rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.av-actions .btn[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .av-case { transition: none; }
+  .av-case:hover:not(:disabled) { transform: none; }
+  .av-case.est-neuve .av-case-marque, .av-pose, .av-pose-valeur.est-change, .av-medaille-emoji { animation: none; }
+  .av-porte, .av-flocons { display: none; }
+  .av-carte.est-jouee { transition: none; }
+}

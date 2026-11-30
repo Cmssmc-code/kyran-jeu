@@ -140,6 +140,21 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
 
 - Niveau : moyen
 - Joueurs : 3
+- Cartes : 5
+- Donneur : joueur 2 (ouvre le premier pli : toi)
+- Mains :
+  - Joueur 0 (toi) : n36, n35, n34, n33, n7
+  - Joueur 1 : n32, n31, n30, n2, n1
+  - Joueur 2 : n29, n28, n27, n4, n3
+- Question : Combien de plis fais-tu ?
+- Réponse : 4
+- Explication : Tes 36, 35, 34 et 33 sont les quatre plus fortes : 4 plis sûrs. Ton 7 bat le 1, le 2, le 3 et le 4, mais quand tu le poses, les autres répondent avec une grosse carte. 4 plis.
+- Contrôle : 4 plis au mieux contre tous ; de 4 à 5 si tout le monde joue n'importe comment.
+
+## Jour 10
+
+- Niveau : moyen
+- Joueurs : 3
 - Cartes : 4
 - Donneur : toi (ouvre le premier pli : joueur 1)
 - Mains :
@@ -151,7 +166,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
 - Explication : Tes 35, 34 et 33 battent tout, sauf le 36 de Joueur 1. Il le garde et le pose juste après toi, sur une de tes grosses cartes : tu n'arrives jamais à glisser ton 1 dessous. 2 plis.
 - Contrôle : 2 plis au mieux contre tous ; de 2 à 3 si tout le monde joue n'importe comment.
 
-## Jour 10
+## Jour 11
 
 - Niveau : moyen
 - Joueurs : 4
@@ -167,7 +182,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
 - Explication : Ton 36 gagne. Tes 20, 19 et 18 ne craignent que le 22 et le 21 de Joueur 1 : il peut en battre deux, pas trois. 2 plis, quoi qu'il arrive.
 - Contrôle : 2 plis au mieux contre tous ; de 2 à 3 si tout le monde joue n'importe comment.
 
-## Jour 11
+## Jour 12
 
 - Niveau : moyen
 - Joueurs : 4
@@ -183,7 +198,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
 - Explication : En face, trois cartes battent toutes les tiennes : le 36, le 35 et le 34. Chacune te prend un pli. Sur 4 plis, il t'en reste 1.
 - Contrôle : 1 pli au mieux contre tous ; de 1 à 2 si tout le monde joue n'importe comment.
 
-## Jour 12
+## Jour 13
 
 - Niveau : moyen
 - Joueurs : 5
@@ -200,7 +215,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
 - Explication : Quatre adversaires ont chacun une carte plus forte que ton 32 : 36, 35, 34 et 33. Il y a 4 plis, et chaque fois l'un d'eux peut poser la sienne au-dessus de toi. 0 pli : même ton 32 ne passe pas.
 - Contrôle : 0 pli au mieux contre tous ; de 0 à 2 si tout le monde joue n'importe comment.
 
-## Jour 13
+## Jour 14
 
 - Niveau : moyen
 - Joueurs : 6
@@ -217,21 +232,6 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
 - Réponse : 0
 - Explication : Trois adversaires ont une carte plus forte que ton 33 : le 36, le 35 et le 34. Toi, tu n'as que deux grosses cartes. Même si tu jettes ton 1 quand l'une d'elles tombe, il leur en reste une pour chacune des tiennes : 0 pli.
 - Contrôle : 0 pli au mieux contre tous ; de 0 à 2 si tout le monde joue n'importe comment.
-
-## Jour 14
-
-- Niveau : moyen
-- Joueurs : 3
-- Cartes : 5
-- Donneur : joueur 2 (ouvre le premier pli : toi)
-- Mains :
-  - Joueur 0 (toi) : n36, n35, n34, n33, n7
-  - Joueur 1 : n32, n31, n30, n2, n1
-  - Joueur 2 : n29, n28, n27, n4, n3
-- Question : Combien de plis fais-tu ?
-- Réponse : 4
-- Explication : Tes 36, 35, 34 et 33 sont les quatre plus fortes : 4 plis sûrs. Ton 7 bat le 1, le 2, le 3 et le 4, mais quand tu le poses, les autres répondent avec une grosse carte. 4 plis.
-- Contrôle : 4 plis au mieux contre tous ; de 4 à 5 si tout le monde joue n'importe comment.
 
 ## Jour 15
 
@@ -329,6 +329,22 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
 ## Jour 21
 
 - Niveau : difficile : Pouvoirs et Mystique
+- Joueurs : 4
+- Cartes : 3
+- Donneur : toi (ouvre le premier pli : joueur 1)
+- Mains :
+  - Joueur 0 (toi) : m, p3, n1 (Mystique ; Voile du Néant 3)
+  - Joueur 1 : n36, n35, n2
+  - Joueur 2 : n34, n33, n4
+  - Joueur 3 : n32, n31, n5
+- Question : Combien de plis fais-tu ?
+- Réponse : 2
+- Explication : Au premier pli, tu joues en dernier : ton Voile du Néant vole la plus forte carte posée et gagne. Tu ouvres alors le pli suivant avec ta Mystique à 37 : personne ne la bat. 2 plis. Garde le Voile pour le premier pli : plus tard, tu risques de ne plus jouer en dernier, et posé en premier il ne fait rien.
+- Contrôle : 2 plis au mieux contre tous ; de 0 à 2 si tout le monde joue n'importe comment.
+
+## Jour 22
+
+- Niveau : difficile : Pouvoirs et Mystique
 - Joueurs : 6
 - Cartes : 2
 - Donneur : joueur 5 (ouvre le premier pli : toi)
@@ -343,23 +359,6 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
 - Réponse : 0
 - Explication : Si tu ouvres avec ton Voile du Néant, il n'a rien à échanger : il vaut juste 34, et le 35 ou le 36 passe derrière. Si tu ouvres avec ton 1, les autres jettent leurs petites cartes : c'est Joueur 3, 4 ou 5 qui ouvre le pli suivant, ton Voile ne peut voler qu'une petite carte et Joueur 1 pose son 36 après toi. 0 pli.
 - Contrôle : 0 pli au mieux contre tous ; de 0 à 1 si tout le monde joue n'importe comment.
-
-## Jour 22
-
-- Niveau : difficile : Pouvoirs et Mystique
-- Joueurs : 5
-- Cartes : 2
-- Donneur : joueur 4 (ouvre le premier pli : toi)
-- Mains :
-  - Joueur 0 (toi) : m, n2 (Mystique)
-  - Joueur 1 : p34, n1 (Voile du Néant 34)
-  - Joueur 2 : n20, n10
-  - Joueur 3 : n21, n11
-  - Joueur 4 : n22, n12
-- Question : Combien de plis fais-tu ?
-- Réponse : 0
-- Explication : Joueur 1, juste à ta gauche, joue toujours après toi et garde son Voile du Néant (34). Dès que tu poses ta Mystique à 37, il pose son Voile et échange : il prend ton 37, toi son 34, et il gagne. Ton 2 ne bat personne : 0 pli.
-- Contrôle : 0 pli au mieux contre tous ; de 0 à 2 si tout le monde joue n'importe comment.
 
 ## Jour 23
 
@@ -380,15 +379,16 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
 ## Jour 24
 
 - Niveau : difficile : Pouvoirs et Mystique
-- Joueurs : 4
-- Cartes : 3
-- Donneur : toi (ouvre le premier pli : joueur 1)
+- Joueurs : 5
+- Cartes : 2
+- Donneur : joueur 4 (ouvre le premier pli : toi)
 - Mains :
-  - Joueur 0 (toi) : m, p3, n1 (Mystique ; Voile du Néant 3)
-  - Joueur 1 : n36, n35, n2
-  - Joueur 2 : n34, n33, n4
-  - Joueur 3 : n32, n31, n5
+  - Joueur 0 (toi) : m, n2 (Mystique)
+  - Joueur 1 : p34, n1 (Voile du Néant 34)
+  - Joueur 2 : n20, n10
+  - Joueur 3 : n21, n11
+  - Joueur 4 : n22, n12
 - Question : Combien de plis fais-tu ?
-- Réponse : 2
-- Explication : Au premier pli, tu joues en dernier : ton Voile du Néant vole la plus forte carte posée et gagne. Tu ouvres alors le pli suivant avec ta Mystique à 37 : personne ne la bat. 2 plis. Garde le Voile pour le premier pli : plus tard, tu risques de ne plus jouer en dernier, et posé en premier il ne fait rien.
-- Contrôle : 2 plis au mieux contre tous ; de 0 à 2 si tout le monde joue n'importe comment.
+- Réponse : 0
+- Explication : Joueur 1, juste à ta gauche, joue toujours après toi et garde son Voile du Néant (34). Dès que tu poses ta Mystique à 37, il pose son Voile et échange : il prend ton 37, toi son 34, et il gagne. Ton 2 ne bat personne : 0 pli.
+- Contrôle : 0 pli au mieux contre tous ; de 0 à 2 si tout le monde joue n'importe comment.

@@ -554,3 +554,13 @@ details.av-regles p { margin: 0; }
 .av-concours-info:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .av-story { transition: none; } .av-story:hover { transform: none; } }
 .av-concours [hidden] { display: none !important; }
+.av-story-mini {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  margin: 0.8rem auto 0; padding: 0.4rem 0.95rem; min-height: 36px;
+  border: 1px solid rgba(244, 205, 94, 0.55); border-radius: 999px;
+  background: rgba(232, 178, 40, 0.12); color: #F4CD5E;
+  font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+}
+.av-story-mini:hover { background: rgba(232, 178, 40, 0.24); }
+.av-story-mini:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.av-concours-inscrit + .av-story-mini { display: flex; width: fit-content; }

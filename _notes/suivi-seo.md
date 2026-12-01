@@ -10,6 +10,21 @@ Journal des titres (règle des 28 jours) : [`../docs/SUIVI-BLOG-SEO.md`](../docs
 
 ## Entrées
 
+### 2026-12-02 : run quotidien n° 39 (mercredi)
+
+**Verdict : En progrès.**
+
+- **Contexte** : worktree `wt-seo-2026-12-02` (créé depuis `kyran-site`). Build des fichiers générés par le workflow `build-commit.yml`, pas sur le PC. Le `reste-a-faire.json` du 02/12 00:07 (ouvrier sans IA en erreur, venv introuvable) demandait de refaire le passage complet : fait.
+- **Google** (28 j au 01/12, dernier jour provisoire) : 253 clics, 10 507 impressions, CTR 2,41 %, position 8,7. Sur 7 jours (25/11 → 01/12) : 65 clics (-38 %), 3 103 impressions (+10 %). Dernières 24 h : 10 clics et 427 impressions contre 10 clics et 343 impressions aux mêmes heures 7 jours plus tôt.
+- **Bing** (7 j au 29/11) : 8 clics (-20 %), 400 impressions (+36 %) ; 76 pages dans l'index (30/11).
+- **Santé** (`seo-health.py --inspect 30 --psi`) : 68 pages testées, toutes en 200, 0 noindex, 0 canonical faux, 0 JSON-LD invalide, PageSpeed mobile accueil 96, 29 pages indexées sur 30 inspectées. Anomalies : titre de 66 caractères sur `pros.html` (créée le 30/11, titre non touché : moins de 28 jours) et sur `blog/jeux-cartes-adultes` (changement prévu le 07/12, voir le backlog).
+- **Indexation** (`indexer.py run --site kyran`) : 79 URL au sitemap, 4 pages envoyées à Bing et par IndexNow (`avent`, `prix-jeux-de-cartes-releve`, `jeux-soiree-amis`, `meilleurs-jeux-apero`), 25 inspectées, `pros.html` nouvellement indexée par Google, 0 hors index, rien à demander à Google. En plus, 6 demandes d'indexation manuelles faites dans Search Console pour les pages restantes du backlog du 30/11 (`jeu-apero`, `jeux-famille`, `cadeau-anniversaire`, `marche-jeux-de-cartes-2026-2027`, `jeux-cartes-seniors`, `regles-rikiki`) : les 10 pages du constat du 30/11 sont maintenant toutes demandées. `regle.html` a été réexplorée le 30/11.
+- **Action livrée** (données structurées, audit du 30/11 action 7) : `dateModified` ajouté au nœud WebPage de `index.html` et `regle.html`, les deux seules pages du top 10 qui n'en avaient pas ; le build le remplace par la date réelle du manifeste, aucune date inventée. Mesure : lecture du JSON-LD en ligne le 03/12.
+- **Vers le blog** : `sujets-kyran.md` réécrit (468 requêtes lues, aucune ne passe le critère avec certitude, `jeux-trahison-cachee` vérifié : c'est une redirection vers `jeux-bluff-pari`).
+- **À surveiller** : `tarot-africain` 13 → 2 clics sur 7 jours (impressions 586 → 325, position 6,4 → 5,2) ; variation sur un seul relevé, pas d'action ; rouvrir le 08/12 comme prévu.
+- **GEO** : mercredi, pas de mesure (jeudi). Dernière : 26/11.
+
+
 ### 2026-12-01 : run quotidien n° 38 (mardi)
 
 **Verdict : En progrès.**

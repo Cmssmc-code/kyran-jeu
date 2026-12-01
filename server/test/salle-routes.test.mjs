@@ -259,33 +259,46 @@ test('transfert d’hôte : un hôte absent du salon passe la main à un joueur 
 });
 
 // --- intégration dans server.js : coupé par défaut ---------------------------------------
-function lancerServeur(port, env) {
+// Les ports fixes 39xxx sont dans la plage des ports sortants de Linux (32768-60999) : une connexion
+// d'un autre fichier de test lancé en parallèle peut occuper le port un instant. Le serveur meurt
+// alors sur EADDRINUSE (main rouge le 29/11 et le 01/12, « démarrage trop long ») : on le voit tout
+// de suite à la sortie du processus et on réessaie sur un autre port ; sinon l'erreur montre les logs.
+function lancerServeur(port, env, essais = 3) {
   return new Promise((resolve, reject) => {
     const enfant = spawn(process.execPath, [SERVER], {
       env: { PATH: process.env.PATH, PORT: String(port), ...env },
       stdio: ['ignore', 'pipe', 'pipe']
     });
     let logs = '';
+    let fini = false;
+    const finir = f => { if (!fini) { fini = true; clearTimeout(minuteur); f(); } };
     const collecte = d => {
       logs += String(d);
-      if (logs.includes('actif sur port')) resolve({ enfant, logs: () => logs });
+      if (logs.includes('actif sur port')) finir(() => resolve({ enfant, base: `http://127.0.0.1:${port}`, logs: () => logs }));
     };
     enfant.stdout.on('data', collecte);
     enfant.stderr.on('data', collecte);
-    enfant.on('error', reject);
-    setTimeout(() => reject(new Error('démarrage trop long')), 6000);
+    enfant.on('error', err => finir(() => reject(err)));
+    enfant.on('exit', code => finir(() => {
+      if (/EADDRINUSE/.test(logs) && essais > 1) return lancerServeur(port + 100, env, essais - 1).then(resolve, reject);
+      reject(new Error(`serveur arrêté (code ${code}) avant d'écouter sur ${port} :\n${logs.slice(-2000)}`));
+    }));
+    const minuteur = setTimeout(() => finir(() => {
+      enfant.kill();
+      reject(new Error(`démarrage trop long sur ${port} :\n${logs.slice(-2000)}`));
+    }), 15000);
   });
 }
 
 test('server.js sans MULTI_ACTIF : /salle/* répond 503 {actif:false}, le reste fonctionne, aucun module de salle chargé', async () => {
-  const { enfant } = await lancerServeur(39894, {});
+  const { enfant, base } = await lancerServeur(39894, {});
   try {
-    const r = await fetch('http://127.0.0.1:39894/salle/statut');
+    const r = await fetch(base + '/salle/statut');
     assert.equal(r.status, 503);
     assert.deepEqual(await r.json(), { actif: false });
-    const c = await fetch('http://127.0.0.1:39894/salle/creer', { method: 'POST', body: '{"pseudo":"Ana"}' });
+    const c = await fetch(base + '/salle/creer', { method: 'POST', body: '{"pseudo":"Ana"}' });
     assert.equal(c.status, 503);
-    const h = await fetch('http://127.0.0.1:39894/health');
+    const h = await fetch(base + '/health');
     assert.equal(h.status, 200);
   } finally {
     enfant.kill();
@@ -293,21 +306,21 @@ test('server.js sans MULTI_ACTIF : /salle/* répond 503 {actif:false}, le reste 
 });
 
 test('server.js avec MULTI_ACTIF=1 : les salles répondent et le webhook reste inchangé', async () => {
-  const { enfant } = await lancerServeur(39895, { MULTI_ACTIF: '1' });
+  const { enfant, base } = await lancerServeur(39895, { MULTI_ACTIF: '1' });
   try {
     let r;
     for (let i = 0; i < 20; i++) {
-      r = await fetch('http://127.0.0.1:39895/salle/statut');
+      r = await fetch(base + '/salle/statut');
       if (r.status === 200) break;
       await new Promise(ok => setTimeout(ok, 100));
     }
     assert.equal(r.status, 200);
     assert.equal((await r.json()).actif, true);
-    const c = await fetch('http://127.0.0.1:39895/salle/creer', { method: 'POST', body: JSON.stringify({ pseudo: 'Ana' }) });
+    const c = await fetch(base + '/salle/creer', { method: 'POST', body: JSON.stringify({ pseudo: 'Ana' }) });
     assert.equal(c.status, 200);
-    const w = await fetch('http://127.0.0.1:39895/webhook', { method: 'POST', body: '{}' });
+    const w = await fetch(base + '/webhook', { method: 'POST', body: '{}' });
     assert.ok([400, 401, 403, 500, 503].includes(w.status), `le webhook refuse toujours un appel sans signature (${w.status})`);
-    assert.equal((await fetch('http://127.0.0.1:39895/health')).status, 200);
+    assert.equal((await fetch(base + '/health')).status, 200);
   } finally {
     enfant.kill();
   }

@@ -31,6 +31,9 @@ const UN_JOUR = 86400000;
 // ── Date de Paris et ouverture des cases (fonctions pures) ────────────────
 
 /** Date du jour à Paris : { annee, mois, jour } (mois de 1 à 12). */
+/** Place des 24 cases dans la grille : mélangées comme un vrai calendrier, toujours au même endroit. */
+export const ORDRE_DES_CASES = Object.freeze([17, 5, 22, 9, 1, 14, 20, 3, 11, 24, 7, 16, 2, 19, 13, 8, 23, 6, 10, 21, 4, 15, 12, 18]);
+
 export function dateParis(date = new Date()) {
   const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(date);
   const val = type => Number(parts.find(p => p.type === type).value);
@@ -261,7 +264,7 @@ function init(root) {
 
   const statut = h('p', { class: 'av-statut', 'aria-live': 'polite' });
   const bilan = h('p', { class: 'av-bilan' });
-  const grille = h('ol', { class: 'av-grille', 'aria-label': 'Les 24 cases du calendrier' });
+  const grille = h('ul', { class: 'av-grille', 'aria-label': 'Les 24 cases du calendrier' });
   const panneau = h('section', { class: 'av-defi', id: 'avent-defi', 'aria-live': 'polite' });
   const concours = creerConcours();
   concours.suivre(actif);
@@ -304,7 +307,7 @@ function init(root) {
       li.appendChild(caseBouton(0, true, res[0]));
       grille.appendChild(li);
     }
-    for (let j = 1; j <= DERNIER_JOUR; j++) {
+    for (const j of ORDRE_DES_CASES) {
       const li = h('li', { class: 'av-case-li' });
       li.appendChild(caseBouton(j, caseOuverte(j, today), res[j]));
       grille.appendChild(li);

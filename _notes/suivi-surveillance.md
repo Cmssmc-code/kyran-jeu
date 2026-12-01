@@ -6,6 +6,25 @@ Historique de l'ancienne routine santé (jusqu'au 2026-10-21) : [`suivi-sante.md
 
 ---
 
+## 2026-12-01 — passage planifié (04:07 UTC)
+
+État : 🟠 synchronisation Instagram · 🟢 site et paiement · 🟢 serveur et incidents · 🟢 workflows et code. Rapport
+e-mail **envoyé** (jeton Instagram toujours à refaire). Rapport complet :
+[`docs/rapports/surveillance/2026-12-01.md`](../docs/rapports/surveillance/2026-12-01.md).
+
+| Domaine | État | Constat (preuve) |
+|---|---|---|
+| Concours de l'Avent | OK | ouvert depuis minuit ; code relu ; `VERSION` non montée → 1.14.0 (PR #400), en ligne |
+| CI | réparé | « démarrage trop long » : port fixe pris par une connexion sortante (EADDRINUSE), reproduit ; test réessaie et montre les logs (PR #400) |
+| Liens d'achat | réparé | faux « prix » du Payment Link (Stripe en dollars vu du cloud) → le script choisit l'euro ; Amazon.fr/.es : rien retiré (règle Trio) |
+| Achat | OK | Stripe : 9,99 € + 2,99 € = 12,98 € |
+| Site | OK | 76 URL × 1280/390 px sans erreur ; 551 liens |
+| Serveur | OK | 0 × 5xx ; aucune vente |
+| Instagram | bloqué | jeton toujours invalide |
+| Versions | 1 mise à jour | `@anthropic-ai/sdk` 1.15.0, `compatibility_date` 2026-12-01 |
+
+Point ouvert : jeton Instagram.
+
 ## 2026-11-30 — passage planifié (04:07 UTC)
 
 État : 🟠 synchronisation Instagram · 🟢 site et paiement · 🟢 serveur et incidents · 🟢 workflows et code. Pas de

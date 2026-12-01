@@ -264,6 +264,7 @@ function init(root) {
   const grille = h('ol', { class: 'av-grille', 'aria-label': 'Les 24 cases du calendrier' });
   const panneau = h('section', { class: 'av-defi', id: 'avent-defi', 'aria-live': 'polite' });
   const concours = creerConcours();
+  concours.suivre(actif);
   root.textContent = '';
   root.append(statut, concours.el, h('div', { class: 'av-calendrier' }, [grille, bilan]), panneau);
   root.removeAttribute('aria-busy');
@@ -331,6 +332,7 @@ function init(root) {
 
   function choisir(jour, defiler, porte) {
     actif = jour;
+    concours.suivre(jour);
     const url = new URL(location.href);
     if (jour === 0) url.searchParams.delete('jour'); else url.searchParams.set('jour', String(jour));
     try { history.replaceState(null, '', url.pathname + url.search + url.hash); } catch (e) { /* sans historique */ }
@@ -425,11 +427,9 @@ function init(root) {
     const apres = h('div', { class: 'av-apres', hidden: true });
     const voir = h('button', { type: 'button', class: 'btn btn-secondary', text: '▶ Voir la partie', hidden: !DEROULES[jour] });
     voir.addEventListener('click', () => { const r = lireResultats()[jour]; if (r) jouerPartie(r); });
-    const defier = h('button', { type: 'button', class: 'btn btn-secondary', text: '📤 Défier un ami' });
+    const defier = h('button', { type: 'button', class: 'btn btn-secondary', text: '📸 En story' });
     const info = h('p', { class: 'av-info', 'aria-live': 'polite' });
-    defier.addEventListener('click', () => concours.partager() || partagerTexte(
-      'Calendrier de l’Avent KYRAN, ' + (jour === 0 ? 'défi d’entraînement' : 'case du ' + dateDuJour(jour)) + ' : combien de tours vas-tu gagner ? ',
-      LIEN_NU + (jour ? '?jour=' + jour : ''), info));
+    defier.addEventListener('click', () => concours.story(jour, 'Instagram ou TikTok'));
     apres.append(
       h('div', { class: 'av-actions' }, [voir, defier]),
       info,
@@ -565,8 +565,8 @@ function init(root) {
 // ── Concours de Noël (règlement : /concours-noel.html) ────────────────────
 // Le mail est donné une fois (case d'accord) puis gardé sur l'appareil. Chaque réponse part au
 // serveur, qui vérifie la bonne réponse : 1 chance par case réussie, 2 essais par case. À
-// l'inscription, les cases déjà réussies sur l'appareil sont envoyées (rattrapage). Le bouton
-// « Partager » donne +1 chance par jour.
+// l'inscription, les cases déjà réussies sur l'appareil sont envoyées (rattrapage). Une story
+// Instagram ou TikTok (image dessinée sur l'appareil) donne +1 chance par jour.
 const API_CONCOURS = 'https://kyran-webhook-production.up.railway.app/api/avent/';
 const CLE_MAIL = 'kyran-avent-mail';
 
@@ -584,13 +584,11 @@ function creerConcours() {
   let mail = '';
   try { mail = localStorage.getItem(CLE_MAIL) || ''; } catch (e) { /* stockage indisponible */ }
   let chances = null;
-  const titre = h('h2', { class: 'av-concours-titre', id: 'av-concours-titre', text: '🎁 Concours de Noël : des KYRAN à gagner' });
-  const regle = h('p', { class: 'av-concours-regle', text: 'Chaque case réussie = 1 chance de gagner un KYRAN.\nPartage = 1 chance de plus par jour.' });
-  const compteur = h('p', { class: 'av-concours-compteur', 'aria-live': 'polite' });
+  const titre = h('h2', { class: 'av-concours-titre', id: 'av-concours-titre', text: '🎁 Des KYRAN à gagner' });
+  const regle = h('p', { class: 'av-concours-regle', text: '1 case réussie = 1 chance · 1 story = +1 chance par jour' });
   const info = h('p', { class: 'av-concours-info', 'aria-live': 'polite' });
-  const partagerBtn = h('button', { type: 'button', class: 'btn btn-secondary', text: '📤 Partager (+1 chance par jour)' });
-  const lienRegle = h('a', { href: '/concours-noel.html', text: 'Règlement' });
 
+  // Pas encore inscrit : un champ, un bouton, une case.
   const champ = h('input', { type: 'email', name: 'email', required: 'required', autocomplete: 'email', placeholder: 'ton@mail.fr', 'aria-label': 'Ton adresse mail' });
   const piege = h('input', { type: 'text', name: 'site_web', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true', class: 'av-piege' });
   const accord = h('input', { type: 'checkbox', name: 'accord', required: 'required', id: 'av-accord' });
@@ -599,13 +597,35 @@ function creerConcours() {
     h('div', { class: 'av-concours-ligne' }, [champ, envoyer]),
     piege,
     h('label', { class: 'av-concours-accord', for: 'av-accord' }, [accord,
-      h('span', { text: ' J’accepte le règlement et que KYRAN garde mon mail pour le tirage, puis l’efface après. Moins de 18 ans : avec l’accord d’un parent.' })])
+      h('span', {}, ['J’accepte le ', h('a', { href: '/concours-noel.html', text: 'règlement' })])])
   ]);
 
+  // Inscrit : le compteur et le partage en story.
+  const nombre = h('strong', { class: 'av-chances-nombre' });
+  const unite = h('span', { class: 'av-chances-unite' });
+  const compteur = h('p', { class: 'av-chances', 'aria-live': 'polite' }, [h('span', { 'aria-hidden': 'true', text: '🎟️' }), nombre, unite]);
+  const bouton = (ou) => h('button', { type: 'button', class: 'av-story av-story--' + ou.toLowerCase() }, [
+    h('span', { class: 'av-story-logo', 'aria-hidden': 'true' }), h('span', { text: ou })]);
+  const insta = bouton('Instagram');
+  const tiktok = bouton('TikTok');
+  const storyTitre = h('p', { class: 'av-story-titre', text: '+1 chance : mets le calendrier en story' });
+  const fait = h('p', { class: 'av-story-fait', text: '✓ Story du jour comptée. Reviens demain !' });
+  const boutons = h('div', { class: 'av-story-boutons' }, [insta, tiktok]);
+  const inscrit = h('div', { class: 'av-concours-inscrit' }, [compteur,
+    h('div', { class: 'av-concours-partage' }, [storyTitre, boutons, fait]),
+    h('a', { class: 'av-concours-lien', href: '/concours-noel.html', text: 'Règlement' })]);
+
+  const CLE_STORY = 'kyran-avent-story';
+  const storyDuJour = () => { try { return localStorage.getItem(CLE_STORY) === dateParis(); } catch (e) { return false; } };
+
   function rendre() {
-    form.hidden = Boolean(mail);
-    compteur.hidden = partagerBtn.hidden = !mail;
-    if (mail) compteur.textContent = 'Tes chances : ' + (chances === null ? '…' : chances);
+    form.hidden = regle.hidden = Boolean(mail);
+    inscrit.hidden = !mail;
+    nombre.textContent = chances === null ? '…' : String(chances);
+    unite.textContent = chances === 1 ? ' chance' : ' chances';
+    const deja = storyDuJour();
+    fait.hidden = !deja;
+    boutons.hidden = storyTitre.hidden = deja;
   }
   const garder = (d) => { if (d && typeof d.chances === 'number') chances = d.chances; rendre(); };
 
@@ -632,11 +652,11 @@ function creerConcours() {
     info.textContent = '';
     const adresse = champ.value.trim();
     if (!champ.checkValidity() || !adresse) { info.textContent = 'Écris une adresse mail valide.'; return; }
-    if (!accord.checked) { info.textContent = 'Coche la case d’accord pour participer.'; return; }
+    if (!accord.checked) { info.textContent = 'Coche la case pour participer.'; return; }
     envoyer.disabled = true;
     try {
       await participer(adresse, true);
-      info.textContent = 'C’est noté ! Chaque case réussie compte maintenant.';
+      info.textContent = 'C’est parti ! Chaque case réussie compte.';
     } catch (e) {
       info.textContent = e.message;
     } finally {
@@ -644,51 +664,142 @@ function creerConcours() {
     }
   });
 
-  partagerBtn.addEventListener('click', () => {
-    partagerTexte('Calendrier de l’Avent KYRAN : une case par jour, et des jeux à gagner. ', LIEN_NU, info);
-    partager();
-  });
-
-  // +1 chance par jour : renvoie false pour que l'appelant fasse aussi son partage.
-  function partager() {
-    if (mail) appelConcours('partage', { email: mail }).then(garder).catch(() => {});
-    return false;
+  // Story : image prête à publier, puis +1 chance (une par jour, contrôlée par le serveur).
+  let jourCourant = 0;
+  async function partagerStory(jour, ou) {
+    info.textContent = '';
+    if (!(await envoyerStory(jour, ou, info))) return;
+    if (!mail) return;
+    try { localStorage.setItem(CLE_STORY, dateParis()); } catch (e) { /* stockage indisponible */ }
+    appelConcours('partage', { email: mail }).then(garder).catch(() => rendre());
   }
+  insta.addEventListener('click', () => partagerStory(jourCourant, 'Instagram'));
+  tiktok.addEventListener('click', () => partagerStory(jourCourant, 'TikTok'));
 
-  el.append(titre, regle, form, compteur, h('div', { class: 'av-concours-actions' }, [partagerBtn, lienRegle]), info);
+  el.append(titre, regle, form, inscrit, info);
   rendre();
   // Déjà inscrit sur cet appareil : relit le compteur et rattrape les cases réussies hors ligne.
-  if (mail) participer(mail, true).catch(() => { compteur.textContent = 'Tes chances : à revoir plus tard (serveur injoignable).'; });
+  if (mail) participer(mail, true).catch(() => { unite.textContent = ' chances (à revoir plus tard)'; });
 
   return {
     el,
-    partager,
+    /** Case affichée : son résultat va sur l'image de la story. */
+    suivre(jour) { jourCourant = jour; },
+    story: (jour, ou) => partagerStory(jour, ou),
     repondre(jour, choix) {
       if (mail) appelConcours('chance', { email: mail, jour, choix }).then(garder).catch(() => {});
     }
   };
 }
 
-async function copierTexte(texte, info) {
-  try {
-    await navigator.clipboard.writeText(texte);
-    info.textContent = 'Lien copié : colle-le à qui tu veux.';
-  } catch (e) {
-    info.textContent = texte;
-  }
+// ── Image de story (1080 × 1920), dessinée sur l'appareil ─────────────────
+function chargerImage(src) {
+  return new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
 }
 
-async function partagerTexte(phrase, lien, info) {
-  info.textContent = '';
-  if (navigator.share) {
+function rectArrondi(x, px, py, l, ht, r) {
+  x.beginPath();
+  if (x.roundRect) x.roundRect(px, py, l, ht, r); else x.rect(px, py, l, ht);
+  x.fill();
+}
+
+async function imageDeStory(jour) {
+  const W = 1080, H = 1920;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  const titreF = (px) => '700 ' + px + 'px Fredoka, Poppins, system-ui, sans-serif';
+  const texteF = (px, g) => g + ' ' + px + 'px Poppins, system-ui, sans-serif';
+  try { await document.fonts.ready; } catch (e) { /* polices système */ }
+
+  const fond = x.createLinearGradient(0, 0, 0, H);
+  fond.addColorStop(0, '#2B2328'); fond.addColorStop(1, '#151114');
+  x.fillStyle = fond; x.fillRect(0, 0, W, H);
+  const halo = x.createRadialGradient(W / 2, 430, 20, W / 2, 430, 520);
+  halo.addColorStop(0, 'rgba(232,178,40,0.35)'); halo.addColorStop(1, 'rgba(232,178,40,0)');
+  x.fillStyle = halo; x.fillRect(0, 0, W, 1000);
+  x.fillStyle = 'rgba(255,240,200,0.5)';
+  for (let k = 0; k < 70; k++) {
+    x.beginPath(); x.arc(Math.random() * W, Math.random() * H, Math.random() * 3 + 1, 0, Math.PI * 2); x.fill();
+  }
+
+  x.textAlign = 'center';
+  x.fillStyle = '#E8B228';
+  x.font = texteF(44, 700);
+  x.fillText('DU 1ER AU 24 DÉCEMBRE', W / 2, 180);
+
+  const logo = await chargerImage('/logo-96.webp');
+  if (logo) {
+    x.save(); x.beginPath(); x.arc(W / 2, 430, 150, 0, Math.PI * 2); x.clip();
+    x.drawImage(logo, W / 2 - 150, 280, 300, 300); x.restore();
+    x.strokeStyle = '#E8B228'; x.lineWidth = 8;
+    x.beginPath(); x.arc(W / 2, 430, 154, 0, Math.PI * 2); x.stroke();
+  }
+
+  x.fillStyle = '#FFFFFF';
+  x.font = titreF(104);
+  x.fillText('Le calendrier', W / 2, 720);
+  x.fillText('de l’Avent', W / 2, 840);
+  x.fillStyle = '#E8B228';
+  x.font = titreF(150);
+  x.fillText('KYRAN', W / 2, 990);
+
+  // Les 24 cases : vert réussie, doré avec indice, rouge ratée, gris à venir.
+  const res = lireResultats();
+  const n = joursOuverts(dateParis());
+  const cote = 104, ecart = 18, cols = 6;
+  const x0 = (W - (cols * cote + (cols - 1) * ecart)) / 2, y0 = 1080;
+  for (let j = 1; j <= DERNIER_JOUR; j++) {
+    const px = x0 + ((j - 1) % cols) * (cote + ecart), py = y0 + Math.floor((j - 1) / cols) * (cote + ecart);
+    const r = res[j];
+    x.fillStyle = !r ? (j <= n ? '#4A4045' : '#2F282C') : !r.ok ? '#B8433A' : r.indice ? '#E8B228' : '#3E9B5F';
+    rectArrondi(x, px, py, cote, cote, 18);
+    x.fillStyle = r && r.ok && r.indice ? '#231F22' : '#FFFFFF';
+    x.font = texteF(40, 700);
+    x.fillText(String(j), px + cote / 2, py + cote / 2 + 14);
+  }
+
+  const reussies = score(res, Math.max(n, 0));
+  const phrase = jour >= 1 && res[jour] && res[jour].ok
+    ? 'J’ai réussi la case du ' + dateDuJour(jour) + ' !'
+    : reussies ? reussies + (reussies > 1 ? ' cases réussies !' : ' case réussie !') : 'Une case par jour, à toi de jouer';
+  x.fillStyle = '#FFFFFF';
+  x.font = texteF(54, 700);
+  x.fillText(phrase, W / 2, 1640);
+  x.fillStyle = 'rgba(255,255,255,0.85)';
+  x.font = texteF(44, 500);
+  x.fillText('Des jeux KYRAN à gagner 🎁', W / 2, 1710);
+
+  x.fillStyle = '#E8B228';
+  rectArrondi(x, 170, 1760, W - 340, 110, 55);
+  x.fillStyle = '#231F22';
+  x.font = texteF(56, 800);
+  x.fillText(LIEN_NU, W / 2, 1835);
+
+  return new Promise((ok) => c.toBlob(ok, 'image/png'));
+}
+
+/** Story : feuille de partage du téléphone (Instagram, TikTok), sinon image téléchargée. Vrai si c'est fait. */
+async function envoyerStory(jour, ou, info) {
+  let blob = null;
+  try { blob = await imageDeStory(jour); } catch (e) { /* canvas indisponible */ }
+  if (!blob) { info.textContent = 'Image impossible à créer sur cet appareil.'; return false; }
+  const fichier = new File([blob], 'kyran-avent.png', { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [fichier] })) {
     try {
-      await navigator.share({ title: 'Calendrier de l’Avent KYRAN', text: phrase + lien });
-      return;
+      await navigator.share({ files: [fichier] });
+      info.textContent = 'Publie-la en story sur ' + ou + '.';
+      return true;
     } catch (e) {
-      if (e && e.name === 'AbortError') return;
+      if (e && e.name === 'AbortError') return false;
     }
   }
-  copierTexte(phrase + lien, info);
+  const url = URL.createObjectURL(blob);
+  const a = h('a', { href: url, download: 'kyran-avent.png' });
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  info.textContent = 'Image enregistrée : publie-la en story sur ' + ou + '.';
+  return true;
 }
 
 if (typeof document !== 'undefined') {

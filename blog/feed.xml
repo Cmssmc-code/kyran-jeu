@@ -5,13 +5,20 @@
     <link>https://kyran-jeu.fr/blog/</link>
     <description>Sélections de jeux de cartes et de société, idées cadeaux et conseils pour vos soirées.</description>
     <language>fr-FR</language>
-    <lastBuildDate>Mon, 30 Nov 2026 08:00:00 +0200</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 08:00:00 +0200</lastBuildDate>
     <atom:link href="https://kyran-jeu.fr/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://kyran-jeu.fr/logo.png</url>
       <title>Blog KYRAN</title>
       <link>https://kyran-jeu.fr/blog/</link>
     </image>
+    <item>
+      <title>Calendrier de l’Avent KYRAN : un défi de cartes par jour</title>
+      <link>https://kyran-jeu.fr/blog/calendrier-avent-kyran-concours.html</link>
+      <guid isPermaLink="true">https://kyran-jeu.fr/blog/calendrier-avent-kyran-concours.html</guid>
+      <pubDate>Wed, 02 Dec 2026 08:00:00 +0200</pubDate>
+      <description>Du 1er au 24 décembre, une case par jour sur kyran-jeu.fr/avent : un défi de cartes, des chances de gagner un KYRAN, sans achat. La règle et les dates des tirages.</description>
+    </item>
     <item>
       <title>Jeux de cartes pour Noël en famille : 7 jeux à sortir après le repas, avec prix datés</title>
       <link>https://kyran-jeu.fr/blog/jeux-cartes-noel-en-famille.html</link>

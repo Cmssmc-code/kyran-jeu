@@ -106,6 +106,12 @@ async function texteNavigateur(url) {
   try {
     const r = await page.goto(url, { waitUntil: 'load', timeout: 60000 });
     await page.waitForTimeout(5000);
+    // Stripe affiche la devise du visiteur (dollars depuis une session cloud) : seul le sélecteur de
+    // devise montre alors un montant en euros, le total (12,98 €). Choisir l'euro pour lire 9,99 €.
+    if (/buy\.stripe\.com|checkout\.stripe\.com/.test(url)) {
+      await page.frameLocator('iframe[src*="currency-selector"]').getByText(/€/).first().click({ timeout: 8000 }).catch(() => {});
+      await page.waitForTimeout(2500);
+    }
     return { status: r ? r.status() : 0, final: page.url(), texte: await page.innerText('body').catch(() => '') };
   } finally { await page.close(); }
 }

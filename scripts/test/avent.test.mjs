@@ -11,7 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFIS, DEFIS_ECARTES, DEFI_ESSAI, defiDuJour } from '../../dojo/avent-defis.js';
 import {
-  joursOuverts, caseOuverte, joursAvantOuverture, dateParis, caseAuDepart,
+  joursOuverts, caseOuverte, caseJouable, caseManquee, joursAvantOuverture, dateParis, caseAuDepart,
   compteARebours, lienDuDefi, texteDePartage, LIEN_ACHAT, REF_ACHAT,
   medaille, score, serie, grilleDePartage, bilanDePartage, LIEN_NU
 } from '../../dojo/avent.js';
@@ -73,6 +73,15 @@ test('Avent : ouverture des cases à l’heure de Paris', () => {
   assert.equal(caseOuverte(4, d(2026, 12, 4)), true);
   assert.equal(caseOuverte(1, d(2026, 12, 4)), true, 'les cases passées restent ouvertes');
   assert.equal(caseOuverte(25, d(2026, 12, 31)), false);
+  // Plus de rattrapage : seule la case du jour se joue ; une case passée non jouée est manquée.
+  assert.equal(caseJouable(4, d(2026, 12, 4)), true);
+  assert.equal(caseJouable(3, d(2026, 12, 4)), false);
+  assert.equal(caseJouable(5, d(2026, 12, 4)), false);
+  assert.equal(caseJouable(24, d(2026, 12, 25)), false);
+  assert.equal(caseManquee(3, d(2026, 12, 4), null), true);
+  assert.equal(caseManquee(3, d(2026, 12, 4), { ok: true }), false, 'case jouée : consultable');
+  assert.equal(caseManquee(4, d(2026, 12, 4), null), false);
+  assert.equal(caseManquee(5, d(2026, 12, 4), null), false);
   assert.equal(joursAvantOuverture(d(2026, 11, 22)), 9);
   assert.equal(joursAvantOuverture(d(2026, 12, 2)), 0);
   assert.equal(caseAuDepart(10, d(2026, 12, 5)), 5, 'un jour futur demandé par ?jour= reste fermé');

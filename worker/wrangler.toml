@@ -1,6 +1,6 @@
 name = "kyran-stripe-webhook"
 main = "index.js"
-compatibility_date = "2026-11-30"
+compatibility_date = "2026-12-01"
 
 # Variables d'environnement non sensibles
 [vars]

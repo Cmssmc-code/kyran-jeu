@@ -484,3 +484,100 @@ details.av-regles p { margin: 0; }
   .av-page .av-case.est-du-jour, .av-resultat-emoji { animation: none !important; }
   .av-rep { transition: none; }
 }
+
+/* ── Concours de Noël (mail, chances, story) ─────────────────────────── */
+.av-concours {
+  position: relative;
+  margin: 0 0 1.5rem;
+  padding: 1.15rem 1.1rem 1rem;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #2B2328 0%, #1A1518 100%);
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 10px 28px rgba(35, 31, 34, 0.18);
+  overflow: hidden;
+}
+.av-concours::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20% auto;
+  height: 160%;
+  background: radial-gradient(closest-side, rgba(232, 178, 40, 0.22), transparent);
+  pointer-events: none;
+}
+.av-concours > * { position: relative; }
+.av-concours a { color: #F4CD5E; }
+.av-concours-titre { margin: 0 0 0.3rem; font-size: 1.3rem; color: #fff; }
+.av-concours-regle { margin: 0 0 0.9rem; font-size: 0.92rem; color: rgba(255, 255, 255, 0.8); }
+.av-concours-form { margin: 0; }
+.av-concours-ligne { display: flex; gap: 0.5rem; margin-bottom: 0.65rem; }
+.av-concours-ligne input[type="email"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0.6rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  color: #231F22;
+  background: #fff;
+}
+.av-concours-ligne input[type="email"]:focus-visible { outline: 3px solid #E8B228; outline-offset: 2px; }
+.av-concours-ligne .btn { flex: 0 0 auto; border-radius: 999px; min-height: 48px; }
+.av-concours-accord { display: inline-flex; gap: 0.45rem; align-items: center; font-size: 0.88rem; color: rgba(255, 255, 255, 0.85); cursor: pointer; }
+.av-concours-accord input { width: 20px; height: 20px; flex: 0 0 auto; accent-color: #E8B228; }
+.av-piege { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+
+.av-chances { display: inline-flex; align-items: baseline; gap: 0.4rem; margin: 0 0 0.8rem; padding: 0.35rem 1rem; border-radius: 999px; background: rgba(232, 178, 40, 0.16); font-size: 1.05rem; }
+.av-chances-nombre { font-size: 1.6rem; color: #F4CD5E; line-height: 1; }
+.av-story-titre { margin: 0 0 0.6rem; font-weight: 700; }
+.av-story-boutons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.av-story {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 50px; padding: 0.6rem 0.8rem;
+  border: 0; border-radius: 14px;
+  font: inherit; font-weight: 700; color: #fff; cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.av-story:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3); }
+.av-story:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.av-story--instagram { background: linear-gradient(45deg, #F58529, #DD2A7B 50%, #8134AF); }
+.av-story--tiktok { background: #000; box-shadow: inset 2px 0 0 #25F4EE, inset -2px 0 0 #FE2C55; }
+.av-story-logo { width: 20px; height: 20px; border: 2.5px solid #fff; border-radius: 6px; position: relative; }
+.av-story-logo::after { content: ""; position: absolute; inset: 4px; border: 2.5px solid #fff; border-radius: 50%; }
+.av-story--tiktok .av-story-logo { border: 0; border-radius: 0; }
+.av-story--tiktok .av-story-logo::before { content: "♪"; position: absolute; inset: -6px 0 0; font-size: 22px; line-height: 1; text-shadow: -1.5px 0 #25F4EE, 1.5px 0 #FE2C55; }
+.av-story--tiktok .av-story-logo::after { display: none; }
+.av-story-fait { margin: 0.2rem 0 0; font-weight: 700; color: #8FD6A6; }
+.av-concours-lien { display: inline-block; margin-top: 0.75rem; font-size: 0.85rem; }
+.av-concours-info { margin: 0.6rem 0 0; font-size: 0.92rem; color: rgba(255, 255, 255, 0.85); }
+.av-concours-info:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .av-story { transition: none; } .av-story:hover { transform: none; } }
+.av-concours [hidden] { display: none !important; }
+.av-story-mini {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  margin: 0.8rem auto 0; padding: 0.4rem 0.95rem; min-height: 36px;
+  border: 1px solid rgba(244, 205, 94, 0.55); border-radius: 999px;
+  background: rgba(232, 178, 40, 0.12); color: #F4CD5E;
+  font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+}
+.av-story-mini:hover { background: rgba(232, 178, 40, 0.24); }
+.av-story-mini:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.av-concours-inscrit + .av-story-mini { display: flex; width: fit-content; }
+.av-chances-verif { font-size: 0.8rem; color: rgba(255, 255, 255, 0.6); }
+.av-pseudo {
+  display: flex; align-items: center; gap: 0.4rem;
+  margin-top: 0.6rem; padding: 0.3rem 0.3rem 0.3rem 0.9rem;
+  border-radius: 999px; background: #fff;
+}
+.av-pseudo:focus-within { outline: 3px solid #E8B228; outline-offset: 2px; }
+.av-pseudo-arobase { font-weight: 800; color: #B8860B; }
+.av-pseudo-champ { flex: 1 1 auto; min-width: 0; min-height: 40px; border: 0; padding: 0; font: inherit; font-size: 16px; color: #231F22; background: transparent; outline: none; }
+.av-pseudo-ok {
+  flex: 0 0 auto; min-height: 40px; min-width: 56px; padding: 0 1rem;
+  border: 0; border-radius: 999px; background: #E8B228; color: #231F22;
+  font: inherit; font-weight: 800; cursor: pointer;
+}
+.av-pseudo-ok:focus-visible { outline: 3px solid #231F22; outline-offset: -4px; }
+.av-page .av-case.est-manquee { background: rgba(255, 255, 255, 0.06); }
+.av-page .av-case.est-manquee .av-case-num { color: rgba(255, 255, 255, 0.45); text-decoration: line-through; }

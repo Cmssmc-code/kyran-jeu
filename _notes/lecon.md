@@ -22,6 +22,13 @@ Format : `### AAAA-MM-JJ — [Auto-Heal] <référence> — <résumé>` puis troi
 - **Cause :** `git ls-files -z | xargs -0 rm -f && git checkout -- .` remet **tous** les fichiers suivis à l'état du dernier commit, y compris les modifications non commitées hors des sources.
 - **Correctif :** relance des deux scripts. Règle : avant la réextraction LF, commiter aussi les fichiers de mesure (`_notes/seo/`) ou lancer les scripts de mesure après le build.
 
+### 2026-12-01 — Tests serveur : port fixe pris par une connexion sortante (EADDRINUSE)
+
+- **Symptôme :** « Contrôles du site » rouge sur `main` le 29/11 puis sur la PR #400 le 01/12 : « server.js sans MULTI_ACTIF » → « démarrage trop long » (6 s), alors que le test voisin démarre en 0,1 s ; jamais en local.
+- **Cause :** les ports fixes 39xxx des tests sont dans la plage des ports sortants de Linux (32768-60999). Une connexion d'un autre fichier de test lancé en parallèle peut occuper le port un instant ; `server.listen` échoue (EADDRINUSE), le serveur meurt et le test attendait 6 s sans regarder la sortie. Le 30/11, une vraie collision de port entre deux fichiers (39894) a aussi été corrigée (PR #386), mais ce n'était pas toute l'histoire. Reproduit en occupant 39894 : l'ancien test donne exactement l'erreur de la CI.
+- **Correctif :** `lancerServeur` de `server/test/salle-routes.test.mjs` réagit à la sortie du processus, réessaie sur un autre port si EADDRINUSE, et met les logs du serveur dans l'erreur (PR #400).
+- **Règle :** un test qui lance un serveur doit échouer vite et avec les logs quand le processus meurt ; un port fixe dans 32768-60999 peut être pris à tout moment. Les autres tests serveur (5 s, ports fixes) ont le même risque : à traiter de la même façon s'ils tombent.
+
 ### 2026-11-25 — Test de charge des salles : 429 selon la vitesse de la machine
 
 - **Symptôme :** `server/test/salles-charge.test.mjs` rouge dans `npm test` (198 × `/salle/action → 429 Trop de demandes`), après un échec isolé le 24/11 ; vert en CI.

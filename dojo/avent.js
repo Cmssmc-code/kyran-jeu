@@ -666,9 +666,9 @@ function creerConcours() {
 
   // Story : image prête à publier, puis +1 chance (une par jour, contrôlée par le serveur).
   let jourCourant = 0;
-  async function partagerStory(jour, ou) {
+  async function partagerStory(jour, ou, concours = false) {
     info.textContent = '';
-    if (!(await envoyerStory(jour, ou, info))) return;
+    if (!(await envoyerStory(jour, ou, info, concours))) return;
     if (!mail) return;
     try { localStorage.setItem(CLE_STORY, dateParis()); } catch (e) { /* stockage indisponible */ }
     appelConcours('partage', { email: mail }).then(garder).catch(() => rendre());
@@ -676,7 +676,10 @@ function creerConcours() {
   insta.addEventListener('click', () => partagerStory(jourCourant, 'Instagram'));
   tiktok.addEventListener('click', () => partagerStory(jourCourant, 'TikTok'));
 
-  el.append(titre, regle, form, inscrit, info);
+  // Petit bouton pour tous : l'image annonce le concours.
+  const mini = h('button', { type: 'button', class: 'av-story-mini', text: '📸 Partager le concours en story' });
+  mini.addEventListener('click', () => partagerStory(jourCourant, 'Instagram ou TikTok', true));
+  el.append(titre, regle, form, inscrit, mini, info);
   rendre();
   // Déjà inscrit sur cet appareil : relit le compteur et rattrape les cases réussies hors ligne.
   if (mail) participer(mail, true).catch(() => { unite.textContent = ' chances (à revoir plus tard)'; });
@@ -703,7 +706,7 @@ function rectArrondi(x, px, py, l, ht, r) {
   x.fill();
 }
 
-async function imageDeStory(jour) {
+async function imageDeStory(jour, concours = false) {
   const W = 1080, H = 1920;
   const c = document.createElement('canvas');
   c.width = W; c.height = H;
@@ -738,8 +741,8 @@ async function imageDeStory(jour) {
 
   x.fillStyle = '#FFFFFF';
   x.font = titreF(104);
-  x.fillText('Le calendrier', W / 2, 720);
-  x.fillText('de l’Avent', W / 2, 840);
+  x.fillText(concours ? 'Des jeux' : 'Le calendrier', W / 2, 720);
+  x.fillText(concours ? 'à gagner' : 'de l’Avent', W / 2, 840);
   x.fillStyle = '#E8B228';
   x.font = titreF(150);
   x.fillText('KYRAN', W / 2, 990);
@@ -760,7 +763,8 @@ async function imageDeStory(jour) {
   }
 
   const reussies = score(res, Math.max(n, 0));
-  const phrase = jour >= 1 && res[jour] && res[jour].ok
+  const phrase = concours ? 'Chaque case réussie = 1 chance'
+    : jour >= 1 && res[jour] && res[jour].ok
     ? 'J’ai réussi la case du ' + dateDuJour(jour) + ' !'
     : reussies ? reussies + (reussies > 1 ? ' cases réussies !' : ' case réussie !') : 'Une case par jour, à toi de jouer';
   x.fillStyle = '#FFFFFF';
@@ -768,7 +772,7 @@ async function imageDeStory(jour) {
   x.fillText(phrase, W / 2, 1640);
   x.fillStyle = 'rgba(255,255,255,0.85)';
   x.font = texteF(44, 500);
-  x.fillText('Des jeux KYRAN à gagner 🎁', W / 2, 1710);
+  x.fillText(concours ? 'Calendrier de l’Avent, jusqu’au 24/12 🎁' : 'Des jeux KYRAN à gagner 🎁', W / 2, 1710);
 
   x.fillStyle = '#E8B228';
   rectArrondi(x, 170, 1760, W - 340, 110, 55);
@@ -780,9 +784,9 @@ async function imageDeStory(jour) {
 }
 
 /** Story : feuille de partage du téléphone (Instagram, TikTok), sinon image téléchargée. Vrai si c'est fait. */
-async function envoyerStory(jour, ou, info) {
+async function envoyerStory(jour, ou, info, concours = false) {
   let blob = null;
-  try { blob = await imageDeStory(jour); } catch (e) { /* canvas indisponible */ }
+  try { blob = await imageDeStory(jour, concours); } catch (e) { /* canvas indisponible */ }
   if (!blob) { info.textContent = 'Image impossible à créer sur cet appareil.'; return false; }
   const fichier = new File([blob], 'kyran-avent.png', { type: 'image/png' });
   if (navigator.canShare && navigator.canShare({ files: [fichier] })) {

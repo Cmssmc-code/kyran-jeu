@@ -1,8 +1,9 @@
 /*
  * Calendrier de l'Avent KYRAN (avent.html) : 24 défis de plis, un par jour du 1er au 24 décembre.
  *
- * - Date de Paris (Intl, Europe/Paris) : une case s'ouvre le jour J et reste ouverte ensuite ;
- *   les jours futurs restent verrouillés, même demandés par ?jour=.
+ * - Date de Paris (Intl, Europe/Paris) : une case se joue le jour J seulement et se ferme à minuit ;
+ *   jouée, elle reste consultable ; pas jouée, elle est « manquée ». Les jours futurs restent
+ *   verrouillés, même demandés par ?jour=.
  * - Avant le 1er décembre : défi d'essai jouable et compte à rebours.
  * - Ouverture animée au clic (porte, neige). Une consigne courte, ta main en grand, les autres en petit.
  * - Réponse en nombre de plis, avec une 2e chance (l'indice s'affiche après la 1re erreur), puis le
@@ -51,6 +52,16 @@ export function joursOuverts(d) {
 /** Une case (1 à 24) peut-elle être ouverte à cette date ? */
 export function caseOuverte(jour, d) {
   return Number.isInteger(jour) && jour >= 1 && jour <= DERNIER_JOUR && jour <= joursOuverts(d);
+}
+
+/** La case se joue-t-elle aujourd'hui ? Seulement le jour même (1er au 24 décembre), jusqu'à minuit. */
+export function caseJouable(jour, d) {
+  return d.annee === ANNEE && d.mois === 12 && d.jour <= DERNIER_JOUR && jour === d.jour;
+}
+
+/** Case d'un jour passé jamais jouée : fermée (« manquée »). */
+export function caseManquee(jour, d, resultat) {
+  return caseOuverte(jour, d) && !resultat && !caseJouable(jour, d);
 }
 
 /** Jours restant avant le 1er décembre (0 dès l'ouverture). */
@@ -283,9 +294,12 @@ function init(root) {
       statut.textContent = 'La première case s’ouvre dans un instant.';
     } else if (n < DERNIER_JOUR) {
       const m = avantMinuit();
-      statut.textContent = 'Case du jour : ' + n + '. La suivante dans ' + duree(m.heures, m.minutes) + '.';
+      statut.textContent = 'Case du jour : ' + n + '. Elle se ferme dans ' + duree(m.heures, m.minutes) + '.';
+    } else if (caseJouable(n, today)) {
+      const m = avantMinuit();
+      statut.textContent = 'Dernière case : 24. Elle se ferme dans ' + duree(m.heures, m.minutes) + '.';
     } else {
-      statut.textContent = 'Les 24 cases sont ouvertes. Joyeux Noël !';
+      statut.textContent = 'Le calendrier est fini. Joyeux Noël !';
     }
   }
 
@@ -315,21 +329,24 @@ function init(root) {
   }
 
   function caseBouton(jour, ouverte, resultat) {
-    const etat = !ouverte ? 'pas encore ouverte' : resultat ? (resultat.ok ? 'réussie' : 'ratée') : 'à jouer';
+    const manquee = jour !== 0 && caseManquee(jour, today, resultat);
+    const etat = !ouverte ? 'pas encore ouverte' : manquee ? 'manquée' : resultat ? (resultat.ok ? 'réussie' : 'ratée') : 'à jouer';
     const label = (jour === 0 ? 'Défi d’entraînement' : dateDuJour(jour)) + ', ' + etat;
-    const duJour = ouverte && jour === joursOuverts(today);
+    const duJour = ouverte && caseJouable(jour, today);
+    const cliquable = ouverte && !manquee;
     const btn = h('button', {
       type: 'button',
-      class: 'av-case' + (ouverte ? ' est-ouverte' : ' est-verrouillee') + (resultat ? (resultat.ok ? ' est-reussie' : ' est-ratee') : ouverte ? ' est-neuve' : '')
+      class: 'av-case' + (manquee ? ' est-verrouillee est-manquee' : ouverte ? ' est-ouverte' : ' est-verrouillee')
+        + (resultat ? (resultat.ok ? ' est-reussie' : ' est-ratee') : cliquable ? ' est-neuve' : '')
         + (duJour ? ' est-du-jour' : '') + (jour === actif ? ' est-active' : ''),
       'aria-label': label,
       'aria-pressed': jour === actif ? 'true' : 'false',
-      disabled: !ouverte
+      disabled: !cliquable
     }, [
       h('span', { class: 'av-case-num', text: jour === 0 ? 'Entraînement' : String(jour) }),
-      h('span', { class: 'av-case-marque', 'aria-hidden': 'true', text: !ouverte ? '🔒' : resultat ? (resultat.ok ? '⭐' : '✗') : '' })
+      h('span', { class: 'av-case-marque', 'aria-hidden': 'true', text: !cliquable ? '🔒' : resultat ? (resultat.ok ? '⭐' : '✗') : '' })
     ]);
-    if (ouverte) btn.addEventListener('click', () => choisir(jour, true, !resultat));
+    if (cliquable) btn.addEventListener('click', () => choisir(jour, true, !resultat));
     return btn;
   }
 
@@ -371,6 +388,10 @@ function init(root) {
     panneau.appendChild(h('h2', { class: 'av-titre', text: jour === 0 ? 'Défi d’entraînement' : 'Case du ' + dateDuJour(jour) }));
     if (!defi) {
       panneau.appendChild(h('p', { class: 'av-bientot', text: 'Bientôt prêt. Reviens un peu plus tard !' }));
+      return;
+    }
+    if (jour !== 0 && caseManquee(jour, today, lireResultats()[jour])) {
+      panneau.appendChild(h('p', { class: 'av-bientot', text: 'Case manquée : chaque case se joue le jour même, jusqu’à minuit.' }));
       return;
     }
     const ouvreur = (defi.donneur + 1) % defi.joueurs;
@@ -460,6 +481,10 @@ function init(root) {
 
     function repondre(b) {
       if (lireResultats()[jour]) return;
+      if (jour !== 0 && !caseJouable(jour, dateParis())) {
+        retour.textContent = 'Case fermée à minuit : reviens pour la case du jour.';
+        return;
+      }
       const ok = b === defi.reponse;
       if (jour) concours.repondre(jour, b);
       if (!ok && essais === 0) {
@@ -567,9 +592,11 @@ function init(root) {
 
 // ── Concours de Noël (règlement : /concours-noel.html) ────────────────────
 // Le mail est donné une fois (case d'accord) puis gardé sur l'appareil. Chaque réponse part au
-// serveur, qui vérifie la bonne réponse : 1 chance par case réussie, 2 essais par case. À
-// l'inscription, les cases déjà réussies sur l'appareil sont envoyées (rattrapage). Une story
-// Instagram ou TikTok (image dessinée sur l'appareil) donne +1 chance par jour.
+// serveur, qui vérifie la bonne réponse : 1 chance par case réussie le jour même, 2 essais par case.
+// À l'inscription, la case du jour déjà réussie sur l'appareil est envoyée. Une story Instagram ou
+// TikTok (image dessinée sur l'appareil, pseudo déclaré) compte +1 chance par jour une fois vérifiée
+// (toutes les 12 h environ, routes admin /api/avent/a-verifier et /api/avent/verifier).
+const COMPTE_STORY = '@kyran.jeu';
 const API_CONCOURS = 'https://kyran-webhook-production.up.railway.app/api/avent/';
 const CLE_MAIL = 'kyran-avent-mail';
 
@@ -587,6 +614,7 @@ function creerConcours() {
   let mail = '';
   try { mail = localStorage.getItem(CLE_MAIL) || ''; } catch (e) { /* stockage indisponible */ }
   let chances = null;
+  let enVerif = 0;
   const titre = h('h2', { class: 'av-concours-titre', id: 'av-concours-titre', text: '🎁 Des KYRAN à gagner' });
   const regle = h('p', { class: 'av-concours-regle', text: '1 case réussie = 1 chance · 1 story = +1 chance par jour' });
   const info = h('p', { class: 'av-concours-info', 'aria-live': 'polite' });
@@ -606,19 +634,29 @@ function creerConcours() {
   // Inscrit : le compteur et le partage en story.
   const nombre = h('strong', { class: 'av-chances-nombre' });
   const unite = h('span', { class: 'av-chances-unite' });
-  const compteur = h('p', { class: 'av-chances', 'aria-live': 'polite' }, [h('span', { 'aria-hidden': 'true', text: '🎟️' }), nombre, unite]);
+  const verif = h('span', { class: 'av-chances-verif' });
+  const compteur = h('p', { class: 'av-chances', 'aria-live': 'polite' }, [h('span', { 'aria-hidden': 'true', text: '🎟️' }), nombre, unite, verif]);
   const bouton = (ou) => h('button', { type: 'button', class: 'av-story av-story--' + ou.toLowerCase() }, [
     h('span', { class: 'av-story-logo', 'aria-hidden': 'true' }), h('span', { text: ou })]);
   const insta = bouton('Instagram');
   const tiktok = bouton('TikTok');
   const storyTitre = h('p', { class: 'av-story-titre', text: '+1 chance : mets le calendrier en story' });
-  const fait = h('p', { class: 'av-story-fait', text: '✓ Story du jour comptée. Reviens demain !' });
+  const fait = h('p', { class: 'av-story-fait', text: '✓ Story du jour envoyée. Reviens demain !' });
   const boutons = h('div', { class: 'av-story-boutons' }, [insta, tiktok]);
+  // Pseudo demandé une fois par réseau (gardé sur l'appareil) : la story est vérifiée avec ce @.
+  const pseudoChamp = h('input', { type: 'text', class: 'av-pseudo-champ', autocomplete: 'username', autocapitalize: 'none',
+    spellcheck: 'false', maxlength: '31', inputmode: 'text' });
+  const pseudoOk = h('button', { type: 'submit', class: 'av-pseudo-ok', text: 'OK' });
+  const pseudoForm = h('form', { class: 'av-pseudo', novalidate: 'novalidate', hidden: true }, [
+    h('span', { class: 'av-pseudo-arobase', 'aria-hidden': 'true', text: '@' }), pseudoChamp, pseudoOk]);
   const inscrit = h('div', { class: 'av-concours-inscrit' }, [compteur,
-    h('div', { class: 'av-concours-partage' }, [storyTitre, boutons, fait]),
+    h('div', { class: 'av-concours-partage' }, [storyTitre, boutons, pseudoForm, fait]),
     h('a', { class: 'av-concours-lien', href: '/concours-noel.html', text: 'Règlement' })]);
 
   const CLE_STORY = 'kyran-avent-story';
+  const CLE_PSEUDO = 'kyran-avent-pseudo-';
+  const PSEUDO_RE = /^@?[A-Za-z0-9._]{1,30}$/;
+  const lirePseudo = (reseau) => { try { return localStorage.getItem(CLE_PSEUDO + reseau) || ''; } catch (e) { return ''; } };
   const storyDuJour = () => { try { return localStorage.getItem(CLE_STORY) === dateParis(); } catch (e) { return false; } };
 
   function rendre() {
@@ -626,20 +664,23 @@ function creerConcours() {
     inscrit.hidden = !mail;
     nombre.textContent = chances === null ? '…' : String(chances);
     unite.textContent = chances === 1 ? ' chance' : ' chances';
+    verif.textContent = enVerif ? ' + ' + enVerif + ' en vérification' : '';
     const deja = storyDuJour();
     fait.hidden = !deja;
     boutons.hidden = storyTitre.hidden = deja;
+    if (deja) pseudoForm.hidden = true;
   }
-  const garder = (d) => { if (d && typeof d.chances === 'number') chances = d.chances; rendre(); };
+  const garder = (d) => {
+    if (d && typeof d.chances === 'number') chances = d.chances;
+    if (d && typeof d.enVerification === 'number') enVerif = d.enVerification;
+    rendre();
+  };
 
-  // Cases réussies sur l'appareil mais pas encore comptées par le serveur.
-  async function rattraper(casesServeur) {
-    const res = lireResultats();
-    for (const j of Object.keys(res).map(Number)) {
-      if (j >= 1 && res[j].ok && !casesServeur.includes(j)) {
-        try { garder(await appelConcours('chance', { email: mail, jour: j, choix: res[j].choix })); } catch (e) { /* case suivante */ }
-      }
-    }
+  // Case du jour réussie sur l'appareil mais pas encore comptée par le serveur (jouée avant l'inscription).
+  async function envoyerCaseDuJour(casesServeur) {
+    const d = dateParis(), j = d.jour, r = lireResultats()[j];
+    if (!caseJouable(j, d) || !r || !r.ok || casesServeur.includes(j)) return;
+    try { garder(await appelConcours('chance', { email: mail, jour: j, choix: r.choix })); } catch (e) { /* réessai au prochain passage */ }
   }
 
   async function participer(adresse, avecAccord) {
@@ -647,7 +688,7 @@ function creerConcours() {
     mail = adresse;
     try { localStorage.setItem(CLE_MAIL, mail); } catch (e) { /* stockage indisponible */ }
     garder(d);
-    await rattraper(d.cases || []);
+    await envoyerCaseDuJour(d.cases || []);
   }
 
   form.addEventListener('submit', async (ev) => {
@@ -667,24 +708,52 @@ function creerConcours() {
     }
   });
 
-  // Story : image prête à publier, puis +1 chance (une par jour, contrôlée par le serveur).
+  // Story : image prête à publier. Avec Instagram ou TikTok et un @ connu, elle est déclarée au
+  // serveur (une par jour) et compte +1 chance après vérification. Sans réseau : image seule.
   let jourCourant = 0;
-  async function partagerStory(jour, ou, concours = false) {
+  async function partagerStory(jour, ou, concours = false, reseau = '') {
     info.textContent = '';
     if (!(await envoyerStory(jour, ou, info, concours))) return;
-    if (!mail) return;
+    const pseudo = reseau && lirePseudo(reseau);
+    if (!mail || !pseudo) return;
     try { localStorage.setItem(CLE_STORY, dateParis()); } catch (e) { /* stockage indisponible */ }
-    appelConcours('partage', { email: mail }).then(garder).catch(() => rendre());
+    rendre();
+    info.textContent = 'Identifie @kyran.jeu dans ta story. Chance validée sous 12 h.';
+    appelConcours('partage', { email: mail, reseau, pseudo }).then(garder).catch((e) => {
+      try { localStorage.removeItem(CLE_STORY); } catch (err) { /* stockage indisponible */ }
+      info.textContent = e.message;
+      rendre();
+    });
   }
-  insta.addEventListener('click', () => partagerStory(jourCourant, 'Instagram'));
-  tiktok.addEventListener('click', () => partagerStory(jourCourant, 'TikTok'));
+  let reseauDemande = '';
+  function story(ou) {
+    const reseau = ou.toLowerCase();
+    if (lirePseudo(reseau)) { pseudoForm.hidden = true; partagerStory(jourCourant, ou, false, reseau); return; }
+    reseauDemande = ou;
+    pseudoChamp.placeholder = 'Ton @ ' + ou;
+    pseudoChamp.setAttribute('aria-label', 'Ton pseudo ' + ou);
+    pseudoChamp.value = '';
+    pseudoForm.hidden = false;
+    pseudoChamp.focus();
+  }
+  pseudoForm.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const v = pseudoChamp.value.trim();
+    if (!PSEUDO_RE.test(v)) { info.textContent = 'Pseudo : lettres, chiffres, point ou _.'; pseudoChamp.focus(); return; }
+    const reseau = reseauDemande.toLowerCase();
+    try { localStorage.setItem(CLE_PSEUDO + reseau, v.replace(/^@/, '').toLowerCase()); } catch (e) { /* stockage indisponible */ }
+    pseudoForm.hidden = true;
+    partagerStory(jourCourant, reseauDemande, false, reseau);
+  });
+  insta.addEventListener('click', () => story('Instagram'));
+  tiktok.addEventListener('click', () => story('TikTok'));
 
   // Petit bouton pour tous : l'image annonce le concours.
   const mini = h('button', { type: 'button', class: 'av-story-mini', text: '📸 Partager le concours en story' });
   mini.addEventListener('click', () => partagerStory(jourCourant, 'Instagram ou TikTok', true));
   el.append(titre, regle, form, inscrit, mini, info);
   rendre();
-  // Déjà inscrit sur cet appareil : relit le compteur et rattrape les cases réussies hors ligne.
+  // Déjà inscrit sur cet appareil : relit le compteur et envoie la case du jour réussie hors ligne.
   if (mail) participer(mail, true).catch(() => { unite.textContent = ' chances (à revoir plus tard)'; });
 
   return {
@@ -752,13 +821,14 @@ async function imageDeStory(jour, concours = false) {
 
   // Les 24 cases : vert réussie, doré avec indice, rouge ratée, gris à venir.
   const res = lireResultats();
-  const n = joursOuverts(dateParis());
-  const cote = 104, ecart = 18, cols = 6;
-  const x0 = (W - (cols * cote + (cols - 1) * ecart)) / 2, y0 = 1080;
+  const aujourdhui = dateParis();
+  const n = joursOuverts(aujourdhui);
+  const cote = 96, ecart = 14, cols = 6;
+  const x0 = (W - (cols * cote + (cols - 1) * ecart)) / 2, y0 = 1060;
   for (let j = 1; j <= DERNIER_JOUR; j++) {
     const px = x0 + ((j - 1) % cols) * (cote + ecart), py = y0 + Math.floor((j - 1) / cols) * (cote + ecart);
     const r = res[j];
-    x.fillStyle = !r ? (j <= n ? '#4A4045' : '#2F282C') : !r.ok ? '#B8433A' : r.indice ? '#E8B228' : '#3E9B5F';
+    x.fillStyle = !r ? (caseJouable(j, aujourdhui) ? '#4A4045' : '#2F282C') : !r.ok ? '#B8433A' : r.indice ? '#E8B228' : '#3E9B5F';
     rectArrondi(x, px, py, cote, cote, 18);
     x.fillStyle = r && r.ok && r.indice ? '#231F22' : '#FFFFFF';
     x.font = texteF(40, 700);
@@ -772,10 +842,14 @@ async function imageDeStory(jour, concours = false) {
     : reussies ? reussies + (reussies > 1 ? ' cases réussies !' : ' case réussie !') : 'Une case par jour, à toi de jouer';
   x.fillStyle = '#FFFFFF';
   x.font = texteF(54, 700);
-  x.fillText(phrase, W / 2, 1640);
+  x.fillText(phrase, W / 2, 1568);
   x.fillStyle = 'rgba(255,255,255,0.85)';
   x.font = texteF(44, 500);
-  x.fillText(concours ? 'Calendrier de l’Avent, jusqu’au 24/12 🎁' : 'Des jeux KYRAN à gagner 🎁', W / 2, 1710);
+  x.fillText(concours ? 'Calendrier de l’Avent, jusqu’au 24/12 🎁' : 'Des jeux KYRAN à gagner 🎁', W / 2, 1630);
+  // Compte à identifier dans la story (la chance est vérifiée avec cette mention).
+  x.fillStyle = '#E8B228';
+  x.font = texteF(64, 800);
+  x.fillText(COMPTE_STORY, W / 2, 1715);
 
   x.fillStyle = '#E8B228';
   rectArrondi(x, 170, 1760, W - 340, 110, 55);

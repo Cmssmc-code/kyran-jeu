@@ -4,11 +4,17 @@
  *   page /avent ──POST /api/avent/participer──▶ participant (email + preuve de l'accord)
  *               ──POST /api/avent/chance─────▶ +1 chance si la réponse de la case est juste
  *                                               (1 par case et par adresse, 2 essais par case)
- *               ──POST /api/avent/partage────▶ +1 chance, une fois par jour (heure de Paris)
- *   admin ──GET /api/avent/chances / POST /api/avent/effacer──▶ export pour le tirage, effacement
+ *               ──POST /api/avent/partage────▶ story déclarée (réseau + pseudo), une fois par jour
+ *                                               (heure de Paris), statut 'a_verifier'
+ *   admin ──GET /api/avent/a-verifier / POST /api/avent/verifier──▶ story trouvée : 'validee' (+1 chance),
+ *                                               introuvable : 'refusee' (aucune chance)
+ *   admin ──GET /api/avent/chances / POST /api/avent/effacer──▶ export pour le tirage (chances et % de
+ *                                               gagner), effacement
  *
- * Les cases passées se rattrapent jusqu'à la fin ; une case future est refusée. Toutes les
- * participations sont effacées après AVENT_CONCOURS.effacement (règlement, données).
+ * Partages d'avant la vérification (sans statut) : comptés comme 'validee', rien n'est retiré aux joueurs.
+ *
+ * Chaque case se joue le jour même (heure de Paris) et se ferme à minuit : case passée ou future refusée.
+ * Toutes les participations sont effacées après AVENT_CONCOURS.effacement (règlement, données).
  * Fichier : AVENT_CHANCES_FILE, sinon /data/avent-chances.json (volume Railway), sinon ./data/.
  * Écriture atomique (fichier temporaire + rename), sérialisée, comme inscriptions.js.
  */
@@ -32,6 +38,83 @@ export const REPONSES = Object.freeze({
 
 const MAX_PARTICIPANTS = 20000;
 const ESSAIS_PAR_CASE = 2;
+export const RESEAUX = Object.freeze(['instagram', 'tiktok']);
+const PSEUDO_RE = /^@?[A-Za-z0-9._]{1,30}$/;
+
+/** Pseudo Instagram ou TikTok : sans @, en minuscules ; null s'il est invalide. */
+export function normaliserPseudo(valeur) {
+  if (typeof valeur !== 'string') return null;
+  const v = valeur.trim();
+  return PSEUDO_RE.test(v) ? v.replace(/^@/, '').toLowerCase() : null;
+}
+
+/** Statut d'un partage : les anciens partages (sans statut) restent comptés. */
+const statutDe = (x) => x.statut || 'validee';
+const compter = (p, statut) => p.partages.filter(x => statutDe(x) === statut).length;
+
+/** Chances d'un participant : cases réussies + stories vérifiées. */
+const chancesDe = (p) => p.cases.length + compter(p, 'validee');
+
+/** Lots (règlement, article 6) : 1 KYRAN par tranche de 20 participants, au moins 1, au plus 5. */
+export function nombreDeLots(participants) {
+  return Math.min(5, Math.max(1, Math.floor(participants / 20)));
+}
+
+/**
+ * Probabilité de chaque joueur de gagner au moins un jeu (0 à 1), pour un tirage pondéré sans remise
+ * de `lots` gagnants distincts (chaque chance est un ticket ; un gagnant tiré sort de l'urne).
+ *
+ * Calcul exact (à l'intégration numérique près, < 0,01 point) : ce tirage équivaut à donner à chaque
+ * joueur de poids c une horloge exponentielle de taux c ; les `lots` premières horloges gagnent. Donc
+ *   P(i gagne) = ∫₀^∞ c_i·e^(−c_i·t) · P(moins de `lots` autres joueurs ont sonné avant t) dt,
+ * où le nombre d'autres joueurs déjà sonnés suit une loi binomiale de Poisson (p_j = 1 − e^(−c_j·t)).
+ * Les joueurs de même poids ont la même probabilité : on calcule une fois par poids distinct (≤ ~50),
+ * avec la loi tronquée à `lots` termes (produits préfixe/suffixe), puis Simpson sur t = e^s.
+ * Contrôlé par simulation (server/test/avent-chances.test.mjs) ; pour 1 lot on retrouve c/T.
+ * Calcul sur l'état du moment, pour le total de lots de l'article 6 (sans séparer les deux tirages).
+ */
+export function probabilitesDeGain(poids, lots) {
+  const actifs = poids.filter(c => c > 0).length;
+  if (!actifs || lots <= 0) return poids.map(() => 0);
+  if (lots >= actifs) return poids.map(c => (c > 0 ? 1 : 0));
+  const groupes = new Map();
+  for (const c of poids) if (c > 0) groupes.set(c, (groupes.get(c) || 0) + 1);
+  const ws = [...groupes.keys()], D = ws.length, k = lots;
+  const binom = (m, j) => { let r = 1; for (let a = 0; a < j; a++) r = r * (m - a) / (a + 1); return r; };
+  // Loi (tronquée à k termes) du nombre de joueurs sonnés parmi m joueurs de poids w, à l'instant t.
+  const loi = (w, m, t) => {
+    const p = -Math.expm1(-w * t), out = new Array(k).fill(0);
+    for (let j = 0; j < k && j <= m; j++) out[j] = binom(m, j) * Math.pow(p, j) * Math.exp(-w * t * (m - j));
+    return out;
+  };
+  const conv = (a, b) => {
+    const out = new Array(k).fill(0);
+    for (let i = 0; i < k; i++) if (a[i]) for (let j = 0; i + j < k; j++) out[i + j] += a[i] * b[j];
+    return out;
+  };
+  const un = () => { const u = new Array(k).fill(0); u[0] = 1; return u; };
+  // Intégrande pour chaque poids distinct, à l'instant t.
+  const integrandes = (t) => {
+    const lois = ws.map(w => loi(w, groupes.get(w), t));
+    const pre = [un()], suf = new Array(D + 1);
+    for (let d = 0; d < D; d++) pre.push(conv(pre[d], lois[d]));
+    suf[D] = un();
+    for (let d = D - 1; d >= 0; d--) suf[d] = conv(lois[d], suf[d + 1]);
+    return ws.map((w, d) => {
+      const autres = conv(conv(pre[d], suf[d + 1]), loi(w, groupes.get(w) - 1, t));
+      return w * Math.exp(-w * t) * autres.reduce((n, x) => n + x, 0);
+    });
+  };
+  // Simpson sur s = ln t, de t = 1e-9 à t = 60 / plus petit poids (reste < e^-60).
+  const s0 = Math.log(1e-9), s1 = Math.log(60 / Math.min(...ws)), N = 3000, h = (s1 - s0) / N;
+  const acc = new Array(D).fill(0);
+  for (let n = 0; n <= N; n++) {
+    const t = Math.exp(s0 + n * h), coef = (n === 0 || n === N ? 1 : n % 2 ? 4 : 2) * t;
+    integrandes(t).forEach((v, d) => { acc[d] += coef * v; });
+  }
+  const parPoids = new Map(ws.map((w, d) => [w, Math.min(1, Math.max(0, acc[d] * h / 3))]));
+  return poids.map(c => (c > 0 ? parPoids.get(c) : 0));
+}
 
 /** Date de Paris « AAAA-MM-JJ ». */
 export function dateParis(now = Date.now()) {
@@ -45,6 +128,12 @@ export function derniereCaseOuverte(now = Date.now()) {
   if (d < '2026-12-01') return 0;
   if (d > '2026-12-24') return 24;
   return Number(d.slice(8, 10));
+}
+
+/** Case jouable à cette date : celle du jour, du 1er au 24 décembre 2026 (0 sinon). */
+export function caseDuJour(now = Date.now()) {
+  const d = dateParis(now);
+  return d >= '2026-12-01' && d <= '2026-12-24' ? Number(d.slice(8, 10)) : 0;
 }
 
 export function defaultAventFile() {
@@ -87,12 +176,13 @@ export function createAventStore({ file = null } = {}) {
 
   function bilan(email, now = Date.now()) {
     const p = participants[email];
-    if (!p) return { inscrit: false, chances: 0, cases: [], partageAujourdhui: false };
+    if (!p) return { inscrit: false, chances: 0, cases: [], partageAujourdhui: false, enVerification: 0 };
     return {
       inscrit: true,
-      chances: p.cases.length + p.partages.length,
+      chances: chancesDe(p),
       cases: p.cases.map(c => c.jour).sort((a, b) => a - b),
-      partageAujourdhui: p.partages.some(x => x.jour === dateParis(now))
+      partageAujourdhui: p.partages.some(x => x.jour === dateParis(now)),
+      enVerification: compter(p, 'a_verifier')
     };
   }
 
@@ -112,7 +202,7 @@ export function createAventStore({ file = null } = {}) {
     chance(email, jour, choix, now = Date.now()) {
       const p = participants[email];
       if (!p) return 'inconnu';
-      if (!Number.isInteger(jour) || jour < 1 || jour > 24 || jour > derniereCaseOuverte(now)) return 'ferme';
+      if (!Number.isInteger(jour) || jour < 1 || jour > 24 || jour !== caseDuJour(now)) return 'ferme';
       if (p.cases.some(c => c.jour === jour)) return 'deja';
       const essais = p.essais[jour] || 0;
       if (essais >= ESSAIS_PAR_CASE) return 'epuise';
@@ -123,15 +213,42 @@ export function createAventStore({ file = null } = {}) {
       return 'ok';
     },
 
-    /** Partage du calendrier : une chance par jour de Paris. Renvoie 'ok', 'deja' ou 'inconnu'. */
-    partage(email, now = Date.now()) {
+    /**
+     * Story déclarée (une par jour de Paris), à vérifier : la chance ne compte qu'une fois 'validee'.
+     * `reseau` ∈ RESEAUX, `pseudo` déjà normalisé (gardé sur le participant). Renvoie 'ok', 'deja' ou 'inconnu'.
+     */
+    partage(email, reseau, pseudo, now = Date.now()) {
       const p = participants[email];
       if (!p) return 'inconnu';
       const jour = dateParis(now);
-      if (p.partages.some(x => x.jour === jour)) return 'deja';
-      p.partages.push({ jour, date: new Date(now).toISOString() });
+      p.pseudos = { ...(p.pseudos || {}), [reseau]: pseudo };
+      if (p.partages.some(x => x.jour === jour)) { save(); return 'deja'; }
+      p.partages.push({ jour, date: new Date(now).toISOString(), reseau, pseudo, statut: 'a_verifier' });
       save();
       return 'ok';
+    },
+
+    /** Stories en attente de vérification, de la plus ancienne à la plus récente. */
+    aVerifier() {
+      const out = [];
+      for (const [email, p] of Object.entries(participants)) {
+        for (const x of p.partages) {
+          if (statutDe(x) === 'a_verifier') out.push({ email, pseudo: x.pseudo, reseau: x.reseau, jour: x.jour, date: x.date });
+        }
+      }
+      return out.sort((a, b) => a.date.localeCompare(b.date));
+    },
+
+    /** Résultat de la vérification d'une story (jour « AAAA-MM-JJ »). Renvoie 'validee', 'refusee', 'inconnu' ou 'absent'. */
+    verifier(email, jour, ok, now = Date.now()) {
+      const p = participants[email];
+      if (!p) return 'inconnu';
+      const x = p.partages.find(y => y.jour === jour);
+      if (!x) return 'absent';
+      x.statut = ok ? 'validee' : 'refusee';
+      x.verifie = new Date(now).toISOString();
+      save();
+      return x.statut;
     },
 
     bilan,
@@ -156,9 +273,30 @@ export function createAventStore({ file = null } = {}) {
     /** Export pour le tirage : une ligne par adresse, avec son nombre de chances. */
     list() {
       return Object.entries(participants).map(([email, p]) => ({
-        email, date: p.date, chances: p.cases.length + p.partages.length,
-        cases: p.cases.map(c => c.jour), partages: p.partages.length
+        email, date: p.date, chances: chancesDe(p),
+        cases: p.cases.map(c => c.jour),
+        partages: compter(p, 'validee'), enVerification: compter(p, 'a_verifier'), refusees: compter(p, 'refusee'),
+        pseudos: p.pseudos || {}
       }));
+    },
+
+    /**
+     * Export pour le tirage avec la probabilité de gagner : `participants` (règlement : au moins une
+     * chance), `lots`, `totalChances`, et par joueur `chances` et `pct` (au moins un jeu, en %, 1 décimale).
+     */
+    exporter() {
+      const liste = this.list();
+      const actifs = liste.filter(l => l.chances > 0).length;
+      const lots = nombreDeLots(actifs);
+      const probas = probabilitesDeGain(liste.map(l => l.chances), lots);
+      return {
+        totalChances: liste.reduce((n, l) => n + l.chances, 0),
+        participants: actifs,
+        inscrits: liste.length,
+        lots,
+        liste: liste.map((l, i) => ({ ...l, pct: Math.round(probas[i] * 1000) / 10 }))
+          .sort((a, b) => b.chances - a.chances)
+      };
     },
 
     flush() {

@@ -13,7 +13,7 @@ import {
 import { createReviewQueue, defaultReviewFile } from './reviewRequests.js';
 import { IncidentStore, isBenignClientError } from './incidents.js';
 import { verifyGithubOidcToken } from './githubOidc.js';
-import { createAventStore, defaultAventFile, AVENT_CONCOURS, AVENT_CONSENT_TEXT } from './avent-chances.js';
+import { createAventStore, defaultAventFile, AVENT_CONCOURS, AVENT_CONSENT_TEXT, RESEAUX, normaliserPseudo } from './avent-chances.js';
 import { renderDailyReport } from './autoHealReport.js';
 import { createMailer } from './mailer.js';
 import { shippingDetails } from './stripeSession.js';
@@ -400,7 +400,7 @@ async function handleChargeRefunded(charge) {
   }
 }
 
-const VERSION = '1.14.0';
+const VERSION = '1.15.0';
 const MAX_BODY_BYTES = 1048576;
 
 function applyCors(req, res, pathname) {
@@ -854,8 +854,27 @@ async function handleAvent(req, res, pathname) {
   // Administration : export pour le tirage et effacement (chance test, demande d'effacement).
   if (req.method === 'GET' && pathname === '/api/avent/chances') {
     if (!requireAdmin(req, res)) return;
-    const list = avent.list();
-    return sendJson(res, 200, { participants: list.length, chances: list.reduce((n, p) => n + p.chances, 0), liste: list });
+    const exp = avent.exporter();
+    return sendJson(res, 200, { ...exp, chances: exp.totalChances });
+  }
+  // Vérification des stories (routine toutes les 12 h) : liste des stories déclarées, puis verdict.
+  if (req.method === 'GET' && pathname === '/api/avent/a-verifier') {
+    if (!requireAdmin(req, res)) return;
+    const liste = avent.aVerifier();
+    return sendJson(res, 200, { total: liste.length, liste });
+  }
+  if (req.method === 'POST' && pathname === '/api/avent/verifier') {
+    if (!requireAdmin(req, res)) return;
+    let data;
+    try { data = parseJsonBody(await readBody(req, 4096)); } catch (err) { return sendJson(res, err.status || 400, { error: 'Bad Request' }); }
+    const email = normalizeEmail(data && data.email);
+    if (!email) return sendJson(res, 400, { error: 'Adresse e-mail invalide' });
+    if (typeof data.jour !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(data.jour)) return sendJson(res, 400, { error: 'jour attendu au format AAAA-MM-JJ' });
+    if (typeof data.ok !== 'boolean') return sendJson(res, 400, { error: 'ok attendu : true ou false' });
+    const statut = avent.verifier(email, data.jour, data.ok, now);
+    if (statut === 'inconnu' || statut === 'absent') return sendJson(res, 404, { error: statut === 'inconnu' ? 'Adresse non inscrite au concours' : 'Aucune story ce jour-là' });
+    await avent.flush();
+    return sendJson(res, 200, { statut, ...avent.bilan(email, now) });
   }
   if (req.method === 'POST' && pathname === '/api/avent/effacer') {
     if (!requireAdmin(req, res)) return;
@@ -897,11 +916,16 @@ async function handleAvent(req, res, pathname) {
   if (pathname === '/api/avent/chance') {
     const etat = avent.chance(email, Number(data.jour), Number.isInteger(data.choix) ? data.choix : -1, now);
     if (etat === 'inconnu') return sendJson(res, 404, { error: 'Adresse non inscrite au concours' });
-    if (etat === 'ferme') return sendJson(res, 400, { error: 'Case pas encore ouverte' });
+    if (etat === 'ferme') return sendJson(res, 400, { error: 'Case fermée : chaque case se joue le jour même, jusqu’à minuit.' });
     await avent.flush();
     return sendJson(res, 200, { resultat: etat, ...avent.bilan(email, now) });
   }
-  const etat = avent.partage(email, now);
+  // Story : réseau et pseudo obligatoires ; la chance compte après vérification (statut 'a_verifier').
+  const reseau = typeof data.reseau === 'string' ? data.reseau.trim().toLowerCase() : '';
+  if (!RESEAUX.includes(reseau)) return sendJson(res, 400, { error: 'Réseau attendu : Instagram ou TikTok.' });
+  const pseudo = normaliserPseudo(data.pseudo);
+  if (!pseudo) return sendJson(res, 400, { error: 'Pseudo invalide : lettres, chiffres, point ou _.' });
+  const etat = avent.partage(email, reseau, pseudo, now);
   if (etat === 'inconnu') return sendJson(res, 404, { error: 'Adresse non inscrite au concours' });
   await avent.flush();
   return sendJson(res, 200, { resultat: etat, ...avent.bilan(email, now) });

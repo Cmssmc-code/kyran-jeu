@@ -14,6 +14,7 @@ import { createReviewQueue, defaultReviewFile, parseDay } from './reviewRequests
 import { IncidentStore, isBenignClientError } from './incidents.js';
 import { verifyGithubOidcToken } from './githubOidc.js';
 import { createAventStore, defaultAventFile, AVENT_CONCOURS, AVENT_CONSENT_TEXT, RESEAUX, normaliserPseudo } from './avent-chances.js';
+import { createAventStats, defaultStatsFile } from './avent-stats.js';
 import { renderDailyReport } from './autoHealReport.js';
 import { createMailer } from './mailer.js';
 import { shippingDetails } from './stripeSession.js';
@@ -61,6 +62,7 @@ const CONCOURS_FIN = Date.parse(process.env.CONCOURS_FIN || '') || CONCOURS.fin;
 
 // Concours de Noël du calendrier de l'Avent (avent-chances.js). AVENT_HORLOGE (ISO) fige l'heure : tests seulement.
 const avent = createAventStore({ file: defaultAventFile() });
+const aventStats = createAventStats({ file: defaultStatsFile() });
 const aventNow = () => Date.parse(process.env.AVENT_HORLOGE || '') || Date.now();
 
 // Tolérance sur l'horodatage de signature Stripe (valeur par défaut des SDK Stripe)
@@ -897,6 +899,20 @@ async function handleAvent(req, res, pathname) {
     const efface = avent.effacer(email);
     await avent.flush();
     return sendJson(res, 200, { efface });
+  }
+  // Compteur anonyme (t134) : totaux par jour, lus par l'admin ; aucun cookie, aucune IP gardée.
+  if (req.method === 'GET' && pathname === '/api/avent/stats') {
+    if (!requireAdmin(req, res)) return;
+    return sendJson(res, 200, { jours: aventStats.lire() });
+  }
+  if (req.method === 'POST' && pathname === '/api/avent/stat') {
+    const origin = req.headers.origin;
+    if (!origin || !ALLOWED_ORIGINS.includes(origin)) return sendJson(res, 403, { error: 'Forbidden' });
+    if (rateLimited(`avent-stat:${clientIp(req)}`, 60, 60 * 60 * 1000)) return sendJson(res, 429, { error: 'Trop d’essais' });
+    let data;
+    try { data = parseJsonBody(await readBody(req, 512)); } catch (err) { return sendJson(res, err.status || 400, { error: 'Bad Request' }); }
+    if (!data || !aventStats.ajouter(data.type, now)) return sendJson(res, 400, { error: 'type attendu : vue, reussie ou ratee' });
+    return sendJson(res, 200, { ok: true });
   }
   if (req.method !== 'POST' || !['/api/avent/participer', '/api/avent/chance', '/api/avent/partage'].includes(pathname)) {
     return sendJson(res, 404, { error: 'Not Found' });

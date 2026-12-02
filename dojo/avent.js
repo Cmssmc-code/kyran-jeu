@@ -243,6 +243,16 @@ function garderResultat(jour, choix, ok, indice) {
   if (r[jour]) return;
   r[jour] = indice ? { choix, ok, indice: true } : { choix, ok };
   try { localStorage.setItem(CLE_STOCKAGE, JSON.stringify(r)); } catch (e) { /* stockage indisponible : tant pis */ }
+  compter(ok ? 'reussie' : 'ratee');
+}
+
+/** Compteur anonyme (totaux par jour côté serveur, sans cookie ni identifiant). Ne bloque jamais la page. */
+function compter(type) {
+  try {
+    fetch('https://kyran-webhook-production.up.railway.app/api/avent/stat', {
+      method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type })
+    }).catch(() => {});
+  } catch (e) { /* fetch indisponible */ }
 }
 
 // Même numérotation que les explications : joueur 1 à ta gauche, puis dans le sens des aiguilles d'une montre.
@@ -885,5 +895,5 @@ async function envoyerStory(jour, ou, info, concours = false) {
 
 if (typeof document !== 'undefined') {
   const root = document.getElementById('avent');
-  if (root) init(root);
+  if (root) { init(root); compter('vue'); }
 }

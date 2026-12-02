@@ -1,23 +1,32 @@
 {
- "date": "2026-12-02",
+ "date": "2026-12-03",
  "pages": {
   "hausses": [
-   {
-    "page": "https://kyran-jeu.fr/blog/jeux-comme-skull-king.html",
-    "clics": 14,
-    "clics_avant": 8,
-    "impressions": 193,
-    "impressions_avant": 132,
-    "position": 4.8,
-    "position_avant": 4.4
-   },
    {
     "page": "https://kyran-jeu.fr/blog/meilleurs-jeux-de-cartes-2026.html",
     "clics": 2,
     "clics_avant": 0,
-    "impressions": 108,
+    "impressions": 117,
     "impressions_avant": 0,
     "position": 6.2,
+    "position_avant": null
+   },
+   {
+    "page": "https://kyran-jeu.fr/blog/jeux-comme-skull-king.html",
+    "clics": 11,
+    "clics_avant": 9,
+    "impressions": 187,
+    "impressions_avant": 145,
+    "position": 4.7,
+    "position_avant": 4.5
+   },
+   {
+    "page": "https://kyran-jeu.fr/blog/jeux-cartes-10-12-ans.html",
+    "clics": 1,
+    "clics_avant": 0,
+    "impressions": 51,
+    "impressions_avant": 0,
+    "position": 7.7,
     "position_avant": null
    },
    {
@@ -34,45 +43,9 @@
     "clics": 1,
     "clics_avant": 0,
     "impressions": 52,
-    "impressions_avant": 29,
-    "position": 25.1,
-    "position_avant": 31.4
-   },
-   {
-    "page": "https://kyran-jeu.fr/blog/jeux-cartes-10-12-ans.html",
-    "clics": 0,
-    "clics_avant": 0,
-    "impressions": 36,
-    "impressions_avant": 0,
-    "position": 6.3,
-    "position_avant": null
-   },
-   {
-    "page": "https://kyran-jeu.fr/blog/jeux-comme-exploding-kittens.html",
-    "clics": 4,
-    "clics_avant": 3,
-    "impressions": 72,
-    "impressions_avant": 59,
-    "position": 5.2,
-    "position_avant": 3.7
-   },
-   {
-    "page": "https://kyran-jeu.fr/blog/jeux-cartes-ados.html",
-    "clics": 0,
-    "clics_avant": 1,
-    "impressions": 118,
-    "impressions_avant": 69,
-    "position": 11.0,
-    "position_avant": 9.5
-   },
-   {
-    "page": "https://kyran-jeu.fr/blog/jeux-soiree-amis.html",
-    "clics": 1,
-    "clics_avant": 0,
-    "impressions": 41,
     "impressions_avant": 33,
-    "position": 15.6,
-    "position_avant": 16.0
+    "position": 28.5,
+    "position_avant": 30.0
    },
    {
     "page": "https://kyran-jeu.fr/blog/jeux-cartes-enfants-8-ans.html",
@@ -84,104 +57,131 @@
     "position_avant": null
    },
    {
-    "page": "https://kyran-jeu.fr/blog/jeux-3-joueurs.html",
+    "page": "https://kyran-jeu.fr/blog/jeux-comme-exploding-kittens.html",
+    "clics": 4,
+    "clics_avant": 3,
+    "impressions": 69,
+    "impressions_avant": 62,
+    "position": 5.7,
+    "position_avant": 4.0
+   },
+   {
+    "page": "https://kyran-jeu.fr/blog/jeux-cartes-originaux.html",
     "clics": 0,
     "clics_avant": 0,
-    "impressions": 75,
-    "impressions_avant": 50,
-    "position": 34.5,
-    "position_avant": 24.2
+    "impressions": 27,
+    "impressions_avant": 0,
+    "position": 18.7,
+    "position_avant": null
+   },
+   {
+    "page": "https://kyran-jeu.fr/blog/nouveaux-jeux-de-cartes-2027.html",
+    "clics": 0,
+    "clics_avant": 0,
+    "impressions": 24,
+    "impressions_avant": 0,
+    "position": 7.7,
+    "position_avant": null
+   },
+   {
+    "page": "https://kyran-jeu.fr/blog/jeux-cartes-ados.html",
+    "clics": 0,
+    "clics_avant": 1,
+    "impressions": 117,
+    "impressions_avant": 74,
+    "position": 10.4,
+    "position_avant": 10.0
    }
   ],
   "baisses": [
    {
     "page": "https://kyran-jeu.fr/tarot-africain.html",
-    "clics": 2,
-    "clics_avant": 13,
-    "impressions": 325,
-    "impressions_avant": 586,
-    "position": 5.2,
-    "position_avant": 6.4
+    "clics": 1,
+    "clics_avant": 14,
+    "impressions": 296,
+    "impressions_avant": 552,
+    "position": 5.9,
+    "position_avant": 6.0
    },
    {
     "page": "https://kyran-jeu.fr/",
-    "clics": 9,
-    "clics_avant": 17,
-    "impressions": 87,
-    "impressions_avant": 105,
+    "clics": 6,
+    "clics_avant": 15,
+    "impressions": 73,
+    "impressions_avant": 99,
     "position": 2.8,
     "position_avant": 2.4
    },
    {
-    "page": "https://kyran-jeu.fr/blog/jeux-comme-skyjo.html",
-    "clics": 2,
-    "clics_avant": 9,
-    "impressions": 205,
-    "impressions_avant": 208,
-    "position": 9.0,
-    "position_avant": 9.2
+    "page": "https://kyran-jeu.fr/blog/jeux-comme-codenames.html",
+    "clics": 3,
+    "clics_avant": 8,
+    "impressions": 172,
+    "impressions_avant": 207,
+    "position": 6.4,
+    "position_avant": 5.1
    },
    {
     "page": "https://kyran-jeu.fr/blog/alternatives-uno.html",
     "clics": 1,
     "clics_avant": 8,
-    "impressions": 252,
-    "impressions_avant": 226,
-    "position": 7.0,
+    "impressions": 246,
+    "impressions_avant": 238,
+    "position": 7.3,
     "position_avant": 6.7
    },
    {
-    "page": "https://kyran-jeu.fr/blog/jeux-comme-codenames.html",
-    "clics": 4,
-    "clics_avant": 7,
-    "impressions": 167,
-    "impressions_avant": 210,
-    "position": 6,
-    "position_avant": 5.4
+    "page": "https://kyran-jeu.fr/blog/jeux-comme-skyjo.html",
+    "clics": 2,
+    "clics_avant": 8,
+    "impressions": 196,
+    "impressions_avant": 206,
+    "position": 9.4,
+    "position_avant": 9.1
    },
    {
-    "page": "https://kyran-jeu.fr/tarot-africain.html#variantes",
-    "clics": 0,
-    "clics_avant": 0,
-    "impressions": 16,
-    "impressions_avant": 96,
-    "position": 6.8,
-    "position_avant": 7.2
+    "page": "https://kyran-jeu.fr/blog/jeux-comme-6-qui-prend.html",
+    "clics": 4,
+    "clics_avant": 7,
+    "impressions": 106,
+    "impressions_avant": 117,
+    "position": 6.4,
+    "position_avant": 4.3
+   },
+   {
+    "page": "https://kyran-jeu.fr/regle.html",
+    "clics": 2,
+    "clics_avant": 3,
+    "impressions": 84,
+    "impressions_avant": 128,
+    "position": 5.7,
+    "position_avant": 7.4
    },
    {
     "page": "https://kyran-jeu.fr/tarot-africain.html#regle-or",
     "clics": 0,
     "clics_avant": 0,
-    "impressions": 16,
-    "impressions_avant": 96,
-    "position": 6.8,
-    "position_avant": 7.2
+    "impressions": 15,
+    "impressions_avant": 74,
+    "position": 7.2,
+    "position_avant": 6.9
+   },
+   {
+    "page": "https://kyran-jeu.fr/tarot-africain.html#variantes",
+    "clics": 0,
+    "clics_avant": 0,
+    "impressions": 15,
+    "impressions_avant": 74,
+    "position": 7.2,
+    "position_avant": 6.9
    },
    {
     "page": "https://kyran-jeu.fr/tarot-africain.html#joueurs",
     "clics": 0,
     "clics_avant": 0,
-    "impressions": 16,
-    "impressions_avant": 96,
-    "position": 6.8,
-    "position_avant": 7.2
-   },
-   {
-    "page": "https://kyran-jeu.fr/tarot-africain.html#a-4-et-5-joueurs",
-    "clics": 0,
-    "clics_avant": 0,
-    "impressions": 16,
-    "impressions_avant": 96,
-    "position": 6.8,
-    "position_avant": 7.2
-   },
-   {
-    "page": "https://kyran-jeu.fr/regle.html",
-    "clics": 2,
-    "clics_avant": 4,
-    "impressions": 99,
-    "impressions_avant": 129,
-    "position": 6.0,
+    "impressions": 15,
+    "impressions_avant": 74,
+    "position": 7.2,
     "position_avant": 6.9
    }
   ]
@@ -190,49 +190,40 @@
   "hausses": [],
   "baisses": [
    {
+    "query": "kyran",
+    "clics": 2,
+    "clics_avant": 7,
+    "impressions": 24,
+    "impressions_avant": 28,
+    "position": 1.8,
+    "position_avant": 1.5
+   },
+   {
     "query": "tarot africain",
     "clics": 0,
     "clics_avant": 3,
-    "impressions": 64,
-    "impressions_avant": 96,
-    "position": 3.1,
-    "position_avant": 8.5
+    "impressions": 55,
+    "impressions_avant": 93,
+    "position": 3,
+    "position_avant": 7.9
    },
    {
     "query": "tarot africain règle",
     "clics": 0,
     "clics_avant": 0,
-    "impressions": 3,
-    "impressions_avant": 58,
-    "position": 6.3,
+    "impressions": 1,
+    "impressions_avant": 49,
+    "position": 7,
     "position_avant": 5.9
-   },
-   {
-    "query": "tarot africain en ligne",
-    "clics": 1,
-    "clics_avant": 1,
-    "impressions": 6,
-    "impressions_avant": 26,
-    "position": 9.7,
-    "position_avant": 10.0
-   },
-   {
-    "query": "kyran",
-    "clics": 4,
-    "clics_avant": 5,
-    "impressions": 30,
-    "impressions_avant": 25,
-    "position": 1.7,
-    "position_avant": 1.8
    },
    {
     "query": "regle tarot africain",
     "clics": 0,
     "clics_avant": 0,
-    "impressions": 22,
-    "impressions_avant": 28,
-    "position": 6,
-    "position_avant": 5.8
+    "impressions": 20,
+    "impressions_avant": 26,
+    "position": 6.2,
+    "position_avant": 5.7
    }
   ]
  }

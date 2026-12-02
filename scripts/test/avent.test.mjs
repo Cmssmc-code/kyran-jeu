@@ -164,3 +164,14 @@ test('Avent : règles de contenu (mots interdits, prix, téléphone)', () => {
     assert.doesNotMatch(t, /\b2 joueurs\b/, `${nom} : dire « à partir de 3 »`);
   }
 });
+
+test('Avent : compteur anonyme par jour de Paris (server/avent-stats.js)', async () => {
+  const { createAventStats } = await import('../../server/avent-stats.js');
+  const s = createAventStats();
+  const t = Date.parse('2026-12-02T23:30:00Z'); // 00:30 le 03/12 à Paris
+  assert.equal(s.ajouter('vue', t), true);
+  assert.equal(s.ajouter('vue', t), true);
+  assert.equal(s.ajouter('reussie', t), true);
+  assert.equal(s.ajouter('email', t), false);
+  assert.deepEqual(s.lire(), [{ jour: '2026-12-03', vues: 2, reussies: 1, ratees: 0 }]);
+});

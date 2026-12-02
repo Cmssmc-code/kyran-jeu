@@ -17,7 +17,7 @@ const { chromium } = await import(spec);
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const page = await (await browser.newContext({ locale: 'fr-FR', viewport: { width: 1280, height: 900 } })).newPage();
 // La page Stripe n'atteint jamais « networkidle » : chargement puis attente fixe.
-await page.goto('https://buy.stripe.com/eVqeVfaWz4k02yY1UqaEE00', { waitUntil: 'load', timeout: 60000 });
+await page.goto('https://buy.stripe.com/eVqeVfaWz4k02yY1UqaEE00?client_reference_id=robot-stripe-eur', { waitUntil: 'load', timeout: 60000 });
 await page.waitForTimeout(5000);
 const eur = page.locator('button, [role="radio"], label').filter({ hasText: /€/ }).first();
 if (await eur.count()) { await eur.click().catch(() => {}); await page.waitForTimeout(2500); }

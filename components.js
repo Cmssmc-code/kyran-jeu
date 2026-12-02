@@ -266,6 +266,7 @@ function initNoelAnnouncement() {
   }
   if (now <= new Date(y, 11, 16, 23, 59)) {
     text.innerHTML = '<span class="announcement-extra"><strong>9,99&nbsp;&euro;</strong> &middot; </span><a href="/commander.html" style="color:inherit">Commandez avant le 16/12 pour l’avoir sous le sapin</a>';
+    text.style.whiteSpace = 'normal'; // phrase entière sur téléphone (2 lignes), sans points de suspension
   }
 }
 

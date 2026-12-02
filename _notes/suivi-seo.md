@@ -555,3 +555,9 @@ Journal des titres (règle des 28 jours) : [`../docs/SUIVI-BLOG-SEO.md`](../docs
 
 ## 30/11/2026 — Modèles de mails netlinking
 - `_notes/outreach/modeles-mails.md` : première personne, plus de « petit éditeur », plus d offre d exemplaire, de « gratuit » ni de démo (règles permanentes de Corentin). L URL ressources-gratuites.html reste telle quelle.
+
+## 02/12/2026 — Article calendrier de l'Avent en ligne et envois d'indexation
+- PR 396 fusionnée (conflits feed.xml et prix-jeux-de-cartes-releve.html résolus en prenant main, fichiers régénérés par build-commit, CI verte). Pages déployé : `/blog/calendrier-avent-kyran-concours.html` (200, titre « Calendrier de l'Avent KYRAN : un défi de cartes par jour »), `/avent` (200), `/blog/cadeau-noel.html` (200, plus de « petit éditeur »).
+- Bing : `submit_url` accepté pour l'article et pour `/avent`. IndexNow : workflow `indexnow.yml` (push de fusion, HTTP 200, ~70 URLs) puis envoi ciblé article + `/avent` + cadeau-noel (HTTP 200).
+- Google : « Indexation demandée » confirmée dans Search Console pour l'article et pour `/avent` (profil kyran). Avant : « Google ne reconnaît pas cette URL » pour les deux. À recontrôler avec `index_inspect` dans 2-3 jours.
+- Microsoft Merchant Center (boutique 50179030) : 2 lignes KYRAN-01 (9,99 €) dans Produits (doublon Default Catalog + flux 2141423) ; diagnostic « L'offre était en attente conformément à l'analyse d'images » (2 produits, France), 0 problème de flux, 1 problème de magasin non détaillé. Captures dans `espaces/kyran/documents/preuves/`.

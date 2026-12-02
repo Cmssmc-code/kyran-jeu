@@ -261,7 +261,8 @@ function initNoelAnnouncement() {
   var text = document.querySelector('.announcement-text');
   if (!text) return;
   if (now.getTime() >= CONCOURS_BANDEAU.debut && now.getTime() < CONCOURS_BANDEAU.fin) {
-    text.innerHTML = '<a href="/avent.html" style="color:inherit"><strong>Calendrier de l’Avent</strong>&nbsp;: des KYRAN à gagner<span class="announcement-extra">, jusqu’au 24&nbsp;décembre midi</span></a>';
+    // Après le 16/12 : bon cadeau à imprimer en premier, concours de l'Avent en complément (masqué sur téléphone).
+    text.innerHTML = '<a href="/bon-cadeau.html" style="color:inherit">Trop tard pour le colis&nbsp;? <strong>Imprimez un bon cadeau</strong></a><span class="announcement-extra"> &middot; <a href="/avent.html" style="color:inherit">Avent&nbsp;: des KYRAN à gagner</a></span>';
     return;
   }
   if (now <= new Date(y, 11, 16, 23, 59)) {

@@ -1945,7 +1945,7 @@
         xmasNote.textContent = 'Pour Noël, commandez en ligne avant le 16 décembre. Le colis part sous 24 à 48 h ouvrées et arrive en 2 à 4 jours ouvrés en France.';
         xmasNote.hidden = false;
       } else if (xmasNote && noel === 'apres') {
-        xmasNote.textContent = 'Après le 16 décembre, la livraison par colis avant Noël n’est plus garantie.';
+        xmasNote.innerHTML = 'Après le 16 décembre, la livraison par colis avant Noël n’est plus garantie. <a class="text-link" href="/bon-cadeau.html">Imprimez un bon cadeau</a> à glisser sous le sapin.';
         xmasNote.hidden = false;
       }
 

@@ -14,7 +14,7 @@
    * 3. KPIs mensuels : voir seo-keywords.json (requêtes cibles + indicateurs)
    *    Surveiller dans Search Console : impressions/clics par page cluster
    */
-  var ASSET_VERSION = '9bdbeff3ff';
+  var ASSET_VERSION = '664e6ebede';
 
   var config = {
     googleSiteVerification: '',

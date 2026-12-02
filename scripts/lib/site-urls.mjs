@@ -67,6 +67,7 @@ export const STATIC_PAGES = [
   { path: '/commander.html', title: 'Commander KYRAN — boutique en ligne', section: 'Boutique' },
   { path: '/ou-acheter.html', title: 'Où acheter KYRAN : site officiel, Amazon, Philibert, Etsy', section: 'Boutique' },
   { path: '/pros.html', title: 'KYRAN pour les pros : 6 € le jeu dès 10, 5 € dès 50', section: 'Boutique' },
+  { path: '/bon-cadeau.html', title: 'Bon cadeau KYRAN à imprimer pour Noël', section: 'Boutique' },
   { path: '/idee-cadeau.html', title: 'Idée cadeau de Noël : offrir le jeu de cartes KYRAN', section: 'Boutique' },
   {
     path: '/secret-santa.html',

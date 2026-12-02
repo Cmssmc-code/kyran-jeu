@@ -66,7 +66,7 @@ export const STATIC_PAGES = [
   { path: '/quel-pli-gagne.html', title: 'Quel pli gagne ? Le défi de cartes KYRAN en 3 plis', section: 'KYRAN' },
   { path: '/commander.html', title: 'Commander KYRAN — boutique en ligne', section: 'Boutique' },
   { path: '/ou-acheter.html', title: 'Où acheter KYRAN : site officiel, Amazon, Philibert, Etsy', section: 'Boutique' },
-  { path: '/pros.html', title: 'KYRAN pour les pros : 8 € le jeu dès 10, livraison comprise dès 20', section: 'Boutique' },
+  { path: '/pros.html', title: 'KYRAN pour les pros : 6 € le jeu dès 10, 5 € dès 50', section: 'Boutique' },
   { path: '/idee-cadeau.html', title: 'Idée cadeau de Noël : offrir le jeu de cartes KYRAN', section: 'Boutique' },
   {
     path: '/secret-santa.html',

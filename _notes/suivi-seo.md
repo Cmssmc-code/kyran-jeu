@@ -10,6 +10,22 @@ Journal des titres (règle des 28 jours) : [`../docs/SUIVI-BLOG-SEO.md`](../docs
 
 ## Entrées
 
+### 2026-12-03 : run quotidien n° 40 (jeudi)
+
+**Verdict : En progrès.**
+
+- **Contexte** : `wt-routine-seo` sans dépôt (comme le 28/11 et le 30/11) : worktree `wt-seo-2026-12-03` créé depuis `kyran-site`. Build par `build-commit.yml`. Le `reste-a-faire.json` du 03/12 00:07 (venv introuvable dans `wt-routine-seo`) demandait de refaire le passage complet : fait.
+- **Google** (28 j au 02/12, dernier jour provisoire) : 254 clics, 10 659 impressions, CTR 2,38 %, position 8,8. Sur 7 jours (26/11 → 02/12) : 60 clics (-41 %), 3 086 impressions (+8 %).
+- **Bing** (7 j au 30/11) : 10 clics (-9 %), 433 impressions (+39 %) ; 76 pages dans l'index (01/12).
+- **Santé** (`seo-health.py --inspect 30 --psi`) : 68 pages en 200, 0 noindex, 0 canonical faux, 0 JSON-LD invalide, PageSpeed mobile accueil 96, 29 pages indexées sur 30 inspectées. Anomalies : titre de 66 caractères sur `blog/jeux-cartes-adultes` (changement prévu le 07/12) ; description de 161 caractères sur `blog/calendrier-avent-kyran-concours` (corrigée dans cette passe). L'anomalie `pros.html` du 02/12 n'existe plus : le titre en ligne fait 56 caractères depuis le changement de prix de Corentin du 02/12.
+- **Indexation** : 81 URL au sitemap, 21 pages envoyées à Bing et par IndexNow, 41 inspectées, 0 nouvellement indexée, 0 hors index depuis 7 jours ; seule `bon-cadeau.html` (créée le 02/12) est « Détectée, actuellement non indexée » : demande d'indexation faite et confirmée dans la Search Console.
+- **Actions livrées** (PR #422) : 1) liens HTML vers `bon-cadeau.html` dans le texte de `cadeau-noel`, `idees-cadeaux-jeu-de-cartes` et `jeux-cartes-noel-en-famille` (la page n'avait que des liens écrits en JavaScript et un lien du plan du site) ; `/bon-cadeau.html` ajouté à `roster.json` (la CI refuse sinon un lien interne inconnu) ; 2) description de `calendrier-avent-kyran-concours` ramenée de 161 à 159 caractères (page de 2 jours, texte de la description sinon identique). Mesure : inspection de `bon-cadeau` le 07/12 et le 14/12.
+- **GEO (jeudi, mesure faite par un sous-agent Sonnet, `kpi-geo-kyran.csv`)** : Google mode IA 12/20 (record, contre 7 le 26/11), Gemini 6/20 (7), ChatGPT 3/20 (3), Claude websearch 0/20, Copilot et Perplexity bloqués (connexion). Nouvelles pages citées par Google : `jeux-plis-comparatif`, `jeux-cartes-moins-de-15-euros`, `regles-rikiki`, `jeux-comme-president`, `jeux-cartes-4-joueurs`. Domaines cités à la place : ludum.fr (7), regles-du-jeu.net (6), boardgamearena.com (6).
+- **Mesure FAQ Codenames** (prévue le 03/12) : « meilleur jeu de société coopératif comme codenames ? » 5 impressions, position 8,0, 0 clic sur les 28 jours au 01/12 (la fenêtre précédente en comptait 46) : trop peu de données ; mesurer à nouveau le 15/12.
+- **Vers le blog** : `sujets-kyran.md` réécrit (481 requêtes lues, 31 en position 8 à 20 avec 5 impressions ou plus, aucune sans page qui y répond).
+- **À décider (Corentin / PDG)** : la liste de contrôle `radar.md` (27/11) écrit encore « Pros : 8 € dès 10, 7 € dès 50 », alors que `pros.html` annonce depuis le 02/12 6 € dès 10, 5,50 € dès 20, 5 € dès 50 (commit de Corentin). Prix non touchés par la routine ; la liste est à mettre à jour par son propriétaire.
+- **Non fait** : contrôle KYRAN-01 de Merchant Center (adresse de la console introuvable, consigne du 02/12 : ne plus chercher sans l'adresse).
+
 ### 2026-12-02 : run quotidien n° 39 (mercredi)
 
 **Verdict : En progrès.**

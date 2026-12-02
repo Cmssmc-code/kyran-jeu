@@ -108,7 +108,7 @@ export default {
       pick: "Pour une tablée de trois à six qui aime parier",
       paragraphs: [
         `KYRAN se vend 9,99 € sur sa boutique officielle. Chaque manche commence par une annonce du nombre de plis que l’on compte gagner ; la somme des annonces ne peut jamais tomber juste, donc au moins un joueur se trompe et perd des cartes Vie.`,
-        `Il se joue de trois à six, dès 8 ans, une demi-heure environ, jamais à deux. Il suppose d’avoir déjà pratiqué un jeu de plis (belote, tarot) ou d’accepter une première partie cartes visibles. La <a class="text-link" href="/regle.html">règle en ligne</a> se lit en quelques minutes avant l’achat. Pour qu’il arrive avant Noël, il faut commander avant le 16/12.`
+        `Il se joue de trois à six, dès 8 ans, une demi-heure environ, jamais à deux. Il suppose d’avoir déjà pratiqué un jeu de plis (belote, tarot) ou d’accepter une première partie cartes visibles. La <a class="text-link" href="/regle.html">règle en ligne</a> se lit en quelques minutes avant l’achat. Pour qu’il arrive avant Noël, il faut commander avant le 16/12 ; après cette date, un <a class="text-link" href="/bon-cadeau.html">bon cadeau à imprimer</a> se glisse sous le sapin.`
       ]
     }
   ],

@@ -880,14 +880,16 @@ function initVideoFacades() {
 if (typeof document !== 'undefined') whenParsed(initVideoFacades);
 
 // Panneau d'achat (décisions de Corentin et du PDG du 20/11/2026, pour tous les visiteurs) : chaque bouton
-// d'achat (liens vers /commander.html et lien Stripe habituel) ouvre un panneau unique : livraison seule
-// (port selon la grille ; plus de remise en main propre depuis la règle du 19/11/2026), la quantité avec + et − (1 à 99,
+// d'achat (liens vers /commander.html et lien Stripe habituel) ouvre un panneau unique : deux choix
+// (« Livraison », port selon la grille ; « En main propre », port 0 €, lieu et date convenus par mail, remis
+// en ligne sur ordre de Corentin du 02/12/2026), la quantité avec + et − (1 à 99,
 // alerte rouge dès 11), le total qui se met à jour et le bouton « Payer ». Les prix et la grille sont lus
 // dans /js/tarifs.js, la même source que le serveur, qui crée la session Stripe (/api/commande) : le total
 // affiché est celui de Stripe, au centime. Serveur injoignable : repli sur les liens de paiement habituels.
 // Le repère festival=1, posé par /bienvenue.html (QR des festivals) et gardé en sessionStorage, ne sert
 // qu'aux statistiques.
 const FESTIVAL_KEY = 'kyranFestival';
+const MAIN_PROPRE_STRIPE_URL = 'https://buy.stripe.com/6oU00laWzg2IflK42yaEE01';
 const COMMANDE_API = 'https://kyran-webhook-production.up.railway.app/api/commande';
 // Attente maximale de /api/commande avant de basculer sur le lien de paiement Stripe de repli.
 const COMMANDE_DELAI_MS = 8000;
@@ -956,6 +958,15 @@ function initPurchaseChoice() {
     '.achat-choix__tete{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px;}',
     '.achat-choix h2{font-size:1.25rem;margin:0;line-height:1.2;}',
     '.achat-choix__close{flex:none;width:40px;height:40px;border:2px solid var(--k-ink);border-radius:50%;background:#fff;color:var(--k-ink);font-size:1.4rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;}',
+    '.achat-choix fieldset{border:0;margin:0 0 14px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;}',
+    '.achat-choix legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}',
+    '.achat-choix__option{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 12px 10px;border:2px solid var(--k-ink);border-radius:14px;background:#fff;cursor:pointer;line-height:1.25;}',
+    '.achat-choix__titre{font-weight:800;font-size:1.02rem;}',
+    '.achat-choix__info{font-size:.8rem;opacity:.75;}',
+    '.achat-choix__option input{position:absolute;opacity:0;width:1px;height:1px;}',
+    '.achat-choix__option.est-choisi{background:var(--k-saffron-hi);box-shadow:0 4px 0 var(--k-ink);}',
+    '.achat-choix__option.est-choisi::after{content:"✓";position:absolute;top:-10px;right:-10px;width:24px;height:24px;border-radius:50%;background:var(--k-ink);color:#fff;font-size:.8rem;font-weight:800;display:flex;align-items:center;justify-content:center;}',
+    '.achat-choix__option:focus-within{outline:3px solid var(--k-blue);outline-offset:2px;}',
     '.achat-choix__qte{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;}',
     '.achat-choix__qte label{font-weight:700;white-space:nowrap;}',
     '.achat-choix__stepper{display:inline-flex;align-items:stretch;border:2px solid var(--k-ink);border-radius:12px;overflow:hidden;background:#fff;}',
@@ -980,6 +991,14 @@ function initPurchaseChoice() {
     '<form class="achat-choix__body" method="dialog">' +
     '<div class="achat-choix__tete"><h2 id="achat-choix-title">Votre commande KYRAN</h2>' +
     '<button type="button" class="achat-choix__close" aria-label="Fermer">×</button></div>' +
+    '<fieldset><legend>Comment voulez-vous votre jeu ?</legend>' +
+    '<label class="achat-choix__option"><input type="radio" name="achat-mode" value="livraison">' +
+    '<span class="achat-choix__titre">Livraison</span>' +
+    '<span class="achat-choix__info">Port ajouté au paiement</span></label>' +
+    '<label class="achat-choix__option"><input type="radio" name="achat-mode" value="main-propre">' +
+    '<span class="achat-choix__titre">En main propre</span>' +
+    '<span class="achat-choix__info">Sans frais de port, lieu et date convenus par mail</span></label>' +
+    '</fieldset>' +
     '<div class="achat-choix__qte">' +
     '<label for="achat-qte">Nombre de jeux KYRAN</label>' +
     '<div class="achat-choix__stepper">' +
@@ -1005,9 +1024,10 @@ function initPurchaseChoice() {
   let livraisonHref = STRIPE_CHECKOUT_URL;
   tarifsPromise.then(function (t) { tarifs = t; maj(); });
 
-  // Livraison seule : le serveur garde le mode dans le corps de /api/commande.
+  // Mode choisi (« livraison » par défaut) : envoyé tel quel dans le corps de /api/commande.
   function mode() {
-    return 'livraison';
+    const checked = form.querySelector('input[name="achat-mode"]:checked');
+    return checked ? checked.value : 'livraison';
   }
 
   function quantite() {
@@ -1023,6 +1043,9 @@ function initPurchaseChoice() {
     plus.disabled = q >= max;
     const seuil = tarifs ? tarifs.SEUIL_ALERTE : 10;
     alerte.textContent = q > seuil ? 'Êtes-vous sûr de commander ' + q + ' jeux KYRAN ?' : '';
+    form.querySelectorAll('.achat-choix__option').forEach(function (label) {
+      label.classList.toggle('est-choisi', label.querySelector('input').checked);
+    });
     if (!payer.dataset.envoi) payer.disabled = false;
     if (!tarifs) {
       total.textContent = '';
@@ -1033,11 +1056,14 @@ function initPurchaseChoice() {
     const ligne = function (libelle, montant, classe) {
       return '<p class="achat-choix__ligne' + (classe || '') + '"><span>' + libelle + '</span><span>' + montant + '</span></p>';
     };
+    const livraison = mode() !== 'main-propre';
     total.innerHTML = ligne(q + (q > 1 ? ' jeux KYRAN' : ' jeu KYRAN') + ' × 9,99&nbsp;€', tarifs.euros(t.boites)) +
-      ligne('Livraison', 'à l’étape suivante') +
-      ligne('Sous-total', tarifs.euros(t.boites), ' achat-choix__ligne--total') +
-      '<p class="achat-choix__mp">Le port s’ajoute sur la page de paiement Stripe, une fois l’adresse saisie.</p>';
-    if (!payer.dataset.envoi) payer.textContent = 'Continuer vers le paiement';
+      ligne(livraison ? 'Livraison' : 'En main propre', livraison ? 'à l’étape suivante' : '0,00&nbsp;€') +
+      ligne(livraison ? 'Sous-total' : 'Total', tarifs.euros(livraison ? t.boites : t.total), ' achat-choix__ligne--total') +
+      '<p class="achat-choix__mp">' + (livraison
+        ? 'Le port s’ajoute sur la page de paiement Stripe, une fois l’adresse saisie.'
+        : 'Nous vous écrivons après le paiement pour convenir du lieu et de la date.') + '</p>';
+    if (!payer.dataset.envoi) payer.textContent = livraison ? 'Continuer vers le paiement' : 'Payer ' + tarifs.euros(t.total);
   }
 
   function regler(n) {
@@ -1049,6 +1075,13 @@ function initPurchaseChoice() {
   plus.addEventListener('click', function () { regler(quantite() + 1); });
   qte.addEventListener('input', maj);
   qte.addEventListener('change', function () { regler(quantite()); });
+  // Événements GA4 nommés : choix de l'option, puis paiement.
+  form.querySelectorAll('input[name="achat-mode"]').forEach(function (radio) {
+    radio.addEventListener('change', function () {
+      trackAchat(radio.value === 'main-propre' ? 'achat_choix_main_propre' : 'achat_choix_livraison', { festival: festival });
+      maj();
+    });
+  });
   dialog.querySelector('.achat-choix__close').addEventListener('click', function () { dialog.close(); });
   dialog.addEventListener('click', function (event) { if (event.target === dialog) dialog.close(); });
 
@@ -1061,7 +1094,7 @@ function initPurchaseChoice() {
     payer.dataset.envoi = '1';
     payer.textContent = 'Ouverture du paiement…';
     const ref = new URLSearchParams(location.search).get('ref') || (festival === '1' ? 'festival' : '');
-    const repli = livraisonHref;
+    const repli = m === 'main-propre' ? MAIN_PROPRE_STRIPE_URL : livraisonHref;
     // Serveur lent ou réseau mobile figé : sans réponse après COMMANDE_DELAI_MS, on part sur le lien
     // Stripe de repli plutôt que de laisser l'acheteur bloqué sur « Ouverture du paiement… ».
     const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
@@ -1099,6 +1132,10 @@ function initPurchaseChoice() {
     const href = link.getAttribute('href');
     livraisonHref = href.indexOf(STRIPE_CHECKOUT_URL) === 0 ? href : STRIPE_CHECKOUT_URL;
     delete payer.dataset.envoi;
+    if (!form.querySelector('input[name="achat-mode"]:checked')) {
+      const defaut = form.querySelector('input[value="' + (festival === '1' ? 'main-propre' : 'livraison') + '"]');
+      if (defaut) defaut.checked = true;
+    }
     maj();
     dialog.showModal();
   }, true);

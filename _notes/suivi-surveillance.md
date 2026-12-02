@@ -6,6 +6,25 @@ Historique de l'ancienne routine santé (jusqu'au 2026-10-21) : [`suivi-sante.md
 
 ---
 
+## 2026-12-02 — passage planifié (04:08 UTC)
+
+État : 🟠 synchronisation Instagram · 🟢 site et paiement · 🟢 serveur et incidents · 🟢 workflows, code et veille.
+Rapport e-mail **envoyé** (jeton Instagram). Rapport complet :
+[`docs/rapports/surveillance/2026-12-02.md`](../docs/rapports/surveillance/2026-12-02.md).
+
+| Domaine | État | Constat (preuve) |
+|---|---|---|
+| Faille | réparé | `ws` 8.21.0 (haute, via wrangler → miniflare) → `overrides` 8.23.0, 0 faille (PR #408) |
+| Lien mort | réparé | PDF de la DDPP 92 (404, sans archive) → Légifrance L112-1-1 et L132-2 (PR du rapport) |
+| Concours de l'Avent | OK | v1.15.0 (stories vérifiées) relue ; version montée par le propriétaire ; admin protégé |
+| Achat | OK | Stripe : 9,99 € + 2,99 € = 12,98 € ; liens d'achat : Payment Link ok |
+| Site | OK | 76 URL × 1280/390 px sans erreur ; 551 liens |
+| Serveur | OK | 0 × 5xx ; aucune vente |
+| Instagram | bloqué | jeton toujours invalide |
+| Versions | 3 mises à jour | wrangler 4.170.0, `@anthropic-ai/sdk` 1.16.0, `compatibility_date` 2026-12-02 |
+
+Point ouvert : jeton Instagram.
+
 ## 2026-12-01 — passage planifié (04:07 UTC)
 
 État : 🟠 synchronisation Instagram · 🟢 site et paiement · 🟢 serveur et incidents · 🟢 workflows et code. Rapport

@@ -6,11 +6,11 @@ import {
   renderShippingEmail,
   renderCustomMessageEmail,
   renderAdminOrderNotificationEmail,
-  renderReviewRequestEmail,
+  renderFollowUpEmail,
   renderInscriptionEmail,
   escapeHtml
 } from './templates.js';
-import { createReviewQueue, defaultReviewFile } from './reviewRequests.js';
+import { createReviewQueue, defaultReviewFile, parseDay } from './reviewRequests.js';
 import { IncidentStore, isBenignClientError } from './incidents.js';
 import { verifyGithubOidcToken } from './githubOidc.js';
 import { createAventStore, defaultAventFile, AVENT_CONCOURS, AVENT_CONSENT_TEXT, RESEAUX, normaliserPseudo } from './avent-chances.js';
@@ -41,12 +41,12 @@ const STRIPE_API_BASE = process.env.STRIPE_API_BASE || 'https://api.stripe.com';
 const ADMIN_SECRET = process.env.ADMIN_SECRET || '';
 const ADMIN_ENABLED = ADMIN_SECRET.length >= 32;
 const mailer = createMailer(process.env);
-// Demande d'avis J+10 (voir reviewRequests.js). Les variables REVIEW_* de délai servent aux tests.
+// Suivi après achat, 5 mails (voir reviewRequests.js). REVIEW_DAY_MS et REVIEW_TICK_MS servent aux tests.
 const PUBLIC_BASE_URL = (process.env.PUBLIC_BASE_URL || 'https://kyran-webhook-production.up.railway.app').replace(/\/+$/, '');
 const reviewQueue = createReviewQueue({
   file: defaultReviewFile(),
   secret: process.env.REVIEW_UNSUB_SECRET || STRIPE_WEBHOOK_SECRET,
-  delayMs: Number(process.env.REVIEW_DELAY_MS) || undefined
+  dayMs: Number(process.env.REVIEW_DAY_MS) || undefined
 });
 const REVIEW_TICK_MS = Number(process.env.REVIEW_TICK_MS) || 60 * 60 * 1000;
 // Inscriptions par mail (voir inscriptions.js) : fichier sur le volume, Brevo seulement si configuré.
@@ -317,8 +317,8 @@ async function handleOrderCompleted(session) {
     console.error('Confirmation client non envoyée :', clientMailError.message);
     recordServerIncident(clientMailError, { path: '/webhook', errorCode: 'CLIENT_ORDER_CONFIRMATION', httpStatus: 200 });
   }
-  if (customerEmail && isValidEmail(customerEmail) && reviewQueue.schedule(session.id, { email: customerEmail, name: customerName === 'Ami joueur' ? '' : customerName })) {
-    console.log(`⭐ Demande d'avis programmée pour la commande ${session.id}.`);
+  if (customerEmail && isValidEmail(customerEmail) && reviewQueue.schedule(session.id, { email: customerEmail, name: customerName === 'Ami joueur' ? '' : customerName, quantity })) {
+    console.log(`⭐ Suivi après achat programmé pour la commande ${session.id}.`);
   }
 
   // 2. Envoi notification d'alerte immédiate à l'administrateur (Corentin Sence)
@@ -657,6 +657,18 @@ const server = http.createServer((req, res) => {
       console.error('[Inscription] Erreur :', err.message);
       recordServerIncident(err, { path: '/api/inscription', errorCode: 'INSCRIPTION', httpStatus: 500 });
       if (!res.headersSent) sendJson(res, err.status === 507 ? 507 : 500, { error: 'Inscription indisponible' });
+    });
+  }
+
+  // Suivi après achat : compteurs (GET) et date de livraison ou de retrait donnée par la logistique (POST),
+  // réservés à l'administration (Bearer ADMIN_SECRET). Aucune adresse dans les réponses.
+  if (pathname === '/api/suivi') {
+    if (!requireAdmin(req, res)) return;
+    if (req.method === 'GET') return sendJson(res, 200, reviewQueue.summary());
+    if (req.method !== 'POST') return sendJson(res, 405, { error: 'Method Not Allowed' });
+    return handleSuiviDepart(req, res).catch(err => {
+      console.error('[Suivi] Erreur :', err.message);
+      if (!res.headersSent) sendJson(res, 400, { error: 'Requête invalide' });
     });
   }
 
@@ -1147,7 +1159,7 @@ async function routeAutoHeal(req, res, pathname, url) {
 }
 
 // ---------------------------------------------------------------------------
-// Demande d'avis J+10 : envoi des demandes échues, désinscription en un clic (GET → formulaire, POST → effet,
+// Suivi après achat (5 mails) : envoi des mails échus, désinscription en un clic (GET → formulaire, POST → effet,
 // pour que les robots qui suivent les liens des mails ne désinscrivent personne).
 let reviewRunning = false;
 async function processReviewQueue(now = Date.now()) {
@@ -1157,22 +1169,39 @@ async function processReviewQueue(now = Date.now()) {
     reviewQueue.purge(now);
     for (const item of reviewQueue.due(now)) {
       try {
-        const { html, text } = renderReviewRequestEmail({
+        const { subject, html, text } = renderFollowUpEmail({
+          step: item.step,
           customerName: item.name,
+          quantity: item.quantity,
           unsubscribeUrl: `${PUBLIC_BASE_URL}/avis/desinscription?t=${item.token}`
         });
-        await sendEmail({ to: item.email, subject: 'Alors, cette première partie de KYRAN ?', html, text });
+        await sendEmail({ to: item.email, subject, html, text });
         reviewQueue.markSent(item.id);
-        console.log(`⭐ Demande d'avis envoyée (commande ${item.id}).`);
+        console.log(`⭐ Mail de suivi ${item.step + 1}/5 envoyé (commande ${item.id}).`);
       } catch (err) {
         const outcome = reviewQueue.markFailed(item.id);
-        console.error(`[Avis] Envoi en échec (commande ${item.id}, ${outcome}) :`, err.message);
+        console.error(`[Suivi] Mail ${item.step + 1}/5 en échec (commande ${item.id}, ${outcome}) :`, err.message);
         if (outcome === 'failed') recordServerIncident(err, { path: '-', errorCode: 'REVIEW_REQUEST', httpStatus: 0 });
       }
     }
   } finally {
     reviewRunning = false;
   }
+}
+
+// Body JSON : { session | email, date: "AAAA-MM-JJ" } (livraison ou retrait) ou { session | email, attente: true }.
+async function handleSuiviDepart(req, res) {
+  const data = JSON.parse((await readBody(req, 4096)).toString('utf8') || '{}');
+  const orderId = typeof data.session === 'string' ? data.session.trim() : '';
+  const email = typeof data.email === 'string' ? data.email.trim() : '';
+  if (!orderId && !isValidEmail(email)) return sendJson(res, 400, { error: 'session ou email requis' });
+  if (orderId && !/^cs_(test|live)_[A-Za-z0-9]{10,200}$/.test(orderId)) return sendJson(res, 400, { error: 'Session invalide' });
+  const hold = data.attente === true;
+  const startAt = hold ? null : parseDay(data.date);
+  if (!hold && startAt == null) return sendJson(res, 400, { error: 'date AAAA-MM-JJ ou attente: true requis' });
+  const touchees = reviewQueue.setStart({ orderId, email, startAt, hold });
+  console.log(`[Suivi] Point de départ ${hold ? 'mis en attente' : 'fixé'} pour ${touchees} commande(s).`);
+  return sendJson(res, touchees ? 200 : 404, { ok: touchees > 0, commandes: touchees });
 }
 
 function reviewPage(title, body) {
@@ -1191,15 +1220,15 @@ async function handleReviewUnsubscribe(req, res, url) {
   if (req.method === 'GET') {
     const token = String(url.searchParams.get('t') || '');
     if (!/^[A-Za-z0-9_-]{32}$/.test(token)) return send(400, 'Lien incomplet', '<p>Ce lien de désinscription est incomplet. Écrivez à <a href="mailto:contact@kyran-jeu.fr">contact@kyran-jeu.fr</a> et nous le ferons pour vous.</p>');
-    return send(200, "Ne plus recevoir de demande d’avis", `<p>Confirmez pour ne plus recevoir de demande d'avis de KYRAN à cette adresse.</p><form method="post" action="/avis/desinscription"><input type="hidden" name="t" value="${escapeHtml(token)}"><button type="submit" style="background: #231F22; color: #fff; border: 0; border-radius: 6px; padding: 10px 20px; font-size: 14px; cursor: pointer;">Confirmer</button></form>`);
+    return send(200, 'Ne plus recevoir les mails de suivi', `<p>Confirmez pour ne plus recevoir les mails de suivi du jeu KYRAN à cette adresse.</p><form method="post" action="/avis/desinscription"><input type="hidden" name="t" value="${escapeHtml(token)}"><button type="submit" style="background: #231F22; color: #fff; border: 0; border-radius: 6px; padding: 10px 20px; font-size: 14px; cursor: pointer;">Confirmer</button></form>`);
   }
   if (req.method !== 'POST') return sendJson(res, 405, { error: 'Method Not Allowed' });
   if (rateLimited(`unsub:${clientIp(req)}`, 20, 60 * 60 * 1000)) return sendJson(res, 429, { error: 'Too many requests' });
   const body = await readBody(req, 2048);
   const token = new URLSearchParams(body.toString('utf8')).get('t') || '';
   if (!reviewQueue.unsubscribe(token)) return send(400, 'Lien incomplet', '<p>Ce lien de désinscription est incomplet. Écrivez à <a href="mailto:contact@kyran-jeu.fr">contact@kyran-jeu.fr</a>.</p>');
-  console.log('⭐ Désinscription des demandes d’avis enregistrée.');
-  return send(200, 'C’est noté', '<p>Vous ne recevrez plus de demande d’avis de KYRAN. Merci d’avoir joué&nbsp;!</p><p><a href="https://kyran-jeu.fr">Retour au site</a></p>');
+  console.log('⭐ Désinscription du suivi après achat enregistrée.');
+  return send(200, 'C’est noté', '<p>Vous ne recevrez plus les mails de suivi du jeu KYRAN. Merci d’avoir joué&nbsp;!</p><p><a href="https://kyran-jeu.fr">Retour au site</a></p>');
 }
 
 // Désinscription des mails KYRAN : GET → formulaire de confirmation, POST → l'adresse est retirée du fichier

@@ -127,12 +127,20 @@ function parTexte({ status, final, texte }, lien, bouton) {
   return ['ok', `KYRAN, ${lien.prixSite} €, bouton d’achat présent`];
 }
 
+/** Remplace client_reference_id par une marque de robot (lien de paiement Stripe). */
+function marquerRobot(u, marque) {
+  const x = new URL(u);
+  x.searchParams.set('client_reference_id', marque);
+  return x.href;
+}
+
 async function controler(lien) {
   const u = lien.url;
   try {
     if (/amazon\./.test(u)) return amazon(await http(u), lien);
     if (/philibertnet\.com/.test(u)) return philibert(await http(u), lien);
-    if (/buy\.stripe\.com/.test(u)) return parTexte(await texteNavigateur(u), lien, /Payer|Pay\b|S’abonner|Commander/i);
+    // Visite marquée robot-… : les sessions ouvertes par ce contrôle ne comptent pas comme visiteurs dans Stripe.
+    if (/buy\.stripe\.com/.test(u)) return parTexte(await texteNavigateur(marquerRobot(u, 'robot-liens-achat')), lien, /Payer|Pay\b|S’abonner|Commander/i);
     if (/leboncoin\.fr/.test(u)) return parTexte(await texteNavigateur(u), lien, /Acheter|Réserver/i);
     if (/etsy\.com/.test(u)) return parTexte(await texteNavigateur(u), lien, /Ajouter au panier|Acheter/i);
     return parTexte(await texteNavigateur(u), lien, /panier|Acheter|Buy|Pay/i);

@@ -24,7 +24,7 @@ const api = [];
 page.on('pageerror', e => erreurs.push('Erreur JS : ' + e.message));
 page.on('response', r => { if (r.url().includes('/api/commande')) api.push(r.status()); });
 
-await page.goto('https://kyran-jeu.fr/commander.html', { waitUntil: 'load', timeout: 60000 });
+await page.goto('https://kyran-jeu.fr/commander.html?ref=robot-achat', { waitUntil: 'load', timeout: 60000 });
 const lien = page.locator('a[href*="buy.stripe.com"], a[href$="/commander.html"], a[href$="/commander"]').first();
 await lien.click();
 await page.waitForSelector('dialog.achat-choix[open]', { timeout: 10000 });

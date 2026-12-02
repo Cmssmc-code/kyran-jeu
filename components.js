@@ -265,7 +265,7 @@ function initNoelAnnouncement() {
     return;
   }
   if (now <= new Date(y, 11, 16, 23, 59)) {
-    text.innerHTML = '<strong>9,99&nbsp;&euro;</strong> &middot; Noël&nbsp;: commande avant le 16/12<span class="announcement-extra"> pour l’avoir sous le sapin</span>';
+    text.innerHTML = '<span class="announcement-extra"><strong>9,99&nbsp;&euro;</strong> &middot; </span><a href="/commander.html" style="color:inherit">Commandez avant le 16/12 pour l’avoir sous le sapin</a>';
   }
 }
 

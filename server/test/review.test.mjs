@@ -174,22 +174,22 @@ test('serveur : les 5 mails partent une seule fois chacun', async () => {
 test('serveur : route d’administration du suivi (compteurs, attente, date)', async () => {
   assert.equal((await fetch(BASE + '/api/suivi')).status, 401);
   const auth = { Authorization: `Bearer ${ADMIN}`, 'Content-Type': 'application/json' };
-  const session = { id: 'cs_test_attente01', payment_status: 'paid', amount_total: 1298, amount_subtotal: 999, customer_details: { email: 'pierre@example.com', name: 'Pierre R' } };
+  const session = { id: 'cs_test_attente001', payment_status: 'paid', amount_total: 1298, amount_subtotal: 999, customer_details: { email: 'pierre@example.com', name: 'Pierre R' } };
   assert.equal((await send({ id: 'evt_attente', type: 'checkout.session.completed', data: { object: session } })).status, 200);
   const hold = await fetch(BASE + '/api/suivi', { method: 'POST', headers: auth, body: JSON.stringify({ email: 'pierre@example.com', attente: true }) });
   assert.deepEqual(await hold.json(), { ok: true, commandes: 1 });
-  const bad = await fetch(BASE + '/api/suivi', { method: 'POST', headers: auth, body: JSON.stringify({ session: 'cs_test_attente01', date: '12/2026' }) });
+  const bad = await fetch(BASE + '/api/suivi', { method: 'POST', headers: auth, body: JSON.stringify({ session: 'cs_test_attente001', date: '12/2026' }) });
   assert.equal(bad.status, 400);
   // (Le blocage des envois en attente est vérifié par le test unitaire de la file : ici l'échéance
   // de test, 40 ms, est trop courte pour garantir que la mise en attente arrive avant.)
   const resume = await (await fetch(BASE + '/api/suivi', { headers: auth })).json();
   assert.ok(resume.envoyes.j7 >= 1);
-  assert.equal(resume.commandes.find(c => c.id === 'cs_test_attente01').enAttente, true);
+  assert.equal(resume.commandes.find(c => c.id === 'cs_test_attente001').enAttente, true);
   assert.doesNotMatch(JSON.stringify(resume), /@/);
-  const date = await fetch(BASE + '/api/suivi', { method: 'POST', headers: auth, body: JSON.stringify({ session: 'cs_test_attente01', date: '2026-12-10' }) });
+  const date = await fetch(BASE + '/api/suivi', { method: 'POST', headers: auth, body: JSON.stringify({ session: 'cs_test_attente001', date: '2026-12-10' }) });
   assert.equal(date.status, 200);
   const apres = await (await fetch(BASE + '/api/suivi', { headers: auth })).json();
-  assert.equal(apres.commandes.find(c => c.id === 'cs_test_attente01').enAttente, false);
+  assert.equal(apres.commandes.find(c => c.id === 'cs_test_attente001').enAttente, false);
 });
 
 test('serveur : désinscription par formulaire (GET sans effet, POST effectif)', async () => {

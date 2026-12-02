@@ -367,7 +367,7 @@ ${list.map(a => `    <li><a href="/blog/${a.slug}.html">${escXml(a.title)}</a>${
   <main id="contenu-principal">
     <kyran-page-hero
       eyebrow="Navigation"
-      title="Plan du <span class=&quot;accent&quot;>site</span>"
+      data-title="Plan du <span class=&quot;accent&quot;>site</span>"
       subtitle="${pages.length} pages principales · ${items.length} guides de blog."
       breadcrumb='[{"label":"Accueil","href":"/"},{"label":"Plan du site"}]'
     >

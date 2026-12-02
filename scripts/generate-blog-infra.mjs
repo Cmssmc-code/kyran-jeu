@@ -241,7 +241,7 @@ const html = `<!DOCTYPE html>
   <main id="contenu-principal">
     <kyran-page-hero
       eyebrow="Blog · ${N} guides éditoriaux"
-      title="Quel jeu de cartes choisir ? <span class=&quot;accent&quot;>Nos guides</span> pour vos soirées"
+      data-title="Quel jeu de cartes choisir ? <span class=&quot;accent&quot;>Nos guides</span> pour vos soirées"
       subtitle="Comparatifs, alternatives et sélections par nombre de joueurs, par occasion ou par budget."
       breadcrumb='[{"label":"Accueil","href":"/"},{"label":"Blog"}]'
     >

@@ -32,8 +32,8 @@ export const AVENT_CONSENT_TEXT = 'J’accepte le règlement du concours de Noë
 
 /** Bonne réponse (nombre de tours) de chaque case, 1 à 24 : doit rester égale à dojo/avent-defis.js (test). */
 export const REPONSES = Object.freeze({
-  1: 2, 2: 0, 3: 2, 4: 2, 5: 0, 6: 2, 7: 2, 8: 1, 9: 4, 10: 2, 11: 2, 12: 1,
-  13: 0, 14: 0, 15: 1, 16: 1, 17: 1, 18: 1, 19: 1, 20: 1, 21: 2, 22: 0, 23: 1, 24: 0
+  1: 2, 2: 0, 3: 2, 4: 1, 5: 2, 6: 1, 7: 2, 8: 1, 9: 2, 10: 1, 11: 1, 12: 1,
+  13: 2, 14: 1, 15: 2, 16: 1, 17: 1, 18: 2, 19: 2, 20: 2, 21: 2, 22: 2, 23: 2, 24: 1
 });
 
 const MAX_PARTICIPANTS = 20000;

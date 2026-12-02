@@ -524,5 +524,9 @@
  "jeux-cartes-10-12-ans": {
   "assets": [],
   "legende": "Illustration créée pour KYRAN, sans visuel officiel : un château de cartes de trois étages sur fond bleu, couronné d'une carte à pique. Source : selection-famille-2026.py."
+ },
+ "calendrier-avent-kyran-concours": {
+  "assets": [],
+  "legende": "Illustration créée pour KYRAN, sans visuel officiel : un calendrier de l'Avent aux vingt-quatre portes colorées, dont une ouverte sur une main de cartes, entouré de cartes et d'étoiles. Source : calendrier-avent-2026.py."
  }
 }

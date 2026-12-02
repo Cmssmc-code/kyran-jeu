@@ -3,6 +3,21 @@ const BLOG_CATEGORIES = ["Tous","Apéro","Famille","Cadeaux","Alternatives","Car
 
 const BLOG_ITEMS = [
   {
+    "slug": "calendrier-avent-kyran-concours",
+    "title": "Calendrier de l’Avent KYRAN : un défi de cartes par jour",
+    "category": "Cartes",
+    "date": "2026-12-02",
+    "readMinutes": 3,
+    "excerpt": "Du 1er au 24 décembre, une case par jour sur kyran-jeu.fr/avent : un défi de cartes, des chances de gagner un KYRAN, sans achat. La règle et les dates des tirages.",
+    "image": "/blog/images/calendrier-avent-kyran-concours.webp",
+    "gameCount": 0,
+    "related": [
+      "jeux-cartes-noel-en-famille",
+      "cadeau-noel",
+      "jeux-famille"
+    ]
+  },
+  {
     "slug": "jeux-cartes-noel-en-famille",
     "title": "Jeux de cartes pour Noël en famille : 7 jeux à sortir après le repas, avec prix datés",
     "category": "Famille",

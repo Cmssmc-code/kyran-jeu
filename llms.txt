@@ -105,7 +105,7 @@
 - [Conditions générales de vente (CGV)](https://kyran-jeu.fr/cgv.html)
 - [Politique de confidentialité (RGPD)](https://kyran-jeu.fr/confidentialite.html)
 
-## Blog — 54 guides
+## Blog — 55 guides
 
 - [Index du blog](https://kyran-jeu.fr/blog/)
 - [Flux RSS](https://kyran-jeu.fr/blog/feed.xml)
@@ -139,6 +139,7 @@
 
 ## Blog : Cartes
 
+- [Calendrier de l’Avent KYRAN : un défi de cartes par jour](https://kyran-jeu.fr/blog/calendrier-avent-kyran-concours.html)
 - [Nouveaux jeux de cartes : 7 sorties récentes (2023 à 2026) à connaître pour 2027](https://kyran-jeu.fr/blog/nouveaux-jeux-de-cartes-2027.html): 7 jeux comparés
 - [Jeux de cartes originaux : 7 boîtes qui changent les habitudes de la table](https://kyran-jeu.fr/blog/jeux-cartes-originaux.html): 7 jeux comparés
 - [Meilleurs jeux de cartes 2026 : 8 jeux selon la table, avec prix relevés le 26 novembre](https://kyran-jeu.fr/blog/meilleurs-jeux-de-cartes-2026.html): 8 jeux comparés

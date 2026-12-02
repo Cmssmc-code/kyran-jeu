@@ -498,59 +498,146 @@ export const REVIEW_LINKS = Object.freeze({
   bgg: 'https://boardgamegeek.com/boardgame/480678/kyran'
 });
 
-export function renderReviewRequestEmail({ customerName = '', unsubscribeUrl = '' }) {
+// Suivi après achat : 5 mails (J+7, 1 mois, 3 mois, 6 mois, 1 an), textes validés par Corentin le 02/12/2026.
+// Toute retouche des textes passe par le directeur commercial.
+const SITE = 'https://kyran-jeu.fr';
+export const FOLLOW_UP_LINKS = Object.freeze({
+  videoRegles: `${SITE}/video-regles.html`,
+  regles: `${SITE}/regle.html`,
+  initiation: `${SITE}/minijeu.html`,
+  aTrois: `${SITE}/tarot-africain-a-3-joueurs.html`,
+  apero: `${SITE}/jeu-apero.html`,
+  enLigne: `${SITE}/jouer-en-ligne.html`,
+  site: SITE
+});
+
+// Paragraphes : chaque élément est une liste de morceaux, texte simple ou { href, label } pour un lien.
+const L = (href, label) => ({ href, label });
+const RAPPEL = 'le jeu de cartes de plis et de paris inspiré du tarot africain';
+
+function followUpContent(step, { hello, quantity }) {
+  const plusieurs = quantity > 1;
+  switch (step) {
+    case 0: return {
+      subject: 'Alors, cette première partie du jeu KYRAN ?',
+      title: 'Alors, cette première partie ?',
+      preview: 'Les règles en vidéo, les règles écrites et l’Initiation pour bien démarrer.',
+      paras: [
+        [hello],
+        [`Votre jeu KYRAN est arrivé il y a une semaine.${plusieurs ? ` J'espère que les ${quantity} boîtes ont fait des heureux autour de vous.` : ''}`],
+        ['Pour lancer la première partie en 5 minutes :'],
+        { list: [
+          [L(FOLLOW_UP_LINKS.videoRegles, 'les règles en vidéo'), ', pour tout comprendre sans lire ;'],
+          [L(FOLLOW_UP_LINKS.regles, 'les règles écrites'), ', à garder sous la main ;'],
+          [L(FOLLOW_UP_LINKS.initiation, "l'Initiation"), ', pour apprendre en jouant sur votre téléphone.']
+        ] },
+        ['Astuce : jouez la première manche cartes visibles. En 2 minutes, tout le monde a compris comment se gagne un pli.'],
+        { buttons: [L(FOLLOW_UP_LINKS.videoRegles, 'Voir les règles en vidéo →')] },
+        ['Une question sur les règles ? Répondez simplement à ce mail, je vous réponds moi-même.'],
+        ['Belles parties,']
+      ]
+    };
+    case 1: return {
+      subject: 'Un mois avec le jeu KYRAN',
+      title: 'Un mois de parties déjà !',
+      preview: 'Quelques lignes de votre part aident d’autres joueurs à découvrir le jeu KYRAN.',
+      paras: [
+        [hello],
+        ["Cela fait un mois que le jeu KYRAN a rejoint vos soirées. J'espère que la manche Mystique, celle où l'on joue la carte sur le front, a déjà fait rire autour de la table."],
+        ["J'édite le jeu KYRAN moi-même, sans magasin ni publicité. Quelques lignes de votre part aident vraiment d'autres joueurs à le découvrir :"],
+        { buttons: [L(REVIEW_LINKS.amazon, 'Laisser un avis sur Amazon →'), L(REVIEW_LINKS.bgg, 'Noter le jeu KYRAN sur BoardGameGeek →')] },
+        ['Merci, ça compte beaucoup pour un jeu indépendant.']
+      ]
+    };
+    case 2: return {
+      subject: 'Le jeu KYRAN : deux nouvelles façons de jouer',
+      title: 'Et si vous ressortiez le jeu KYRAN ce week-end ?',
+      preview: 'À 3 joueurs, en version apéro ou en ligne avec vos amis.',
+      paras: [
+        [hello],
+        [`Petit rappel : le jeu KYRAN, c'est ${RAPPEL}. Chacun parie sur le nombre de plis qu'il va gagner, puis vient la manche Mystique, jouée à l'aveugle, la carte sur le front. De 3 à 6 joueurs, 30 minutes la partie.`],
+        ['Deux idées pour varier :'],
+        { list: [
+          [L(FOLLOW_UP_LINKS.aTrois, 'à 3 joueurs'), ', le jeu devient plus tactique ;'],
+          [L(FOLLOW_UP_LINKS.apero, 'en version apéro'), ', avec des parties courtes entre amis.']
+        ] },
+        ['Des amis loin de chez vous ? ', L(FOLLOW_UP_LINKS.enLigne, 'Jouez en ligne avec eux'), '.'],
+        { buttons: [L(FOLLOW_UP_LINKS.apero, 'Découvrir la version apéro →')] },
+        ['Bonnes parties,']
+      ]
+    };
+    case 3: return {
+      subject: 'Six mois avec le jeu KYRAN',
+      title: 'Votre partie préférée, c’était quand ?',
+      preview: 'Racontez-moi en une ligne comment le jeu KYRAN vit chez vous.',
+      paras: [
+        [hello],
+        [`Il y a six mois, le jeu KYRAN arrivait chez vous : ${RAPPEL}, celui de la manche Mystique jouée la carte sur le front.`],
+        ["J'aimerais beaucoup savoir comment il vit chez vous. Plutôt en famille, entre amis, en vacances ? Répondez en une ligne, je lis chaque message."],
+        ...(plusieurs ? [['Et si vous en avez offert, je serais ravi de savoir comment il a été accueilli.']] : []),
+        ["Envie d'une partie ce soir ? ", L(FOLLOW_UP_LINKS.videoRegles, 'Revoir les règles en 3 minutes'), '.'],
+        { buttons: [L(FOLLOW_UP_LINKS.videoRegles, 'Revoir les règles →')] },
+        ['À bientôt,']
+      ]
+    };
+    default: return {
+      subject: 'Un an avec le jeu KYRAN',
+      title: 'Joyeux anniversaire à votre jeu KYRAN !',
+      preview: 'Merci d’avoir fait confiance à un jeu indépendant.',
+      paras: [
+        [hello],
+        [`Il y a un an, le jeu KYRAN arrivait chez vous. Pour mémoire : c'est ${RAPPEL}, de 3 à 6 joueurs, où l'on parie sur ses plis avant la manche Mystique à l'aveugle.`],
+        ["Merci d'avoir fait confiance à un jeu indépendant. Grâce à des joueurs comme vous, il continue de grandir. Tout ce qui est nouveau est à découvrir ", L(FOLLOW_UP_LINKS.site, 'sur le site'), '.'],
+        ["Vous avez une règle maison, un souvenir de partie ou une photo ? Envoyez-la-moi en réponse, j'adore les voir."],
+        { buttons: [L(FOLLOW_UP_LINKS.site, 'Voir les nouveautés →')] },
+        ['Merci et belles parties pour l’année qui vient,']
+      ]
+    };
+  }
+}
+
+/**
+ * Mail n° step + 1 de la série de suivi (step de 0 à 4). Renvoie { subject, html, text }.
+ * Prénom et nombre de jeux viennent de la session Stripe ; tout est échappé.
+ */
+export function renderFollowUpEmail({ step = 0, customerName = '', quantity = 1, unsubscribeUrl = '' }) {
   const firstName = String(customerName || '').trim().split(/\s+/)[0] || '';
   const hello = firstName ? `Bonjour ${firstName},` : 'Bonjour,';
+  const q = Number.isInteger(quantity) && quantity > 0 ? quantity : 1;
+  const { subject, title, preview, paras } = followUpContent(Math.min(Math.max(step, 0), 4), { hello, quantity: q });
   const unsubHref = safeUrl(unsubscribeUrl);
-  const button = (href, label) => `<a href="${esc(href)}" style="display: inline-block; background-color: #0f172a; color: #ffffff; text-decoration: none; padding: 10px 20px; border-radius: 6px; font-size: 13px; font-weight: 600; margin: 0 8px 10px 0;" target="_blank">${esc(label)}</a>`;
+  const signature = 'Corentin, créateur du jeu KYRAN';
+
+  const inlineHtml = parts => parts.map(p => typeof p === 'string'
+    ? esc(p)
+    : `<a href="${esc(p.href)}" style="color: #0f172a; text-decoration: underline;" target="_blank">${esc(p.label)}</a>`).join('');
+  const inlineText = parts => parts.map(p => typeof p === 'string' ? p : `${p.label} (${p.href})`).join('');
+  const P = 'margin: 0 0 14px 0; font-size: 14px; color: #475569; line-height: 1.6;';
+  const button = b => `<a href="${esc(b.href)}" style="display: inline-block; background-color: #0f172a; color: #ffffff; text-decoration: none; padding: 10px 20px; border-radius: 6px; font-size: 13px; font-weight: 600; margin: 0 8px 10px 0;" target="_blank">${esc(b.label)}</a>`;
+
+  const body = paras.map(p => {
+    if (p.list) return `<ul style="margin: 0 0 14px 0; padding-left: 20px; font-size: 14px; color: #475569; line-height: 1.6;">${p.list.map(i => `<li>${inlineHtml(i)}</li>`).join('')}</ul>`;
+    if (p.buttons) return `<div style="margin: 4px 0 18px 0;">${p.buttons.map(button).join('')}</div>`;
+    return `<p style="${P}">${inlineHtml(p)}</p>`;
+  }).join('\n    ');
 
   const contentHtml = `
-    <h1 style="margin: 0 0 12px 0; font-size: 22px; font-weight: 700; color: #0f172a; line-height: 1.3;">
-      Alors, cette première partie&nbsp;?
-    </h1>
-
-    <p style="margin: 0 0 14px 0; font-size: 14px; color: #475569; line-height: 1.6;">
-      ${esc(hello)} votre boîte de KYRAN est arrivée il y a quelques jours. J'espère que la carte sur le front a déjà fait rire (ou râler) autour de la table.
-    </p>
-
-    <p style="margin: 0 0 18px 0; font-size: 14px; color: #475569; line-height: 1.6;">
-      J'édite KYRAN moi-même, sans magasin ni publicité&nbsp;: un avis de quelques lignes aide vraiment d'autres joueurs à le découvrir. Une minute suffit, là où vous préférez&nbsp;:
-    </p>
-
-    <div style="margin: 0 0 18px 0;">
-      ${button(REVIEW_LINKS.amazon, 'Laisser un avis sur Amazon')}
-      ${button(REVIEW_LINKS.bgg, 'Noter KYRAN sur BoardGameGeek')}
-    </div>
-
-    <p style="margin: 0 0 8px 0; font-size: 14px; color: #475569; line-height: 1.6;">
-      Une remarque, une règle pas claire, un souci avec la boîte&nbsp;? Répondez simplement à ce mail, je lis tout.
-    </p>
-    <p style="margin: 0; font-size: 14px; color: #0f172a;">Corentin, auteur de KYRAN</p>
-
-    ${unsubHref ? `<div style="margin-top: 24px; font-size: 11px; color: #94a3b8;">Vous recevez ce mail une seule fois, après votre commande. <a href="${esc(unsubHref)}" style="color: #94a3b8; text-decoration: underline;">Ne plus recevoir de demande d'avis</a>.</div>` : ''}
+    <h1 style="margin: 0 0 16px 0; font-size: 22px; font-weight: 700; color: #0f172a; line-height: 1.3;">${esc(title)}</h1>
+    ${body}
+    <p style="margin: 0; font-size: 14px; color: #0f172a;">${esc(signature)}</p>
+    ${unsubHref ? `<div style="margin-top: 24px; font-size: 11px; color: #94a3b8;">Vous recevez ce mail parce que vous avez commandé le jeu KYRAN sur kyran-jeu.fr. <a href="${esc(unsubHref)}" style="color: #94a3b8; text-decoration: underline;">Se désinscrire en un clic</a></div>` : ''}
   `;
 
-  const html = baseLayout({
-    title: 'Votre avis sur KYRAN',
-    previewText: 'Une minute pour aider un jeu d\'auteur indépendant ?',
-    contentHtml
-  });
+  const html = baseLayout({ title: subject, previewText: preview, contentHtml });
 
-  const text = `${hello}
+  const textBody = paras.map(p => {
+    if (p.list) return p.list.map(i => `- ${inlineText(i)}`).join('\n');
+    if (p.buttons) return p.buttons.map(b => `${b.label} ${b.href}`).join('\n');
+    return inlineText(p);
+  }).join('\n\n');
+  const text = `${textBody}\n\n${signature}\n${unsubHref ? `\nVous recevez ce mail parce que vous avez commandé le jeu KYRAN sur kyran-jeu.fr. Se désinscrire en un clic : ${unsubHref}\n` : ''}`;
 
-Votre boîte de KYRAN est arrivée il y a quelques jours. J'espère que la carte sur le front a déjà fait rire (ou râler) autour de la table.
-
-J'édite KYRAN moi-même, sans magasin ni publicité : un avis de quelques lignes aide vraiment d'autres joueurs à le découvrir.
-
-- Avis sur Amazon : ${REVIEW_LINKS.amazon}
-- Note sur BoardGameGeek : ${REVIEW_LINKS.bgg}
-
-Une remarque ou un souci ? Répondez simplement à ce mail, je lis tout.
-
-Corentin, auteur de KYRAN
-${unsubHref ? `\nVous recevez ce mail une seule fois. Ne plus recevoir de demande d'avis : ${unsubHref}\n` : ''}`;
-
-  return { html, text };
+  return { subject, html, text };
 }
 
 // Mail de confirmation d'inscription (POST /api/inscription) : court, la règle en PDF, le lien de désinscription.

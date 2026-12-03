@@ -1,7 +1,7 @@
 {
- "date": "2026-12-03",
+ "date": "2026-12-04",
  "resume": {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "urls_sitemap": 81,
   "urls_testees": 68,
   "http_200": 68,
@@ -14,18 +14,18 @@
   "titre_absent": 0,
   "titre_trop_long": 1,
   "description_absente": 0,
-  "description_hors_limites": 1,
+  "description_hors_limites": 0,
   "h1_pas_unique": 0,
   "hreflang_absent": 0,
   "jsonld_invalide": 0,
   "og_image_absente": 0,
-  "ttfb_median_ms": 140,
+  "ttfb_median_ms": 164,
   "html_median_ko": 63,
   "robots_ok": 1,
   "robots_ia_bloques": "",
   "llms_txt_ok": 1,
   "gsc_inspectees": 30,
-  "gsc_indexees": 29,
+  "gsc_indexees": 30,
   "psi_perf_mobile_accueil": 96,
   "crux_lcp_p75_ms": "",
   "crux_inp_p75_ms": "",
@@ -37,13 +37,6 @@
    "code": 200,
    "problemes": [
     "titre de 66 caractères"
-   ]
-  },
-  {
-   "url": "https://kyran-jeu.fr/blog/calendrier-avent-kyran-concours.html",
-   "code": 200,
-   "problemes": [
-    "description de 161 caractères"
    ]
   }
  ],
@@ -112,18 +105,74 @@
    "canonical_google": "https://kyran-jeu.fr/avent.html"
   },
   {
-   "url": "https://kyran-jeu.fr/blog/jeux-cartes-noel-en-famille.html",
+   "url": "https://kyran-jeu.fr/ou-acheter.html",
    "verdict": "PASS",
    "couverture": "Submitted and indexed",
-   "derniere_exploration": "2026-11-27T23:21:49Z",
-   "canonical_google": "https://kyran-jeu.fr/blog/jeux-cartes-noel-en-famille.html"
+   "derniere_exploration": "2026-11-26T23:22:56Z",
+   "canonical_google": "https://kyran-jeu.fr/ou-acheter.html"
   },
   {
-   "url": "https://kyran-jeu.fr/blog/jeux-comme-skyjo.html",
+   "url": "https://kyran-jeu.fr/blog/idees-cadeaux-jeu-de-cartes.html",
    "verdict": "PASS",
    "couverture": "Submitted and indexed",
-   "derniere_exploration": "2026-11-23T04:38:25Z",
-   "canonical_google": "https://kyran-jeu.fr/blog/jeux-comme-skyjo.html"
+   "derniere_exploration": "2026-11-27T01:45:34Z",
+   "canonical_google": "https://kyran-jeu.fr/blog/idees-cadeaux-jeu-de-cartes.html"
+  },
+  {
+   "url": "https://kyran-jeu.fr/blog/jeux-comme-6-qui-prend.html",
+   "verdict": "PASS",
+   "couverture": "Submitted and indexed",
+   "derniere_exploration": "2026-11-26T16:03:45Z",
+   "canonical_google": "https://kyran-jeu.fr/blog/jeux-comme-6-qui-prend.html"
+  },
+  {
+   "url": "https://kyran-jeu.fr/blog/jeux-comme-dixit.html",
+   "verdict": "PASS",
+   "couverture": "Submitted and indexed",
+   "derniere_exploration": "2026-12-03T02:23:22Z",
+   "canonical_google": "https://kyran-jeu.fr/blog/jeux-comme-dixit.html"
+  },
+  {
+   "url": "https://kyran-jeu.fr/regle.html",
+   "verdict": "PASS",
+   "couverture": "Submitted and indexed",
+   "derniere_exploration": "2026-11-30T23:15:46Z",
+   "canonical_google": "https://kyran-jeu.fr/regle.html"
+  },
+  {
+   "url": "https://kyran-jeu.fr/blog/jeux-strategie-legere.html",
+   "verdict": "PASS",
+   "couverture": "Submitted and indexed",
+   "derniere_exploration": "2026-11-15T22:10:37Z",
+   "canonical_google": "https://kyran-jeu.fr/blog/jeux-strategie-legere.html"
+  },
+  {
+   "url": "https://kyran-jeu.fr/tarot-africain-a-3-joueurs.html",
+   "verdict": "PASS",
+   "couverture": "Submitted and indexed",
+   "derniere_exploration": "2026-11-01T12:24:53Z",
+   "canonical_google": "https://kyran-jeu.fr/tarot-africain-a-3-joueurs.html"
+  },
+  {
+   "url": "https://kyran-jeu.fr/blog/jeux-cartes-reveillon.html",
+   "verdict": "PASS",
+   "couverture": "Submitted and indexed",
+   "derniere_exploration": "2026-11-19T00:25:27Z",
+   "canonical_google": "https://kyran-jeu.fr/blog/jeux-cartes-reveillon.html"
+  },
+  {
+   "url": "https://kyran-jeu.fr/communaute.html",
+   "verdict": "PASS",
+   "couverture": "Submitted and indexed",
+   "derniere_exploration": "2026-11-27T07:58:18Z",
+   "canonical_google": "https://kyran-jeu.fr/communaute.html"
+  },
+  {
+   "url": "https://kyran-jeu.fr/blog/jeux-plis-comparatif.html",
+   "verdict": "PASS",
+   "couverture": "Submitted and indexed",
+   "derniere_exploration": "2026-11-16T08:12:03Z",
+   "canonical_google": "https://kyran-jeu.fr/blog/jeux-plis-comparatif.html"
   },
   {
    "url": "https://kyran-jeu.fr/video-regles.html",
@@ -133,130 +182,74 @@
    "canonical_google": "https://kyran-jeu.fr/video-regles.html"
   },
   {
-   "url": "https://kyran-jeu.fr/regles-rikiki.html",
+   "url": "https://kyran-jeu.fr/blog/jeux-cartes-solo.html",
    "verdict": "PASS",
    "couverture": "Submitted and indexed",
-   "derniere_exploration": "2026-12-01T23:21:39Z",
-   "canonical_google": "https://kyran-jeu.fr/regles-rikiki.html"
+   "derniere_exploration": "2026-11-03T03:58:20Z",
+   "canonical_google": "https://kyran-jeu.fr/blog/jeux-cartes-solo.html"
   },
   {
-   "url": "https://kyran-jeu.fr/blog/jeux-de-societe-pas-chers.html",
+   "url": "https://kyran-jeu.fr/blog/jeux-cartes-adultes.html",
    "verdict": "PASS",
    "couverture": "Submitted and indexed",
-   "derniere_exploration": "2026-11-27T23:21:49Z",
-   "canonical_google": "https://kyran-jeu.fr/blog/jeux-de-societe-pas-chers.html"
+   "derniere_exploration": "2026-11-30T23:17:20Z",
+   "canonical_google": "https://kyran-jeu.fr/blog/jeux-cartes-adultes.html"
   },
   {
-   "url": "https://kyran-jeu.fr/blog/jeux-comme-dixit.html",
+   "url": "https://kyran-jeu.fr/ressources-gratuites.html",
    "verdict": "PASS",
    "couverture": "Submitted and indexed",
-   "derniere_exploration": "2026-11-30T16:40:11Z",
-   "canonical_google": "https://kyran-jeu.fr/blog/jeux-comme-dixit.html"
+   "derniere_exploration": "2026-11-15T14:04:36Z",
+   "canonical_google": "https://kyran-jeu.fr/ressources-gratuites.html"
   },
   {
-   "url": "https://kyran-jeu.fr/tarot-africain.html",
+   "url": "https://kyran-jeu.fr/blog/jeux-cartes-originaux.html",
    "verdict": "PASS",
    "couverture": "Submitted and indexed",
-   "derniere_exploration": "2026-11-28T00:22:49Z",
-   "canonical_google": "https://kyran-jeu.fr/tarot-africain.html"
+   "derniere_exploration": "2026-11-27T01:00:20Z",
+   "canonical_google": "https://kyran-jeu.fr/blog/jeux-cartes-originaux.html"
   },
   {
-   "url": "https://kyran-jeu.fr/simulation.html",
+   "url": "https://kyran-jeu.fr/blog/meilleurs-jeux-apero.html",
    "verdict": "PASS",
    "couverture": "Submitted and indexed",
-   "derniere_exploration": "2026-12-02T21:19:27Z",
-   "canonical_google": "https://kyran-jeu.fr/simulation.html"
+   "derniere_exploration": "2026-11-17T11:15:52Z",
+   "canonical_google": "https://kyran-jeu.fr/blog/meilleurs-jeux-apero.html"
   },
   {
-   "url": "https://kyran-jeu.fr/blog/jeux-memoire-concentration.html",
+   "url": "https://kyran-jeu.fr/blog/jeux-cartes-4-joueurs.html",
    "verdict": "PASS",
    "couverture": "Submitted and indexed",
-   "derniere_exploration": "2026-11-11T23:33:31Z",
-   "canonical_google": "https://kyran-jeu.fr/blog/jeux-memoire-concentration.html"
+   "derniere_exploration": "2026-11-17T05:56:47Z",
+   "canonical_google": "https://kyran-jeu.fr/blog/jeux-cartes-4-joueurs.html"
   },
   {
-   "url": "https://kyran-jeu.fr/blog/cadeau-noel.html",
+   "url": "https://kyran-jeu.fr/a-propos.html",
    "verdict": "PASS",
    "couverture": "Submitted and indexed",
-   "derniere_exploration": "2026-11-23T02:13:42Z",
-   "canonical_google": "https://kyran-jeu.fr/blog/cadeau-noel.html"
+   "derniere_exploration": "2026-11-16T08:28:16Z",
+   "canonical_google": "https://kyran-jeu.fr/a-propos.html"
   },
   {
-   "url": "https://kyran-jeu.fr/blog/jeux-30-minutes.html",
+   "url": "https://kyran-jeu.fr/",
    "verdict": "PASS",
    "couverture": "Submitted and indexed",
-   "derniere_exploration": "2026-11-11T23:33:31Z",
-   "canonical_google": "https://kyran-jeu.fr/blog/jeux-30-minutes.html"
+   "derniere_exploration": "2026-12-01T20:32:14Z",
+   "canonical_google": "https://kyran-jeu.fr/"
   },
   {
-   "url": "https://kyran-jeu.fr/blog/science-jeux-de-cartes-cerveau.html",
+   "url": "https://kyran-jeu.fr/blog/jeux-3-joueurs.html",
    "verdict": "PASS",
    "couverture": "Submitted and indexed",
-   "derniere_exploration": "2026-11-14T23:19:02Z",
-   "canonical_google": "https://kyran-jeu.fr/blog/science-jeux-de-cartes-cerveau.html"
+   "derniere_exploration": "2026-12-01T04:18:12Z",
+   "canonical_google": "https://kyran-jeu.fr/blog/jeux-3-joueurs.html"
   },
   {
-   "url": "https://kyran-jeu.fr/commander.html",
+   "url": "https://kyran-jeu.fr/pros.html",
    "verdict": "PASS",
    "couverture": "Submitted and indexed",
-   "derniere_exploration": "2026-11-22T15:47:48Z",
-   "canonical_google": "https://kyran-jeu.fr/commander.html"
-  },
-  {
-   "url": "https://kyran-jeu.fr/blog/spiel-des-jahres-gagnants-1979-2026.html",
-   "verdict": "PASS",
-   "couverture": "Submitted and indexed",
-   "derniere_exploration": "2026-11-29T18:35:28Z",
-   "canonical_google": "https://kyran-jeu.fr/blog/spiel-des-jahres-gagnants-1979-2026.html"
-  },
-  {
-   "url": "https://kyran-jeu.fr/blog/marche-jeux-de-cartes-2026-2027.html",
-   "verdict": "PASS",
-   "couverture": "Submitted and indexed",
-   "derniere_exploration": "2026-12-01T23:14:53Z",
-   "canonical_google": "https://kyran-jeu.fr/blog/marche-jeux-de-cartes-2026-2027.html"
-  },
-  {
-   "url": "https://kyran-jeu.fr/blog/jeux-duo-couples.html",
-   "verdict": "PASS",
-   "couverture": "Submitted and indexed",
-   "derniere_exploration": "2026-11-03T07:51:20Z",
-   "canonical_google": "https://kyran-jeu.fr/blog/jeux-duo-couples.html"
-  },
-  {
-   "url": "https://kyran-jeu.fr/blog/jeux-draft-encheres.html",
-   "verdict": "PASS",
-   "couverture": "Submitted and indexed",
-   "derniere_exploration": "2026-11-26T05:44:55Z",
-   "canonical_google": "https://kyran-jeu.fr/blog/jeux-draft-encheres.html"
-  },
-  {
-   "url": "https://kyran-jeu.fr/bon-cadeau.html",
-   "verdict": "NEUTRAL",
-   "couverture": "Discovered - currently not indexed",
-   "derniere_exploration": null,
-   "canonical_google": null
-  },
-  {
-   "url": "https://kyran-jeu.fr/blog/prix-jeux-de-cartes-releve.html",
-   "verdict": "PASS",
-   "couverture": "Submitted and indexed",
-   "derniere_exploration": "2026-11-29T03:26:17Z",
-   "canonical_google": "https://kyran-jeu.fr/blog/prix-jeux-de-cartes-releve.html"
-  },
-  {
-   "url": "https://kyran-jeu.fr/dossier-presse.html",
-   "verdict": "PASS",
-   "couverture": "Submitted and indexed",
-   "derniere_exploration": "2026-11-20T08:56:16Z",
-   "canonical_google": "https://kyran-jeu.fr/dossier-presse.html"
-  },
-  {
-   "url": "https://kyran-jeu.fr/jouer-en-ligne.html",
-   "verdict": "PASS",
-   "couverture": "Submitted and indexed",
-   "derniere_exploration": "2026-11-19T00:25:27Z",
-   "canonical_google": "https://kyran-jeu.fr/jouer-en-ligne.html"
+   "derniere_exploration": "2026-11-30T23:18:16Z",
+   "canonical_google": "https://kyran-jeu.fr/pros.html"
   }
  ],
  "pagespeed": {

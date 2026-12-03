@@ -117,7 +117,7 @@ export default {
       pick: 'Pour jouer à deux en gardant le dilemme pioche ou défausse',
       paragraphs: [
         `Skyjo accepte les duos, mais Lost Cities est taillé pour eux. À chaque tour, on pose ou défausse une carte, puis on pioche dans la pile ou dans l’une des défausses : c’est le choix qui fait le cœur de Skyjo, avec cette différence que chaque défausse renseigne l’adversaire sur ce qu’on ne veut pas ou sur ce qu’on n’a plus.`,
-        `Chaque expédition coûte 20 points à ouvrir, ce qui fait basculer le score dans le négatif si on ne la rentabilise pas : un cousin du risque de Skyjo, avec bien plus de planification. La boîte ne se joue qu’à deux, donc elle devient inutile dès qu’un troisième convive arrive. Un vrai jeu de couple ou de duo d’amis, rien de plus.`
+        `Chaque expédition coûte 20 points à ouvrir, ce qui fait basculer le score dans le négatif si on ne la rentabilise pas : un cousin du risque de Skyjo, avec bien plus de planification. La boîte ne se joue qu’à deux, donc elle devient inutile dès qu’un troisième convive arrive. Un vrai jeu de couple ou de duo d’amis, rien de plus. Pour d’autres idées en tête-à-tête, voyez notre sélection de <a class="text-link" href="/blog/jeux-duo-couples.html">jeux de cartes à deux</a>.`
       ]
     },
     {

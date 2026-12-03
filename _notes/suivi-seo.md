@@ -10,6 +10,21 @@ Journal des titres (règle des 28 jours) : [`../docs/SUIVI-BLOG-SEO.md`](../docs
 
 ## Entrées
 
+### 2026-12-04 : run quotidien n° 41 (vendredi)
+
+**Verdict : En progrès.**
+
+- **Contexte** : `wt-routine-seo` sans dépôt : worktree `wt-seo-2026-12-04` créé depuis `kyran-site`. Build par `build-commit.yml`. Le `reste-a-faire.json` du 04/12 00:07 (venv introuvable) demandait de refaire le passage complet : fait. Disque C: à 72 Go libres (sous les 100 Go) : cache uv sans rien à purger ; `Windows.old` et les caches Majordia ne sont pas à KYRAN, laissés à Corentin.
+- **Google** (28 j au 02/12) : 263 clics, 10 839 impressions, CTR 2,43 %, position 8,8. Sur 7 jours (27/11 → 03/12, dernier jour provisoire) : 66 clics (-32 %), 3 067 impressions (+4 %). `tarot-africain` : 13 → 2 clics sur 7 jours, impressions 534 → 269, position inchangée (6,0) ; requête « tarot africain » en position 2,9 : à rouvrir le 08/12 comme prévu.
+- **Bing** (7 j au 01/12) : 9 clics (0 %), 472 impressions (+42 %) ; 76 pages dans l'index (02/12).
+- **Santé** (`seo-health.py --inspect 30 --psi`) : 68 pages en 200, 0 noindex, 0 canonical faux, 0 JSON-LD invalide, PageSpeed mobile accueil 96, 30 pages indexées sur 30 inspectées. Seule anomalie : titre de 66 caractères sur `blog/jeux-cartes-adultes` (verrouillé jusqu'au 07/12).
+- **Indexation** : 81 URL au sitemap, 4 pages envoyées à Bing et par IndexNow, 25 inspectées, `bon-cadeau.html` nouvellement indexée par Google (demande du 03/12), 0 hors index depuis 7 jours, aucune demande à faire.
+- **Action livrée** : deux liens internes à l'ancre « jeux de cartes à deux » vers `blog/jeux-duo-couples` depuis `tarot-africain` (section « à 2 joueurs », 2 190 impressions sur 28 j) et `blog/jeux-comme-skyjo` (fiche Lost Cities, 847 impressions). Cause : « jeux de carte a deux » 59 impressions en position 43,2 et « jeux de cartes à deux » 19 en position 29,9 (90 jours), page à 11 liens entrants, aucun depuis ces deux pages fortes. Aucun titre ni description touché. Mesure : mêmes requêtes le 18/12 (J+14) et le 01/01 (J+28), si Google a réexploré la page.
+- **Source** (changement du 29/11) : anomalies seo-health (une seule, verrouillée), requêtes en position 21 à 40 (7 requêtes, 5 déjà traitées le 16/11 et le 30/11), pas de page découverte non indexée. Requêtes 8 à 20 non relues.
+- **Vers le blog** : `sujets-kyran.md` réécrit (503 requêtes lues, 32 en position 8 à 20 avec 5 impressions ou plus, aucune sans page qui y répond).
+- **À décider (Corentin / PDG)** : toujours le désaccord entre `radar.md` (« Pros : 8 € dès 10, 7 € dès 50 ») et `pros.html` (6 € dès 10, 5,50 € dès 20, 5 € dès 50). Prix non touchés.
+- **Non fait** : contrôle KYRAN-01 de Merchant Center (adresse de la console introuvable, consigne du 02/12). Vendredi : ni audit (lundi) ni mesure GEO (jeudi).
+
 ### 2026-12-03 : run quotidien n° 40 (jeudi)
 
 **Verdict : En progrès.**

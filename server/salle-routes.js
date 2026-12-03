@@ -285,6 +285,14 @@ export function createSalleRoutes({
           fermee(ctx.code, 'erreur');
         }
       }
+      if (res.headersSent) {
+        try {
+          res.end(); // flux déjà ouvert : ne pas laisser la connexion suspendue
+        } catch {
+          /* rien */
+        }
+        return;
+      }
       json(res, 500, { error: 'Erreur interne : la salle est fermée' });
     }
   }

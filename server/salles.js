@@ -151,11 +151,11 @@ export function createSalles({
     }
     const pouvoirs = options.pouvoirs !== false;
     const state = E.createGame({ players: joueurs, lives: vies, powers: pouvoirs, mystique: pouvoirs, seed: randomInt(2 ** 32) });
-    salle.sieges.push(...ordis); // sièges ajoutés seulement si createGame a réussi
+    const evenements = E.act(state, { type: 'start' }); // si le moteur échoue ici, la salle n'a pas bougé
+    salle.sieges.push(...ordis); // sièges, état et statut ne changent qu'une fois le départ réussi
     salle.niveau = niveau;
     salle.dernierCoup = now();
     salle.state = state;
-    const evenements = E.act(salle.state, { type: 'start' });
     salle.statut = 'jeu';
     salle.seq++;
     salle.activite = now();

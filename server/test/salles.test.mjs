@@ -206,3 +206,16 @@ test('un humain en attente bloque l\'ordinateur ; remplacé, l\'ordinateur joue 
   refus(() => s.remplacer(code, 99), 400);
   assert.ok(joueurs.length === 3);
 });
+
+test('lancer : options de type inattendu refusées, la salle reste en attente et relançable', () => {
+  const s = createSalles();
+  const a = s.creer({ pseudo: 'Ana' });
+  refus(() => s.lancer({ jeton: a.jeton, options: { vies: '5' } }), 400);
+  refus(() => s.lancer({ jeton: a.jeton, options: { ordinateurs: 1.5 } }), 400);
+  refus(() => s.lancer({ jeton: a.jeton, options: { niveau: ['novice'] } }), 400);
+  const avant = s.etat(a.jeton);
+  assert.equal(avant.statut, 'attente');
+  assert.equal(avant.sieges.length, 1, 'aucun ordinateur ajouté par un lancement refusé');
+  s.lancer({ jeton: a.jeton, options: { niveau: 'novice' } });
+  assert.equal(s.etat(a.jeton).sieges.length, 3);
+});

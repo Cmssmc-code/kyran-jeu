@@ -245,7 +245,7 @@ email pro est caché derrière un bouton.
 > Bonjour,
 >
 > Pour vos cadeaux de fin d'année (salariés, enfants des salariés, clients), je vous propose KYRAN,
-> un jeu de cartes conçu et édité en France. Il se joue de 3 à 6, dès 8 ans, en 30 minutes, et il
+> un jeu de cartes créé et édité par Corentin Sence. Il se joue de 3 à 6, dès 8 ans, en 30 minutes, et il
 > tient dans une boîte de poche de 205 g. Il est noté 4,7/5 sur Amazon.
 >
 > Tarif dégressif [à fixer, par exemple 8,50 € dès 20 boîtes et 7,50 € dès 50], livraison groupée

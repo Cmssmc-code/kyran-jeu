@@ -28,6 +28,13 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
 // la CSP du site est une balise <meta> appliquée, jamais report-only, donc ce message ne peut pas venir du site.
 // Vu au crawl du 23/11/2026 à 1280 px, non reproduit au passage suivant.
 const CONSOLE_TIERS = /directive 'upgrade-insecure-requests' is ignored when delivered in a report-only policy/;
+// 04/12/2026 : les encarts Instagram de /communaute.html posent un écouteur `unload`, que Chrome refuse
+// (« Permissions policy violation: unload is not allowed in this document. »). Le site n'utilise jamais `unload` :
+// le message n'est ignoré que s'il vient d'un cadre instagram.com.
+const UNLOAD_TIERS = /Permissions policy violation: unload is not allowed/;
+const CADRE_TIERS = /^https:\/\/([a-z0-9-]+\.)*(instagram\.com|cdninstagram\.com)\//;
+const bruitTiers = m => CONSOLE_TIERS.test(m.text())
+  || (UNLOAD_TIERS.test(m.text()) && CADRE_TIERS.test(m.location()?.url || ''));
 
 const problems = [];
 const links = new Set();
@@ -36,7 +43,7 @@ for (const width of [1280, 390]) {
   for (const u of urls) {
     const page = await ctx.newPage();
     const errs = [];
-    page.on('console', m => { if (m.type() === 'error' && !CONSOLE_TIERS.test(m.text())) errs.push('console: ' + m.text().slice(0, 200)); });
+    page.on('console', m => { if (m.type() === 'error' && !bruitTiers(m)) errs.push('console: ' + m.text().slice(0, 200)); });
     page.on('pageerror', e => errs.push('pageerror: ' + String(e).slice(0, 200)));
     page.on('requestfailed', r => {
       if (r.url().includes('kyran-jeu.fr') && r.failure()?.errorText !== 'net::ERR_ABORTED') errs.push('failed: ' + r.url() + ' ' + r.failure()?.errorText);

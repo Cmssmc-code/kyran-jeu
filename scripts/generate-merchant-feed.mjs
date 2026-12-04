@@ -29,7 +29,7 @@ export const DESCRIPTION = [
   `À chaque manche, chaque joueur annonce le nombre exact de plis qu'il va gagner. La somme des paris ne peut jamais égaler le nombre de plis${NBSP}: au moins un joueur se trompe. Un pari raté fait perdre autant de cartes Vie que l'écart.`,
   `Les cartes Pouvoir changent le cours d'un pli, et la manche Mystique se joue avec une carte posée sur le front.`,
   `Contenu${NBSP}: ${P.contents}. Cartes toilées, boîte rigide de ${P.dimensions.label}, ${P.weight.value}${NBSP}${P.weight.unit}.`,
-  `Conçu et édité en France par ${P.author}. Illustrations de ${P.illustrator}.`
+  `Créé et édité par ${P.author}. Illustrations de ${P.illustrator}.`
 ].join(' ');
 
 const details = [

@@ -144,7 +144,7 @@ export default {
     {
       id: 'classiques-modernes',
       heading: 'Classiques et modernes : par où commencer ?',
-      html: `<p>Un jeu ancien n'est ni meilleur ni moins bon qu'un jeu récent : cette liste mêle Uno (1971), Jungle Speed (années 1990) et Saboteur (2004) à Skyjo (2015) ou Llama (2019). Ce qui compte, c'est le rôle que la boîte tient dans votre étagère.</p>
+      html: `<p>Un jeu ancien n'est ni meilleur ni moins bon qu'un jeu récent : cette liste mêle Uno (1971), Jungle Speed (années 1990) et Saboteur (2004) à Skyjo (2015, voir notre <a class="text-link" href="/blog/skyjo-magilano-chiffres-reference.html">dossier sur Skyjo et Magilano</a>) ou Llama (2019). Ce qui compte, c'est le rôle que la boîte tient dans votre étagère.</p>
 <ul>
 <li><strong>Une base pour tout le monde</strong> : Dobble ou Jungle Speed, qui s'expliquent en une phrase et supportent la distraction.</li>
 <li><strong>Une base pour les soirées d'adultes</strong> : Saboteur ou Love Letter, qui reposent sur la parole et les soupçons.</li>

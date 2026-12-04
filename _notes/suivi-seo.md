@@ -10,6 +10,21 @@ Journal des titres (règle des 28 jours) : [`../docs/SUIVI-BLOG-SEO.md`](../docs
 
 ## Entrées
 
+### 2026-12-05 : run quotidien n° 42 (samedi)
+
+**Verdict : En progrès.**
+
+- **Contexte** : `wt-routine-seo` sans dépôt : worktree `wt-seo-2026-12-05` créé depuis `kyran-site`. Build par `build-commit.yml`. Le `reste-a-faire.json` du 05/12 00:07 (venv introuvable) demandait de refaire le passage complet : fait. Disque C: à 95 Go libres au départ (sous les 100 Go), rien d'effaçable chez KYRAN.
+- **Google** (28 j au 04/12, dernier jour provisoire) : 266 clics, 10 923 impressions, CTR 2,44 %, position 8,9. Sur 7 jours (28/11 → 04/12) : 58 clics (-41 %), 2 962 impressions (-3 %). La baisse vient de `tarot-africain` : impressions par jour passées d'environ 100 début novembre à 25-35 depuis le 29/11 (position entre 5,7 et 7,0 sauf le 01/12), donc une baisse de demande ou d'affichage, pas de classement.
+- **Bing** (7 j au 02/12) : 9 clics (0 %), 514 impressions (+43 %) ; 76 pages dans l'index (03/12). `GetUrlInfo` : `ou-acheter`, `pros`, `bon-cadeau`, `kyran-en-10-reponses`, `quel-pli-gagne` et 5 articles récents ne sont pas encore explorés par Bing, tous déjà envoyés par l'API et IndexNow (la plus ancienne soumission date du 26/11) ; rien à renvoyer.
+- **Santé** (`seo-health.py --inspect 30 --psi`) : 68 pages en 200, 0 noindex, 0 canonical faux, 0 JSON-LD invalide, PageSpeed mobile accueil 95, 30 pages indexées sur 30 inspectées. Seule anomalie : titre de 66 caractères sur `blog/jeux-cartes-adultes` (verrouillé jusqu'au 07/12).
+- **Indexation** : 81 URL au sitemap, 3 pages envoyées à Bing et par IndexNow, 23 inspectées, 0 hors index, 0 demande Google à faire. **Contrôle prévu du 05/12** : les 10 pages demandées les 01 et 02/12 sont toutes réexplorées par Google (dernière exploration du 30/11 au 01/12 ; `jeux-cartes-seniors` 21/10 → 01/12, `jeux-cartes-adultes` 21/10 → 30/11, `jeux-bluff-pari` 06/11 → 30/11), et `video-regles` est enfin « Envoyée et indexée » (exploration du 02/12). Les mesures de #330, #321 et du titre du 09/11 redeviennent lisibles à partir de maintenant.
+- **Action livrée** : deux liens internes vers le dossier `blog/skyjo-magilano-chiffres-reference` (3 liens de contenu seulement), depuis `alternatives-uno` (793 impressions, mention « Skyjo (2015) ») et `jeux-famille` (mention de Skyjo dans l'avis tranché). Cause : « magilano wikipédia » 37 impressions en position 9,3, « alexander bernhardt wikipédia » 6, « skyjo wikipedia » 5 arrivent sur `jeux-comme-skyjo` alors que le dossier, qui les couvre, n'est qu'à 8,8 pour « magilano » (12 impressions). Mesure : mêmes requêtes le 19/12 et le 02/01, si Google a réexploré les deux pages.
+- **Source** (changement du 29/11) : page découverte par Bing non explorée, états d'indexation de l'indexeur périmés (3 pages vues « non réexplorées » le 24/11 étaient en fait réexplorées), requêtes de marque et d'éditeur à position 8 à 13. Rien de saisonnier : aucune requête « noël » ou « cadeau » avec impressions sur 28 jours (2 impressions en tout).
+- **Vers le blog** : `sujets-kyran.md` réécrit (516 requêtes lues, 32 en position 8 à 20 avec 5 impressions ou plus, aucune sans page qui y répond).
+- **À décider (Corentin / PDG)** : toujours le désaccord entre `radar.md` (grille pros de la liste de contrôle) et `pros.html` ; prix non touchés.
+- **Non fait** : contrôle KYRAN-01 de Merchant Center (adresse de la console introuvable, consigne du 02/12). Samedi : ni audit (lundi) ni mesure GEO (jeudi).
+
 ### 2026-12-04 : run quotidien n° 41 (vendredi)
 
 **Verdict : En progrès.**

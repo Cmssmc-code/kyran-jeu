@@ -12,7 +12,8 @@
  * - Résultats gardés sur l'appareil (localStorage) ; « Défier un ami » partage le lien nu du jour
  *   kyran-jeu.fr/avent?jour=N (Web Share API ou presse-papiers).
  * - prefers-reduced-motion : ni porte, ni neige, ni déroulé animé.
- * - Lien d’achat suivi (/commander.html?ref=avent, transmis à Stripe en client_reference_id).
+ * - Lien d’achat suivi (/commander.html?ref=avent, transmis à Stripe en client_reference_id) ;
+ *   après une case réussie et jusqu'au 16/12, rappel de Noël avec utm_content=case-reussie.
  *
  * Les fonctions de date sont pures et exportées (scripts/test/avent.test.mjs) ; l'interface ne
  * démarre que dans une page qui contient #avent.
@@ -111,6 +112,16 @@ export function texteDePartage(jour, resultat) {
 /** Repère d'achat transmis à Stripe (client_reference_id). */
 export const REF_ACHAT = 'avent';
 export const LIEN_ACHAT = '/commander.html?ref=' + REF_ACHAT;
+
+/** Lien d'achat de Noël suivi jusqu'à Stripe (métadonnées source_utm_*), par emplacement (utm_content). */
+export function lienNoel(emplacement) {
+  return '/commander.html?utm_source=kyran&utm_medium=avent&utm_campaign=noel2026&utm_content=' + emplacement;
+}
+
+/** Rappel « Offrez KYRAN à Noël » : affiché jusqu'au 16 décembre 23:59 (heure de Paris), dernier jour de commande. */
+export function rappelNoelActif(d) {
+  return d.annee < 2026 || (d.annee === 2026 && (d.mois < 12 || d.jour <= 16));
+}
 
 // ── Score, série, médailles et partage (fonctions pures) ───────────────────
 
@@ -479,10 +490,17 @@ function init(root) {
     const defier = h('button', { type: 'button', class: 'btn btn-secondary', text: '📸 En story' });
     const info = h('p', { class: 'av-info', 'aria-live': 'polite' });
     defier.addEventListener('click', () => concours.story(jour, 'Instagram ou TikTok'));
+    // Case réussie avant le 17/12 : rappel de Noël suivi (utm_content=case-reussie) ; sinon le lien d'achat habituel.
+    const noel = h('div', { class: 'av-noel', hidden: true }, [
+      h('p', { class: 'av-noel-texte', text: '🎁 Offrez KYRAN à Noël : 9,99 €, commande avant le 16/12.' }),
+      h('a', { class: 'btn btn-primary av-gros-btn', href: lienNoel('case-reussie'), text: 'Commander pour Noël' })
+    ]);
+    const achat = h('a', { class: 'btn btn-primary av-gros-btn', href: LIEN_ACHAT, text: 'Le jeu en vrai : 9,99 €' });
     apres.append(
       h('div', { class: 'av-actions' }, [voir, defier]),
       info,
-      h('a', { class: 'btn btn-primary av-gros-btn', href: LIEN_ACHAT, text: 'Le jeu en vrai : 9,99 €' })
+      noel,
+      achat
     );
 
     panneau.append(choix, retour);
@@ -592,6 +610,8 @@ function init(root) {
       ]));
       if (ok && !ancien) flocons(verdict, 18, 'est-etincelles');
       verdict.appendChild(h('p', { class: 'av-explication', text: defi.explication }));
+      noel.hidden = !(ok && rappelNoelActif(dateParis()));
+      achat.hidden = !noel.hidden;
       apres.hidden = false;
       rendreGrille();
       rendreBilan();

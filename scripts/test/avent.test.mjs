@@ -13,7 +13,8 @@ import { DEFIS, DEFIS_ECARTES, DEFI_ESSAI, defiDuJour } from '../../dojo/avent-d
 import {
   joursOuverts, caseOuverte, caseJouable, caseManquee, joursAvantOuverture, dateParis, caseAuDepart,
   compteARebours, lienDuDefi, texteDePartage, LIEN_ACHAT, REF_ACHAT,
-  medaille, score, serie, grilleDePartage, bilanDePartage, LIEN_NU
+  medaille, score, serie, grilleDePartage, bilanDePartage, LIEN_NU,
+  lienNoel, rappelNoelActif
 } from '../../dojo/avent.js';
 import { rejouer } from '../../dojo/avent-jeu.js';
 import { DEROULES } from '../../dojo/avent-deroules.js';
@@ -97,6 +98,12 @@ test('Avent : ouverture des cases à l’heure de Paris', () => {
 test('Avent : partage et lien d’achat', () => {
   assert.equal(REF_ACHAT, 'avent');
   assert.equal(LIEN_ACHAT, '/commander.html?ref=avent');
+  assert.equal(lienNoel('case-reussie'), '/commander.html?utm_source=kyran&utm_medium=avent&utm_campaign=noel2026&utm_content=case-reussie');
+  // Rappel « Offrez KYRAN à Noël » jusqu'au 16/12 inclus (heure de Paris), plus après.
+  assert.equal(rappelNoelActif({ annee: 2026, mois: 12, jour: 5 }), true);
+  assert.equal(rappelNoelActif({ annee: 2026, mois: 12, jour: 16 }), true);
+  assert.equal(rappelNoelActif({ annee: 2026, mois: 12, jour: 17 }), false);
+  assert.equal(rappelNoelActif({ annee: 2027, mois: 1, jour: 2 }), false);
   assert.equal(lienDuDefi(7), 'https://kyran-jeu.fr/avent.html?jour=7');
   assert.equal(lienDuDefi(0), 'https://kyran-jeu.fr/avent.html');
   assert.match(texteDePartage(3, true), /3 décembre/);

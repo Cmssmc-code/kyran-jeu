@@ -646,8 +646,15 @@ export const INSCRIPTION_LINKS = Object.freeze({
   regle: 'https://kyran-jeu.fr/regle-kyran.pdf',
   avent: 'https://kyran-jeu.fr/avent.html',
   confidentialite: 'https://kyran-jeu.fr/confidentialite.html',
-  concours: 'https://kyran-jeu.fr/concours-noel.html'
+  concours: 'https://kyran-jeu.fr/concours-noel.html',
+  noel: 'https://kyran-jeu.fr/commander.html?utm_source=kyran&utm_medium=avent&utm_campaign=noel2026&utm_content=mail-inscription'
 });
+
+/** Vrai jusqu'au 16 décembre 2026 23:59, heure de Paris (dernier jour de commande pour Noël). */
+export function avantFinNoel(date = new Date()) {
+  const jour = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
+  return jour <= '2026-12-16';
+}
 
 /** Confirmation de participation au concours de Noël (lien de désinscription dans tous les cas). */
 function renderConcoursEmail({ prenom = '', accord = false, unsubscribeUrl = '' }) {
@@ -690,6 +697,8 @@ export function renderInscriptionEmail({ source = 'site', unsubscribeUrl = '', p
   if (source === 'concours-noel') return renderConcoursEmail({ prenom, accord, unsubscribeUrl });
   const unsubHref = safeUrl(unsubscribeUrl);
   const avent = source === 'avent';
+  // Rappel de Noël : seulement si la personne a accepté les nouvelles (accord) et avant le 17/12.
+  const noel = avent && accord === true && avantFinNoel();
   const link = href => `<a href="${esc(href)}" style="color: #0f172a; text-decoration: underline; word-break: break-all;" target="_blank">${esc(href)}</a>`;
 
   const contentHtml = `
@@ -704,6 +713,11 @@ export function renderInscriptionEmail({ source = 'site', unsubscribeUrl = '', p
 ${avent ? `
     <p style="margin: 0 0 14px 0; font-size: 14px; color: #475569; line-height: 1.6;">
       Les défis du calendrier de l'Avent s'ouvrent chaque jour à minuit&nbsp;: ${link(INSCRIPTION_LINKS.avent)}
+    </p>
+` : ''}${noel ? `
+    <p style="margin: 0 0 14px 0; font-size: 14px; color: #475569; line-height: 1.6;">
+      Offrez KYRAN à Noël&nbsp;: 9,99&nbsp;€, commande avant le 16/12.<br>
+      ${link(INSCRIPTION_LINKS.noel)}
     </p>
 ` : ''}
     <p style="margin: 0 0 14px 0; font-size: 14px; color: #475569; line-height: 1.6;">
@@ -724,7 +738,7 @@ ${avent ? `
 
 Merci pour votre inscription. Voici la règle du jeu KYRAN en PDF :
 ${INSCRIPTION_LINKS.regle}
-${avent ? `\nLes défis du calendrier de l'Avent s'ouvrent chaque jour à minuit : ${INSCRIPTION_LINKS.avent}\n` : ''}
+${avent ? `\nLes défis du calendrier de l'Avent s'ouvrent chaque jour à minuit : ${INSCRIPTION_LINKS.avent}\n` : ''}${noel ? `\nOffrez KYRAN à Noël : 9,99 €, commande avant le 16/12.\n${INSCRIPTION_LINKS.noel}\n` : ''}
 Vous recevrez au plus un mail par semaine : nouveaux défis et nouvelles de KYRAN.
 
 Corentin, auteur de KYRAN

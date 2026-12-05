@@ -402,7 +402,7 @@ async function handleChargeRefunded(charge) {
   }
 }
 
-const VERSION = '1.16.0';
+const VERSION = '1.17.0';
 const MAX_BODY_BYTES = 1048576;
 
 function applyCors(req, res, pathname) {
@@ -890,6 +890,18 @@ async function handleAvent(req, res, pathname) {
     await avent.flush();
     return sendJson(res, 200, { statut, ...avent.bilan(email, now) });
   }
+  // Marque d'une adresse (t152) : 'equipe' pour nos essais, 'public' sinon. Rien n'est effacé.
+  if (req.method === 'POST' && pathname === '/api/avent/marquer') {
+    if (!requireAdmin(req, res)) return;
+    let data;
+    try { data = parseJsonBody(await readBody(req, 4096)); } catch (err) { return sendJson(res, err.status || 400, { error: 'Bad Request' }); }
+    const email = normalizeEmail(data && data.email);
+    if (!email) return sendJson(res, 400, { error: 'Adresse e-mail invalide' });
+    if (!['equipe', 'public'].includes(data.source)) return sendJson(res, 400, { error: 'source attendue : equipe ou public' });
+    if (!avent.marquer(email, data.source)) return sendJson(res, 404, { error: 'Adresse non inscrite au concours' });
+    await avent.flush();
+    return sendJson(res, 200, { email, source: data.source });
+  }
   if (req.method === 'POST' && pathname === '/api/avent/effacer') {
     if (!requireAdmin(req, res)) return;
     let data;
@@ -911,7 +923,7 @@ async function handleAvent(req, res, pathname) {
     if (rateLimited(`avent-stat:${clientIp(req)}`, 60, 60 * 60 * 1000)) return sendJson(res, 429, { error: 'Trop d’essais' });
     let data;
     try { data = parseJsonBody(await readBody(req, 512)); } catch (err) { return sendJson(res, err.status || 400, { error: 'Bad Request' }); }
-    if (!data || !aventStats.ajouter(data.type, now)) return sendJson(res, 400, { error: 'type attendu : vue, reussie ou ratee' });
+    if (!data || !aventStats.ajouter(data.type, now, { equipe: data.source === 'equipe' })) return sendJson(res, 400, { error: 'type attendu : vue, reussie ou ratee' });
     return sendJson(res, 200, { ok: true });
   }
   if (req.method !== 'POST' || !['/api/avent/participer', '/api/avent/chance', '/api/avent/partage'].includes(pathname)) {
@@ -937,7 +949,7 @@ async function handleAvent(req, res, pathname) {
     if (typeof data.site_web === 'string' && data.site_web.trim()) return sendJson(res, 200, { ok: true, chances: 0, cases: [] });
     if (data.consentement !== true) return sendJson(res, 400, { error: 'Coche la case d’accord pour participer.' });
     if (rateLimited(`avent-inscrire:${clientIp(req)}`, 10, 60 * 60 * 1000)) return sendJson(res, 429, { error: 'Trop d’essais, réessaie plus tard' });
-    const etat = avent.participer(email, now);
+    const etat = avent.participer(email, now, { equipe: data.source === 'equipe' });
     await avent.flush();
     return sendJson(res, etat === 'created' ? 201 : 200, { ok: true, nouveau: etat === 'created', consentement: AVENT_CONSENT_TEXT, ...avent.bilan(email, now) });
   }

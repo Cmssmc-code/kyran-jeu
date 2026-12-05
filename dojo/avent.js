@@ -246,11 +246,26 @@ function garderResultat(jour, choix, ok, indice) {
   compter(ok ? 'reussie' : 'ratee');
 }
 
+/**
+ * Essais de l'équipe (t152) : /avent?equipe=1 pose la marque sur cet appareil (?equipe=0 l'enlève).
+ * Les vues, cases et inscriptions marquées sont comptées à part côté serveur, hors total public.
+ */
+const CLE_EQUIPE = 'kyran-equipe';
+const estEquipe = (() => {
+  try {
+    const q = new URLSearchParams(location.search).get('equipe');
+    if (q === '1') localStorage.setItem(CLE_EQUIPE, '1');
+    if (q === '0') localStorage.removeItem(CLE_EQUIPE);
+    return localStorage.getItem(CLE_EQUIPE) === '1';
+  } catch (e) { return false; }
+})();
+const avecSource = (corps) => (estEquipe ? { ...corps, source: 'equipe' } : corps);
+
 /** Compteur anonyme (totaux par jour côté serveur, sans cookie ni identifiant). Ne bloque jamais la page. */
 function compter(type) {
   try {
     fetch('https://kyran-webhook-production.up.railway.app/api/avent/stat', {
-      method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type })
+      method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(avecSource({ type }))
     }).catch(() => {});
   } catch (e) { /* fetch indisponible */ }
 }
@@ -694,7 +709,7 @@ function creerConcours() {
   }
 
   async function participer(adresse, avecAccord) {
-    const d = await appelConcours('participer', { email: adresse, consentement: avecAccord, site_web: piege.value });
+    const d = await appelConcours('participer', avecSource({ email: adresse, consentement: avecAccord, site_web: piege.value }));
     mail = adresse;
     try { localStorage.setItem(CLE_MAIL, mail); } catch (e) { /* stockage indisponible */ }
     garder(d);

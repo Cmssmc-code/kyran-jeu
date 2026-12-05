@@ -122,6 +122,35 @@ test('fichier : case du jour seulement, 2 essais, stories vérifiées, anciens p
   const exp = vieux.exporter();
   assert.deepEqual([exp.totalChances, exp.participants, exp.lots, exp.liste[0].pct], [2, 1, 1, 100]);
 
+  // Source (t152) : adresses +kyran/+test et marque des scripts = équipe, hors total public, sans rien effacer.
+  const eq = createAventStore();
+  eq.participer('louisvannob1+kyran@gmail.com', now);
+  eq.participer('louisvannob1+kyran-calendrier-avent@gmail.com', now);
+  eq.participer('script@example.fr', now, { equipe: true });
+  eq.participer('joueur@example.fr', now);
+  eq.participer('autre@example.fr', now);
+  for (const e of ['louisvannob1+kyran@gmail.com', 'script@example.fr', 'joueur@example.fr', 'autre@example.fr']) eq.chance(e, 3, REPONSES[3], now);
+  let ex = eq.exporter();
+  assert.deepEqual([ex.inscrits, ex.participants, ex.equipe], [5, 4, 3]);
+  assert.deepEqual(ex.hors_equipe, { inscrits: 2, participants: 2, totalChances: 2, lots: 1 });
+  assert.equal(ex.liste.find(l => l.email === 'script@example.fr').pct, 0);
+  assert.equal(ex.liste.find(l => l.email === 'joueur@example.fr').pct, 50);
+  assert.equal(eq.marquer('autre@example.fr', 'equipe'), true);
+  assert.equal(eq.marquer('inconnu@example.fr', 'equipe'), false);
+  assert.equal(eq.marquer('autre@example.fr', 'x'), false);
+  ex = eq.exporter();
+  assert.deepEqual([ex.inscrits, ex.equipe, ex.hors_equipe.participants], [5, 4, 1]);
+  assert.equal(eq.participer('joueur@example.fr', now, { equipe: true }), 'deja');
+  assert.equal(eq.exporter().hors_equipe.inscrits, 0);
+  // Ancienne inscription sans champ source : déduite de l'adresse.
+  const sans = path.join(tmp, 'sans-source.json');
+  fs.writeFileSync(sans, JSON.stringify({ participants: {
+    'louisvannob1+kyran@gmail.com': { date: '2026-12-02T08:00:00.000Z', consentement: 'x', cases: [], partages: [], essais: {} },
+    'vrai@example.fr': { date: '2026-12-02T08:00:00.000Z', consentement: 'x', cases: [], partages: [], essais: {} }
+  } }));
+  assert.deepEqual(createAventStore({ file: sans }).list().map(l => [l.email, l.source]),
+    [['louisvannob1+kyran@gmail.com', 'equipe'], ['vrai@example.fr', 'public']]);
+
   assert.equal(again.purge(AVENT_CONCOURS.effacement - 1), 0);
   assert.equal(again.purge(AVENT_CONCOURS.effacement), 1);
   assert.equal(again.list().length, 0);
@@ -131,7 +160,7 @@ before(async () => {
   await new Promise((resolve, reject) => {
     child = spawn(process.execPath, [SERVER], {
       env: {
-        PATH: process.env.PATH, PORT, ADMIN_SECRET: ADMIN, AVENT_CHANCES_FILE: FILE, AVENT_HORLOGE: HORLOGE,
+        PATH: process.env.PATH, PORT, ADMIN_SECRET: ADMIN, AVENT_CHANCES_FILE: FILE, AVENT_STATS_FILE: path.join(tmp, 'stats.json'), AVENT_HORLOGE: HORLOGE,
         INSCRIPTIONS_FILE: path.join(tmp, 'inscriptions.json'), REVIEW_REQUESTS_FILE: path.join(tmp, 'avis.json'),
         INCIDENTS_FILE: path.join(tmp, 'incidents.json'), STRIPE_EVENTS_FILE: path.join(tmp, 'events.json')
       },
@@ -201,6 +230,19 @@ test('API : origine, accord, piège, chances, partage, export et effacement admi
   assert.match(saved.consentement, /règlement/);
   assert.equal(saved.cases.length, 1);
   assert.deepEqual(saved.pseudos, { instagram: 'joueur.a', tiktok: 'joueur.a' });
+
+  // Marque admin (t152) : rien n'est effacé, la ligne passe hors du total public.
+  const auth2 = { Authorization: `Bearer ${ADMIN}` };
+  assert.equal((await post('/api/avent/marquer', { email: 'a@example.fr', source: 'equipe' })).status, 401);
+  assert.equal((await post('/api/avent/marquer', { email: 'a@example.fr', source: 'x' }, auth2)).status, 400);
+  assert.equal((await post('/api/avent/marquer', { email: 'zz@example.fr', source: 'equipe' }, auth2)).status, 404);
+  assert.equal((await post('/api/avent/marquer', { email: 'a@example.fr', source: 'equipe' }, auth2)).status, 200);
+  const marque = await (await fetch(BASE + '/api/avent/chances', { headers: auth2 })).json();
+  assert.deepEqual([marque.inscrits, marque.equipe, marque.hors_equipe.inscrits, marque.liste[0].source], [1, 1, 0, 'equipe']);
+  assert.equal((await post('/api/avent/stat', { type: 'vue', source: 'equipe' })).status, 200);
+  assert.equal((await post('/api/avent/stat', { type: 'vue' })).status, 200);
+  const st = (await (await fetch(BASE + '/api/avent/stats', { headers: auth2 })).json()).jours.at(-1);
+  assert.deepEqual([st.vues, st.vues_equipe], [1, 1]);
 
   const eff = await post('/api/avent/effacer', { email: 'a@example.fr' }, { Authorization: `Bearer ${ADMIN}` });
   assert.deepEqual(await eff.json(), { efface: true });

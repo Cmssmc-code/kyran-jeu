@@ -654,6 +654,18 @@ async function appelConcours(route, corps) {
   return data;
 }
 
+// Nouvelles de KYRAN : inscription séparée du concours, seulement si la case facultative est cochée.
+// Ne bloque jamais la participation (échec silencieux).
+const API_INSCRIPTION = 'https://kyran-webhook-production.up.railway.app/api/inscription';
+function inscrireNouvelles(email, siteWeb) {
+  try {
+    fetch(API_INSCRIPTION, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, source: 'avent', consentement: true, utm: {}, site_web: siteWeb })
+    }).catch(() => {});
+  } catch (e) { /* fetch indisponible */ }
+}
+
 function creerConcours() {
   const el = h('section', { class: 'av-concours', 'aria-labelledby': 'av-concours-titre' });
   let mail = '';
@@ -668,12 +680,16 @@ function creerConcours() {
   const champ = h('input', { type: 'email', name: 'email', required: 'required', autocomplete: 'email', placeholder: 'ton@mail.fr', 'aria-label': 'Ton adresse mail' });
   const piege = h('input', { type: 'text', name: 'site_web', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true', class: 'av-piege' });
   const accord = h('input', { type: 'checkbox', name: 'accord', required: 'required', id: 'av-accord' });
+  // Case facultative, décochée : les nouvelles de KYRAN (liste Brevo, accord=true via /api/inscription).
+  const nouvelles = h('input', { type: 'checkbox', name: 'nouvelles', id: 'av-nouvelles' });
   const envoyer = h('button', { type: 'submit', class: 'btn btn-primary', text: 'Je participe' });
   const form = h('form', { class: 'av-concours-form', novalidate: 'novalidate' }, [
     h('div', { class: 'av-concours-ligne' }, [champ, envoyer]),
     piege,
     h('label', { class: 'av-concours-accord', for: 'av-accord' }, [accord,
-      h('span', {}, ['J’accepte le ', h('a', { href: '/concours-noel.html', text: 'règlement' })])])
+      h('span', {}, ['J’accepte le ', h('a', { href: '/concours-noel.html', text: 'règlement' })])]),
+    h('label', { class: 'av-concours-accord', for: 'av-nouvelles' }, [nouvelles,
+      h('span', { text: 'Je veux aussi recevoir les nouvelles de KYRAN (facultatif, un mail par semaine au plus)' })])
   ]);
 
   // Inscrit : le compteur et le partage en story.
@@ -746,6 +762,7 @@ function creerConcours() {
     try {
       await participer(adresse, true);
       info.textContent = 'C’est parti ! Chaque case réussie compte.';
+      if (nouvelles.checked && !estEquipe) inscrireNouvelles(adresse, piege.value);
     } catch (e) {
       info.textContent = e.message;
     } finally {

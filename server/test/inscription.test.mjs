@@ -335,4 +335,14 @@ test('serveur : concours (prénom obligatoire, accord facultatif, doublon ignor�
   assert.match(lines[1], /^"Léa";"gagnant@example\.com";"non";"\d{4}-/);
   assert.equal(lines[3].split(';')[1], `"'=cmd|'calc'!a0@example.com"`);
   assert.equal(lines.length, 4);
+
+  // Liste d'envoi (mail de Noël) : accord seulement, sans adresse d'essai de l'équipe, lien de désinscription personnel.
+  await inscrire({ email: 'essai+kyran@example.com', source: 'concours-noel', prenom: 'Equipe', consentement: true }, { ip: '10.6.6.6' });
+  await wait(150);
+  assert.equal((await fetch(BASE + '/api/inscriptions?envoi=1')).status, 401);
+  const envoi = await (await fetch(BASE + '/api/inscriptions?envoi=1', auth)).json();
+  assert.equal(envoi.total, 1);
+  assert.equal(envoi.destinataires[0].email, 'ami@example.com');
+  assert.equal(envoi.destinataires[0].prenom, 'Tom');
+  assert.match(envoi.destinataires[0].desinscription, /\/inscription\/desinscription\?t=[A-Za-z0-9_-]+$/);
 });

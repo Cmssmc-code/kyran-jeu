@@ -728,7 +728,7 @@ function creerConcours() {
     if (!mail || !pseudo) return;
     try { localStorage.setItem(CLE_STORY, dateParis()); } catch (e) { /* stockage indisponible */ }
     rendre();
-    info.textContent = 'Identifie @kyran.jeu dans ta story. Chance validée sous 12 h.';
+    info.textContent = 'Image enregistrée dans ta galerie. Ouvre ' + ou + ', crée une story avec cette image et identifie @kyran.jeu. Chance validée sous 12 h.';
     appelConcours('partage', { email: mail, reseau, pseudo }).then(garder).catch((e) => {
       try { localStorage.removeItem(CLE_STORY); } catch (err) { /* stockage indisponible */ }
       info.textContent = e.message;
@@ -870,26 +870,20 @@ async function imageDeStory(jour, concours = false) {
   return new Promise((ok) => c.toBlob(ok, 'image/png'));
 }
 
-/** Story : feuille de partage du téléphone (Instagram, TikTok), sinon image téléchargée. Vrai si c'est fait. */
+/**
+ * Story : le site ne peut pas ouvrir la création de story d'Instagram ou de TikTok. La feuille de
+ * partage du téléphone ne propose que des contacts (message privé, WhatsApp) : on enregistre donc
+ * l'image dans la galerie et on explique la suite. Vrai si c'est fait.
+ */
 async function envoyerStory(jour, ou, info, concours = false) {
   let blob = null;
   try { blob = await imageDeStory(jour, concours); } catch (e) { /* canvas indisponible */ }
   if (!blob) { info.textContent = 'Image impossible à créer sur cet appareil.'; return false; }
-  const fichier = new File([blob], 'kyran-avent.png', { type: 'image/png' });
-  if (navigator.canShare && navigator.canShare({ files: [fichier] })) {
-    try {
-      await navigator.share({ files: [fichier] });
-      info.textContent = 'Publie-la en story sur ' + ou + '.';
-      return true;
-    } catch (e) {
-      if (e && e.name === 'AbortError') return false;
-    }
-  }
   const url = URL.createObjectURL(blob);
   const a = h('a', { href: url, download: 'kyran-avent.png' });
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
-  info.textContent = 'Image enregistrée : publie-la en story sur ' + ou + '.';
+  info.textContent = 'Image enregistrée dans ta galerie. Ouvre ' + ou + ', crée une story et choisis cette image.';
   return true;
 }
 

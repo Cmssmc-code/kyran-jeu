@@ -184,6 +184,7 @@ avec `PLAYWRIGHT_CORE=/opt/node-tools/node_modules/playwright-core CHROMIUM_PATH
   `www.magilano.com` : 429 (limite de requêtes) par moments (2026-11-24), 403 pour `curl` (2026-11-27) : bruit.
   Boutiques Shopify (`magilano.com`, `www.64ouncegames.com`, `www.grandpabecksgames.com`) : 403 pour `curl`, 200 dans
   Chromium (2026-11-27) : bruit si Chromium passe.
+  `www.nouvelobs.com` : 402 pour `curl` (anti-robot ou abonnement, 2026-12-05) : bruit.
   `www.legifrance.gouv.fr` : 403 « Just a moment… » (Cloudflare) pour `curl` (2026-12-02) ; pages L112-1-1 et L132-2
   vérifiées par une lecture web (WebFetch) : bruit. Le PDF de la DDPP des Hauts-de-Seine (404 le 02/12) a été remplacé.
   `www.facebook.com/profile.php?id=…` : 400 pour `curl`, 200 « KYRAN | Facebook » dans Chromium (2026-11-26) : bruit si

@@ -6,6 +6,24 @@ Historique de l'ancienne routine santé (jusqu'au 2026-10-21) : [`suivi-sante.md
 
 ---
 
+## 2026-12-05 — passage planifié (04:07 UTC)
+
+État : 🟢 site et paiement · 🟢 serveur et incidents · 🟢 workflows, code et veille. Pas de passage les 03 et 04/12
+(consignes arrivées avec celle du 05/12) : 72 h couvertes. Rapport e-mail non envoyé : pas de gros problème. Rapport
+complet : [`docs/rapports/surveillance/2026-12-05.md`](../docs/rapports/surveillance/2026-12-05.md).
+
+| Domaine | État | Constat (preuve) |
+|---|---|---|
+| Serveur | réparé | suivi en 5 mails, compteur de l'Avent, salles : relus ; `VERSION` restée 1.15.0 → 1.16.0 (PR #430), en ligne |
+| Ventes | 1 | 04/12 18:14 UTC, livraison ; suivi après achat programmé |
+| Achat | OK | Stripe : 9,99 € + 2,99 € = 12,98 € |
+| Site | OK | 76 URL × 1280/390 px sans erreur ; 551 liens ; nouvelobs.com (402) ajouté au bruit |
+| Incidents | 0 | aucun en attente ; routes admin sondées le 03/12 : toutes refusées |
+| Instagram | réglé | jeton refait par le propriétaire, vert depuis le 04/12 |
+| Versions | 2 mises à jour | `@anthropic-ai/sdk` 1.17.0, wrangler 4.171.0, `compatibility_date` 2026-12-05 |
+
+Aucun point ouvert.
+
 ## 2026-12-02 — passage planifié (04:08 UTC)
 
 État : 🟠 synchronisation Instagram · 🟢 site et paiement · 🟢 serveur et incidents · 🟢 workflows, code et veille.

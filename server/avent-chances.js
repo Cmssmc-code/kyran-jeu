@@ -11,6 +11,10 @@
  *   admin ──GET /api/avent/chances / POST /api/avent/effacer──▶ export pour le tirage (chances et % de
  *                                               gagner), effacement
  *
+ * Source (t152) : 'equipe' pour nos essais (adresse +kyran… ou +test…, ou marque `source: 'equipe'` posée par
+ * nos scripts, ou POST /api/avent/marquer), sinon 'public'. Les essais de l'équipe restent dans le fichier
+ * (rien n'est effacé) mais sont sortis du total `hors_equipe` de l'export et ne peuvent pas gagner.
+ *
  * Partages d'avant la vérification (sans statut) : comptés comme 'validee', rien n'est retiré aux joueurs.
  *
  * Chaque case se joue le jour même (heure de Paris) et se ferme à minuit : case passée ou future refusée.
@@ -47,6 +51,15 @@ export function normaliserPseudo(valeur) {
   const v = valeur.trim();
   return PSEUDO_RE.test(v) ? v.replace(/^@/, '').toLowerCase() : null;
 }
+
+export const SOURCES = Object.freeze(['equipe', 'public']);
+const EQUIPE_RE = /\+(kyran|test)[^@]*@/i;
+
+/** Adresse d'essai de l'équipe : partie locale avec +kyran… ou +test… */
+export const estAdresseEquipe = (email) => EQUIPE_RE.test(email);
+
+/** Source d'un participant : marque enregistrée, sinon déduite de l'adresse (anciennes inscriptions). */
+const sourceDe = (email, p) => (SOURCES.includes(p.source) ? p.source : estAdresseEquipe(email) ? 'equipe' : 'public');
 
 /** Statut d'un partage : les anciens partages (sans statut) restent comptés. */
 const statutDe = (x) => x.statut || 'validee';
@@ -187,13 +200,17 @@ export function createAventStore({ file = null } = {}) {
   }
 
   return {
-    /** Inscrit l'adresse (une seule fois). Renvoie 'created' ou 'deja'. */
-    participer(email, now = Date.now()) {
-      if (has(email)) return 'deja';
+    /** Inscrit l'adresse (une seule fois). `equipe` : marque d'essai de l'équipe. Renvoie 'created' ou 'deja'. */
+    participer(email, now = Date.now(), { equipe = false } = {}) {
+      if (has(email)) {
+        if (equipe && participants[email].source !== 'equipe') { participants[email].source = 'equipe'; save(); }
+        return 'deja';
+      }
       if (Object.keys(participants).length >= MAX_PARTICIPANTS) {
         throw Object.assign(new Error('Fichier des participants plein'), { status: 507 });
       }
-      participants[email] = { date: new Date(now).toISOString(), consentement: AVENT_CONSENT_TEXT, cases: [], partages: [], essais: {} };
+      participants[email] = { date: new Date(now).toISOString(), consentement: AVENT_CONSENT_TEXT, cases: [], partages: [], essais: {},
+        source: equipe || estAdresseEquipe(email) ? 'equipe' : 'public' };
       save();
       return 'created';
     },
@@ -253,6 +270,14 @@ export function createAventStore({ file = null } = {}) {
 
     bilan,
 
+    /** Pose la source ('equipe' ou 'public') d'une adresse, sans rien effacer. Renvoie false si elle est inconnue. */
+    marquer(email, source) {
+      if (!has(email) || !SOURCES.includes(source)) return false;
+      participants[email].source = source;
+      save();
+      return true;
+    },
+
     /** Efface une adresse (test, demande d'effacement). Renvoie true si elle existait. */
     effacer(email) {
       if (!has(email)) return false;
@@ -273,7 +298,7 @@ export function createAventStore({ file = null } = {}) {
     /** Export pour le tirage : une ligne par adresse, avec son nombre de chances. */
     list() {
       return Object.entries(participants).map(([email, p]) => ({
-        email, date: p.date, chances: chancesDe(p),
+        email, date: p.date, source: sourceDe(email, p), chances: chancesDe(p),
         cases: p.cases.map(c => c.jour),
         partages: compter(p, 'validee'), enVerification: compter(p, 'a_verifier'), refusees: compter(p, 'refusee'),
         pseudos: p.pseudos || {}
@@ -282,18 +307,29 @@ export function createAventStore({ file = null } = {}) {
 
     /**
      * Export pour le tirage avec la probabilité de gagner : `participants` (règlement : au moins une
-     * chance), `lots`, `totalChances`, et par joueur `chances` et `pct` (au moins un jeu, en %, 1 décimale).
+     * chance), `lots`, `totalChances` (tout compris), `equipe` (inscrits marqués équipe), `hors_equipe`
+     * (mêmes totaux sans l'équipe, base du tirage), et par joueur `source`, `chances` et `pct` (au moins un
+     * jeu, en %, 1 décimale, calculé hors équipe : 0 pour l'équipe).
      */
     exporter() {
       const liste = this.list();
       const actifs = liste.filter(l => l.chances > 0).length;
-      const lots = nombreDeLots(actifs);
-      const probas = probabilitesDeGain(liste.map(l => l.chances), lots);
+      const publics = liste.filter(l => l.source !== 'equipe');
+      const actifsPublics = publics.filter(l => l.chances > 0).length;
+      const lotsPublics = nombreDeLots(actifsPublics);
+      const probas = probabilitesDeGain(liste.map(l => (l.source === 'equipe' ? 0 : l.chances)), lotsPublics);
       return {
         totalChances: liste.reduce((n, l) => n + l.chances, 0),
         participants: actifs,
         inscrits: liste.length,
-        lots,
+        lots: nombreDeLots(actifs),
+        equipe: liste.length - publics.length,
+        hors_equipe: {
+          inscrits: publics.length,
+          participants: actifsPublics,
+          totalChances: publics.reduce((n, l) => n + l.chances, 0),
+          lots: lotsPublics
+        },
         liste: liste.map((l, i) => ({ ...l, pct: Math.round(probas[i] * 1000) / 10 }))
           .sort((a, b) => b.chances - a.chances)
       };

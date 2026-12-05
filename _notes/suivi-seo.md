@@ -10,6 +10,21 @@ Journal des titres (règle des 28 jours) : [`../docs/SUIVI-BLOG-SEO.md`](../docs
 
 ## Entrées
 
+### 2026-12-06 : run quotidien n° 43 (dimanche)
+
+**Verdict : En progrès.**
+
+- **Contexte** : `wt-routine-seo` sans dépôt : worktree `wt-seo-2026-12-06` créé depuis `kyran-site`. Build par `build-commit.yml`. Le `reste-a-faire.json` du 06/12 00:07 (venv introuvable) demandait de refaire le passage complet : fait. Disque C: à 95,9 Go libres (sous les 100 Go), rien d'effaçable chez KYRAN. Serveur MCP `gsc` absent de la session : relevés par `seo-kpi-daily.py` et par la bibliothèque Google (clé du `.secrets/`).
+- **Google** (28 j au 05/12, dernier jour provisoire) : 273 clics, 11 165 impressions, CTR 2,45 %, position 8,9. Sur 7 jours (29/11 → 05/12) : 68 clics (-24 %), 3 052 impressions (-3 %). `tarot-africain` : 10 → 3 clics, 463 → 201 impressions, position 5,3 → 6,9 ; la page reste à 5 à 10 selon les jours : baisse de demande. Titre non touché (dernier changement 18/10, réouverture prévue le 08/12). En hausse : `jeux-cartes-10-12-ans` (1 → 111 impressions), `marche-jeux-de-cartes-2026-2027` (position 4,8), `skyjo-magilano-chiffres-reference` (0 → 71 impressions, position 8,7).
+- **Bing** (7 j au 02/12) : 9 clics (0 %), 514 impressions (+43 %) ; 76 pages dans l'index (03/12).
+- **Santé** (`seo-health.py --inspect 30 --psi`) : 68 pages en 200, 0 noindex, 0 canonical faux, 0 JSON-LD invalide, PageSpeed mobile accueil 95, 30 pages indexées sur 30 inspectées. Seule anomalie : titre de 66 caractères sur `blog/jeux-cartes-adultes`, verrouillé jusqu'au 07/12 (à traiter demain).
+- **Indexation** : 81 URL au sitemap, 5 pages envoyées à Bing et par IndexNow (accueil, `avent`, `idee-cadeau`, `alternatives-uno`, `jeux-famille`), 25 inspectées, 0 hors index, 0 demande Google à faire.
+- **Action livrée** : un lien interne depuis le dossier `blog/skyjo-magilano-chiffres-reference` (section « Les 150 cartes ») vers la section `#skyjo-cartes-classiques` de `jeux-comme-skyjo`, avec l'ancre « Skyjo avec un jeu de cartes classique ». Cause : « skyjo avec jeu de carte classique » 81 impressions sur 90 jours, position 25,8, 0 clic ; la section et sa FAQ existent déjà, elles n'étaient liées que depuis 3 pages. Aucun titre ni description touché. Mesure : même requête le 20/12 (J+14) et le 03/01 (J+28), si Google réexplore la page.
+- **Source** (changement du 29/11) : requêtes en position 14 à 45 sur 28 jours (14 requêtes à 8 impressions ou plus), croisées avec les pages et leurs sections existantes.
+- **Vers le blog** : `sujets-kyran.md` réécrit (509 requêtes lues, 29 en position 8 à 20 avec 5 impressions ou plus, aucune sans page qui y répond).
+- **À décider (Corentin / PDG)** : toujours le désaccord entre `radar.md` (grille pros de la liste de contrôle) et `pros.html` ; prix non touchés.
+- **Non fait** : contrôle KYRAN-01 de Merchant Center (adresse de la console introuvable, consigne du 02/12). Dimanche : ni audit (lundi) ni mesure GEO (jeudi).
+
 ### 2026-12-05 : run quotidien n° 42 (samedi)
 
 **Verdict : En progrès.**

@@ -899,7 +899,7 @@ const COMMANDE_DELAI_MS = 8000;
 // Source d'arrivée (ref, utm_*) : gardée au premier passage sur le site, en sessionStorage, pour
 // survivre de page en page jusqu'au panneau d'achat ; le serveur la valide et la garde avec la commande.
 const SOURCE_KEY = 'kyranSource';
-const SOURCE_CLES = ['ref', 'utm_source', 'utm_medium', 'utm_campaign'];
+const SOURCE_CLES = ['ref', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
 function sourceCommande() {
   try {
     const q = new URLSearchParams(location.search);

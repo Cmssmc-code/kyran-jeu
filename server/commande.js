@@ -11,7 +11,7 @@ const PAYS_LIVRES = ['FR', 'BE', 'CH', 'LU', 'MC'];
 const REF_RE = /^[A-Za-z0-9_-]{1,64}$/;
 
 // Source de la commande (lien d'arrivée) : liste blanche de clés, valeurs de 64 caractères au plus.
-export const CLES_SOURCE = ['ref', 'utm_source', 'utm_medium', 'utm_campaign'];
+export const CLES_SOURCE = ['ref', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
 const SOURCE_RE = /^[A-Za-z0-9._-]{1,64}$/;
 
 /** Ne garde de `brut` que les clés permises dont la valeur est une courte chaîne sûre. */

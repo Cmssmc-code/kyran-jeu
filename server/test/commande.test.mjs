@@ -51,6 +51,12 @@ test('source de la commande : liste blanche, caractères sûrs, 64 max, dans les
   assert.equal(p.get('metadata[source_utm_medium]'), null);
   assert.equal(p.get('metadata[source_autre]'), null);
   assert.equal(p.get('success_url'), 'https://kyran-jeu.fr/merci.html');
+  // utm_content (emplacement du lien, ex. Avent) suit jusqu'aux métadonnées Stripe.
+  const n = parametresSession(lireCommande({ mode: 'livraison', quantite: 1, source: {
+    utm_source: 'kyran', utm_medium: 'avent', utm_campaign: 'noel2026', utm_content: 'case-reussie'
+  } }));
+  assert.equal(n.get('metadata[source_utm_content]'), 'case-reussie');
+  assert.equal(n.get('payment_intent_data[metadata][source_utm_content]'), 'case-reussie');
 });
 
 test('paramètres Stripe : montant au centime, port de la grille, main propre sans adresse', () => {

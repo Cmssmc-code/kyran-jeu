@@ -283,7 +283,8 @@ async function handleOrderCompleted(session) {
     ref: session.metadata?.source_ref,
     utm_source: session.metadata?.source_utm_source,
     utm_medium: session.metadata?.source_utm_medium,
-    utm_campaign: session.metadata?.source_utm_campaign
+    utm_campaign: session.metadata?.source_utm_campaign,
+    utm_content: session.metadata?.source_utm_content
   });
   console.log(`[Commande] Payée ${cleanLine(session.id, 80)} : source ${JSON.stringify(sourceCommande)}, canal ${cleanLine(session.metadata?.canal || 'lien', 20)}, client_reference_id ${cleanLine(session.client_reference_id || '', 64)}.`);
 

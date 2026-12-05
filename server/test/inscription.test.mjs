@@ -21,7 +21,7 @@ import {
   concoursEtat,
   cleanPrenom
 } from '../inscriptions.js';
-import { renderInscriptionEmail, INSCRIPTION_LINKS } from '../templates.js';
+import { renderInscriptionEmail, INSCRIPTION_LINKS, avantFinNoel } from '../templates.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SERVER = path.resolve(__dirname, '../server.js');
@@ -103,6 +103,14 @@ test('mail de confirmation : règle en PDF, liens kyran-jeu.fr en clair, désins
     assert.equal(text.includes(INSCRIPTION_LINKS.avent), source === 'avent');
     assert.doesNotMatch(html + text, /gratuit|offert|démo|boîte|bit\.ly|tinyurl/i);
   }
+  // Rappel de Noël (utm_content=mail-inscription) : source avent, accord donné, jusqu'au 16/12 (Paris).
+  assert.equal(avantFinNoel(new Date('2026-12-16T22:59:00Z')), true);
+  assert.equal(avantFinNoel(new Date('2026-12-16T23:00:00Z')), false);
+  const enCours = avantFinNoel();
+  assert.equal(renderInscriptionEmail({ source: 'avent', unsubscribeUrl: unsub, accord: true }).text.includes(INSCRIPTION_LINKS.noel), enCours);
+  assert.equal(renderInscriptionEmail({ source: 'avent', unsubscribeUrl: unsub, accord: false }).text.includes(INSCRIPTION_LINKS.noel), false);
+  assert.equal(renderInscriptionEmail({ source: 'site', unsubscribeUrl: unsub, accord: true }).text.includes(INSCRIPTION_LINKS.noel), false);
+  assert.match(INSCRIPTION_LINKS.noel, /^https:\/\/kyran-jeu\.fr\/commander\.html\?.*utm_content=mail-inscription$/);
   assert.equal(INSCRIPTION_LINKS.regle, 'https://kyran-jeu.fr/regle-kyran.pdf');
   assert.ok(fs.existsSync(path.resolve(__dirname, '../../regle-kyran.pdf')), 'le PDF de la règle existe dans le dépôt');
 });

@@ -524,7 +524,7 @@ details.av-regles p { margin: 0; }
 }
 .av-concours-ligne input[type="email"]:focus-visible { outline: 3px solid #E8B228; outline-offset: 2px; }
 .av-concours-ligne .btn { flex: 0 0 auto; border-radius: 999px; min-height: 48px; }
-.av-concours-accord { display: inline-flex; gap: 0.45rem; align-items: center; font-size: 0.88rem; color: rgba(255, 255, 255, 0.85); cursor: pointer; }
+.av-concours-accord { display: flex; margin-top: 0.4rem; gap: 0.45rem; align-items: center; font-size: 0.88rem; color: rgba(255, 255, 255, 0.85); cursor: pointer; }
 .av-concours-accord input { width: 20px; height: 20px; flex: 0 0 auto; accent-color: #E8B228; }
 .av-piege { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
 

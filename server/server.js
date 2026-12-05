@@ -684,13 +684,13 @@ const server = http.createServer((req, res) => {
     if (url.searchParams.get('compte') === '1') return sendJson(res, 200, { total: list.length, adresses, parSource });
     // Concours de Noël : ?source=concours-noel (JSON) et &format=csv (prénom, email, accord, date).
     const source = url.searchParams.get('source');
-    // Envoi un par un (mail de Noël) : inscrits du concours avec accord, hors essais de l'équipe,
-    // avec le lien de désinscription personnel à mettre dans chaque mail.
+    // Envoi un par un (mail de Noël) : toute adresse avec accord (concours coché, case « nouvelles » de /avent,
+    // inscriptions du site), hors essais de l'équipe, avec le lien de désinscription personnel.
     if (url.searchParams.get('envoi') === '1') {
       const equipe = new Set(avent.list().filter(p => p.source === 'equipe').map(p => p.email));
       const vus = new Set();
       const destinataires = list
-        .filter(e => e.source === 'concours-noel' && e.accord === true && !estAdresseEquipe(e.email) && !equipe.has(e.email))
+        .filter(e => (e.accord === true || (e.source !== 'concours-noel' && e.consentement)) && !estAdresseEquipe(e.email) && !equipe.has(e.email))
         .filter(e => !vus.has(e.email) && vus.add(e.email))
         .map(e => ({ prenom: e.prenom || '', email: e.email,
           desinscription: `${PUBLIC_BASE_URL}/inscription/desinscription?t=${inscriptions.tokenFor(e.email)}` }));

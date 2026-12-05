@@ -340,9 +340,17 @@ test('serveur : concours (prénom obligatoire, accord facultatif, doublon ignor�
   await inscrire({ email: 'essai+kyran@example.com', source: 'concours-noel', prenom: 'Equipe', consentement: true }, { ip: '10.6.6.6' });
   await wait(150);
   assert.equal((await fetch(BASE + '/api/inscriptions?envoi=1')).status, 401);
+  // Case facultative « nouvelles » de /avent : inscription source avent, accord=true, dans la liste d'envoi.
+  await inscrire({ email: 'nouvelles@example.com', source: 'avent', consentement: true }, { ip: '10.6.6.7' });
+  await wait(150);
+  assert.equal(readFile().find(e => e.email === 'nouvelles@example.com').accord, true);
   const envoi = await (await fetch(BASE + '/api/inscriptions?envoi=1', auth)).json();
-  assert.equal(envoi.total, 1);
-  assert.equal(envoi.destinataires[0].email, 'ami@example.com');
-  assert.equal(envoi.destinataires[0].prenom, 'Tom');
-  assert.match(envoi.destinataires[0].desinscription, /\/inscription\/desinscription\?t=[A-Za-z0-9_-]+$/);
+  const parMail = Object.fromEntries(envoi.destinataires.map(d => [d.email, d]));
+  assert.equal(envoi.total, envoi.destinataires.length);
+  assert.ok(parMail['ami@example.com'] && parMail['nouvelles@example.com']);
+  assert.equal(parMail['gagnant@example.com'], undefined, 'pas d’accord, pas de mail');
+  assert.equal(parMail['essai+kyran@example.com'], undefined, 'adresse d’essai de l’équipe exclue');
+  assert.equal(parMail['ami@example.com'].prenom, 'Tom');
+  assert.equal(new Set(envoi.destinataires.map(d => d.email)).size, envoi.total, 'une ligne par adresse');
+  assert.match(parMail['ami@example.com'].desinscription, /\/inscription\/desinscription\?t=[A-Za-z0-9_-]+$/);
 });

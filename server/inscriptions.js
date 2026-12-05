@@ -150,13 +150,14 @@ export function createInscriptionStore({ file = null, secret = '' } = {}) {
       }
       if (existing) {
         existing.consentement = CONSENT_TEXT;
+        existing.accord = true;
         existing.date = date;
         existing.utm = utm;
         save();
         return 'updated';
       }
       if (entries.length >= MAX_ENTRIES) throw Object.assign(new Error('Fichier des inscriptions plein'), { status: 507 });
-      entries.push({ email, source, consentement: CONSENT_TEXT, date, utm });
+      entries.push({ email, source, accord: true, consentement: CONSENT_TEXT, date, utm });
       save();
       return 'created';
     },

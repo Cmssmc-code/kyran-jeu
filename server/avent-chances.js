@@ -200,12 +200,12 @@ export function createAventStore({ file = null } = {}) {
   }
 
   return {
-    /** Inscrit l'adresse (une seule fois). `equipe` : marque d'essai de l'équipe. Renvoie 'created' ou 'deja'. */
+    /** Inscrit l'adresse (une seule fois). `equipe` : marque d'essai de l'équipe, à l'inscription seulement. Renvoie 'created' ou 'deja'. */
     participer(email, now = Date.now(), { equipe = false } = {}) {
-      if (has(email)) {
-        if (equipe && participants[email].source !== 'equipe') { participants[email].source = 'equipe'; save(); }
-        return 'deja';
-      }
+      // Une adresse déjà inscrite garde sa source : sinon n'importe qui connaissant l'adresse d'un joueur
+      // pourrait la marquer « équipe » par la route publique et l'écarter du tirage. Marque d'une adresse
+      // existante : POST /api/avent/marquer (admin) seulement.
+      if (has(email)) return 'deja';
       if (Object.keys(participants).length >= MAX_PARTICIPANTS) {
         throw Object.assign(new Error('Fichier des participants plein'), { status: 507 });
       }

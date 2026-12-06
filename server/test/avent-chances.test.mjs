@@ -140,8 +140,11 @@ test('fichier : case du jour seulement, 2 essais, stories vérifiées, anciens p
   assert.equal(eq.marquer('autre@example.fr', 'x'), false);
   ex = eq.exporter();
   assert.deepEqual([ex.inscrits, ex.equipe, ex.hors_equipe.participants], [5, 4, 1]);
+  // Une inscription publique « équipe » sur une adresse déjà inscrite ne change rien : sinon n'importe qui
+  // connaissant l'adresse d'un joueur pourrait l'écarter du tirage. Seul marquer() (admin) la change.
   assert.equal(eq.participer('joueur@example.fr', now, { equipe: true }), 'deja');
-  assert.equal(eq.exporter().hors_equipe.inscrits, 0);
+  assert.equal(eq.list().find(l => l.email === 'joueur@example.fr').source, 'public');
+  assert.equal(eq.exporter().hors_equipe.inscrits, 1);
   // Ancienne inscription sans champ source : déduite de l'adresse.
   const sans = path.join(tmp, 'sans-source.json');
   fs.writeFileSync(sans, JSON.stringify({ participants: {

@@ -313,7 +313,13 @@ function init(root) {
   const bilan = h('p', { class: 'av-bilan' });
   const grille = h('ul', { class: 'av-grille', 'aria-label': 'Les 24 cases du calendrier' });
   const panneau = h('section', { class: 'av-defi', id: 'avent-defi', 'aria-live': 'polite' });
-  const concours = creerConcours();
+  // Inscrit sans chance : le bouton du concours ouvre la case du jour (06/12/2026 : 43 inscrits sur 117 sans case réussie).
+  const concours = creerConcours(() => {
+    const d = dateParis();
+    if (!caseJouable(d.jour, d)) return false;
+    choisir(d.jour, true, !lireResultats()[d.jour]);
+    return true;
+  });
   concours.suivre(actif);
   root.textContent = '';
   root.append(statut, concours.el, h('div', { class: 'av-calendrier' }, [grille, bilan]), panneau);
@@ -666,7 +672,7 @@ function inscrireNouvelles(email, siteWeb) {
   } catch (e) { /* fetch indisponible */ }
 }
 
-function creerConcours() {
+function creerConcours(jouerDuJour = () => false) {
   const el = h('section', { class: 'av-concours', 'aria-labelledby': 'av-concours-titre' });
   let mail = '';
   try { mail = localStorage.getItem(CLE_MAIL) || ''; } catch (e) { /* stockage indisponible */ }
@@ -710,7 +716,12 @@ function creerConcours() {
   const pseudoOk = h('button', { type: 'submit', class: 'av-pseudo-ok', text: 'OK' });
   const pseudoForm = h('form', { class: 'av-pseudo', novalidate: 'novalidate', hidden: true }, [
     h('span', { class: 'av-pseudo-arobase', 'aria-hidden': 'true', text: '@' }), pseudoChamp, pseudoOk]);
-  const inscrit = h('div', { class: 'av-concours-inscrit' }, [compteur,
+  // 0 chance : dire tout de suite qu'il faut réussir une case, avec un bouton vers celle du jour.
+  const jouer = h('button', { type: 'button', class: 'btn btn-primary av-zero-jouer', text: 'Jouer la case du jour' });
+  const zero = h('div', { class: 'av-zero', hidden: true }, [
+    h('p', { class: 'av-zero-texte', text: 'Pas encore de chance : réussis la case du jour pour entrer au tirage.' }), jouer]);
+  jouer.addEventListener('click', () => { if (!jouerDuJour()) jouer.hidden = true; });
+  const inscrit = h('div', { class: 'av-concours-inscrit' }, [compteur, zero,
     h('div', { class: 'av-concours-partage' }, [storyTitre, boutons, pseudoForm, fait]),
     h('a', { class: 'av-concours-lien', href: '/concours-noel.html', text: 'Règlement' })]);
 
@@ -726,6 +737,8 @@ function creerConcours() {
     nombre.textContent = chances === null ? '…' : String(chances);
     unite.textContent = chances === 1 ? ' chance' : ' chances';
     verif.textContent = enVerif ? ' + ' + enVerif + ' en vérification' : '';
+    const dj = dateParis();
+    zero.hidden = !(mail && chances === 0 && !enVerif && caseJouable(dj.jour, dj));
     const deja = storyDuJour();
     fait.hidden = !deja;
     boutons.hidden = storyTitre.hidden = deja;
@@ -761,7 +774,7 @@ function creerConcours() {
     envoyer.disabled = true;
     try {
       await participer(adresse, true);
-      info.textContent = 'C’est parti ! Chaque case réussie compte.';
+      info.textContent = chances === 0 ? 'C’est noté ! Il te reste à réussir une case.' : 'C’est parti ! Chaque case réussie compte.';
       if (nouvelles.checked && !estEquipe) inscrireNouvelles(adresse, piege.value);
     } catch (e) {
       info.textContent = e.message;

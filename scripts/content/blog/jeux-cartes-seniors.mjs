@@ -120,7 +120,7 @@ export default {
   ],
   verdict: {
     heading: `Notre avis tranché`,
-    html: `<p>Pour une première après-midi à plusieurs générations, <strong>Uno</strong> si la famille le connaît déjà, <strong>Skyjo</strong> si l’on veut un jeu à score avec des manches courtes. À deux, <strong>Schotten Totten</strong> offre un duel posé ; à trois ou plus, <strong>No Thanks!</strong> ne pose qu’une question par tour. <strong>6 qui prend!</strong> convient aux grandes réunions, à condition d’accepter 45 minutes de concentration. <strong>KYRAN</strong>, notre jeu, reprend le geste du pli et y ajoute les paris. Choisissez d’abord selon le nombre de joueurs de la table.</p>`
+    html: `<p>Pour une première après-midi à plusieurs générations, <strong>Uno</strong> si la famille le connaît déjà, <strong>Skyjo</strong> si l’on veut un jeu à score avec des manches courtes. À deux, <strong>Schotten Totten</strong> offre un duel posé ; à trois ou plus, <strong>No Thanks!</strong> ne pose qu’une question par tour. <strong><a class="text-link" href="/blog/jeux-comme-6-qui-prend.html">6 qui prend!</a></strong> convient aux grandes réunions, à condition d’accepter 45 minutes de concentration. <strong>KYRAN</strong>, notre jeu, reprend le geste du pli et y ajoute les paris. Choisissez d’abord selon le nombre de joueurs de la table.</p>`
   },
   conclusion: `<p>Posez le jeu sur la table avant l’arrivée des invités plutôt que de le proposer en cours d’après-midi, et jouez une première manche à découvert pour que chacun comprenne le principe. Gardez une feuille et un crayon pour les points, et convenez avant de commencer des règles maison. Jouer à son rythme, avec des pauses entre deux manches, compte plus que le choix du jeu.</p>`,
   faq: [

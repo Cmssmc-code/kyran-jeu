@@ -550,6 +550,10 @@ details.av-regles p { margin: 0; }
 .av-story--tiktok .av-story-logo::after { display: none; }
 .av-story-fait { margin: 0.2rem 0 0; font-weight: 700; color: #8FD6A6; }
 .av-concours-lien { display: inline-block; margin-top: 0.75rem; font-size: 0.85rem; }
+.av-zero { margin: 0 0 0.9rem; padding: 0.8rem 1rem; border-radius: 12px; background: rgba(232, 178, 40, 0.12); text-align: center; }
+.av-zero[hidden] { display: none; }
+.av-zero-texte { margin: 0 0 0.6rem; font-weight: 600; }
+.av-zero-jouer { width: 100%; max-width: 20rem; }
 .av-concours-info { margin: 0.6rem 0 0; font-size: 0.92rem; color: rgba(255, 255, 255, 0.85); }
 .av-concours-info:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .av-story { transition: none; } .av-story:hover { transform: none; } }

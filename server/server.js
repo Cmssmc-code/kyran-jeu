@@ -403,7 +403,7 @@ async function handleChargeRefunded(charge) {
   }
 }
 
-const VERSION = '1.17.0';
+const VERSION = '1.17.1';
 const MAX_BODY_BYTES = 1048576;
 
 function applyCors(req, res, pathname) {

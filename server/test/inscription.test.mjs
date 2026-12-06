@@ -209,7 +209,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 
 test('serveur : /health indique Brevo branché', async () => {
   const health = await (await fetch(BASE + '/health')).json();
-  assert.equal(health.version, '1.17.0');
+  assert.equal(health.version, '1.17.1');
   assert.equal(health.brevo, true);
 });
 

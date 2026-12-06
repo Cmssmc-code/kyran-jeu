@@ -118,7 +118,7 @@ export default {
       pick: `Pour trois à six joueurs qui veulent un jeu qu’on maîtrise avec le temps`,
       paragraphs: [
         `KYRAN s’adresse à un groupe qui aime prévoir. À chaque manche, chaque joueur annonce le nombre exact de plis qu’il compte remporter, et la somme des paris ne peut jamais être égale au nombre de plis : au moins un joueur se trompera donc à chaque manche, et perdra autant de cartes Vie que l’écart entre son pari et ses plis. Les manches vont de 7 cartes à 2, puis une manche Mystique à une carte posée sur le front, qu’on ne voit pas mais que tous les autres voient.`,
-        `Le jeu se joue de trois à six, pour une demi-heure environ, dès huit ans, et <strong>ne se joue pas à deux</strong>. La partie s’arrête dès qu’un joueur a perdu toutes ses vies, et c’est le joueur qui a conservé le plus de cartes Vie qui l’emporte. Apprenez les paris avant de réunir la bande avec l’<a class="text-link" href="/minijeu.html">initiation gratuite</a> ou lisez les <a class="text-link" href="/regle.html">règles de KYRAN</a>. La boîte coûte 9,99 € sur <a class="text-link" href="/commander.html">la boutique du jeu</a>.`
+        `Le jeu se joue de trois à six, pour une demi-heure environ, dès huit ans, et <strong>ne se joue pas à deux</strong>. La partie s’arrête dès qu’un joueur a perdu toutes ses vies, et c’est le joueur qui a conservé le plus de cartes Vie qui l’emporte. Apprenez les paris avant de réunir la bande avec l’<a class="text-link" href="/minijeu.html">initiation gratuite</a> ou lisez les <a class="text-link" href="/regle.html">règles de KYRAN</a>. Le jeu KYRAN coûte 9,99 € sur <a class="text-link" href="/commander.html">la boutique du jeu</a>.`
       ]
     }
   ],

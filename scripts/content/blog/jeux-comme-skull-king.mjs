@@ -81,7 +81,7 @@ export default {
       pick: 'Pour trois à six joueurs qui veulent une partie de 30 minutes',
       paragraphs: [
         `KYRAN reprend le pari exact de Skull King avec une contrainte de plus : la somme des paris ne peut jamais égaler le nombre de plis, donc au moins un joueur se trompe à chaque manche. Pas de points à additionner : chaque pli d’écart coûte une carte Vie, et la partie se termine dès qu’un joueur n’en a plus. Les manches descendent de 7 à 2 cartes.`,
-        `À la place du cycle pirates, sirènes et Skull King, quatre pouvoirs (huit cartes, quatre seulement à trois ou quatre joueurs) agissent sur les adversaires (forcer une carte au hasard, regarder la plus forte carte d’un joueur), et la manche Mystique se joue avec une carte posée sur le front. Limites : trois joueurs minimum, six au maximum, pas de version à deux. Les <a class="text-link" href="/regle.html">règles de KYRAN</a> tiennent en sept cartes, et la boîte coûte 9,99 € sur la <a class="text-link" href="/commander.html">boutique</a>.`
+        `À la place du cycle pirates, sirènes et Skull King, quatre pouvoirs (huit cartes, quatre seulement à trois ou quatre joueurs) agissent sur les adversaires (forcer une carte au hasard, regarder la plus forte carte d’un joueur), et la manche Mystique se joue avec une carte posée sur le front. Limites : trois joueurs minimum, six au maximum, pas de version à deux. Les <a class="text-link" href="/regle.html">règles de KYRAN</a> tiennent en sept cartes, et le jeu KYRAN coûte 9,99 € sur la <a class="text-link" href="/commander.html">boutique</a>.`
       ]
     },
     {

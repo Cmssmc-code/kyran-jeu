@@ -10,6 +10,19 @@ Journal des titres (règle des 28 jours) : [`../docs/SUIVI-BLOG-SEO.md`](../docs
 
 ## Entrées
 
+### 2026-12-07 : run quotidien n° 44 (lundi)
+
+**Verdict : En progrès.**
+
+- **Contexte** : worktree `wt-seo-2026-12-07` créé depuis `kyran-site` (`wt-routine-seo` n'a pas de dépôt). Build par `build-commit.yml` (premier essai en échec : guillemets non échappés dans une chaîne de `prix-jeux-de-cartes-releve.mjs`, corrigé). Le `reste-a-faire.json` (venv introuvable) demandait de refaire le passage complet : fait. Serveur MCP `gsc` absent : relevés par `C:/Users/coren/.claude-trio/tmp-gsc/q.py`.
+- **Google** (28 j au 06/12, `dataState: all`) : 280 clics ; au 05/12, 283 clics, 11 524 impressions, CTR 2,46 %, position 8,9 (262 clics en données définitives). Pour t108 (300 au 31/12) : reste 20.
+- **Indexation** : 81 URL au sitemap, 15 pages envoyées à Bing et par IndexNow, 35 inspectées Google, 0 hors index, 0 demande Google à faire.
+- **Audit du lundi** (Opus) : [`seo/audit-hebdo-2026-12-07.md`](seo/audit-hebdo-2026-12-07.md). Google 283 clics contre 199, Bing 36 contre 24 ; les guides « jeux comme X » portent la hausse ; liens entrants faibles sur 6 qui prend, ados, Codenames, Exploding Kittens.
+- **Actions livrées** : 7 liens internes dans les sources du blog : vers `jeux-comme-6-qui-prend` (depuis `jeux-soiree-amis`, `jeux-cartes-reveillon`, `jeux-cartes-seniors`, `jeux-cartes-ados`), `jeux-cartes-ados` (depuis `cadeau-noel` et `meilleurs-jeux-de-cartes-2026`), `jeux-comme-codenames` (depuis `jeux-cartes-reveillon`), `jeux-comme-exploding-kittens` (depuis `prix-jeux-de-cartes-releve`). Mesure à J+14 (21/12) et J+28 (04/01) : clics et position de ces pages.
+- **Non fait** : retitrage de `jeux-cartes-adultes` (66 caractères) : la liste de contrôle du PDG (section 6) exige son accord ; à décider. Description de `tarot-africain` : verrouillée jusqu'au 08/12. Aucun titre ni description touché.
+- **Vers le blog** : `sujets-kyran.md` réécrit (579 requêtes lues, 25 en position 8 à 20 avec 5 impressions ou plus ; aucun nouvel article justifié).
+- **À décider (Corentin / PDG)** : accord pour retitrer `jeux-cartes-adultes` (proposition 58 caractères) ; toujours le désaccord `radar.md` / `pros.html` sur la grille pros ; prix non touchés.
+
 ### 2026-12-06 : run quotidien n° 43 (dimanche)
 
 **Verdict : En progrès.**

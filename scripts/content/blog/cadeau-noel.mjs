@@ -27,7 +27,7 @@ export default {
       },
       {
         heading: `Pour un ado ou un amateur de cartes`,
-        html: `<p>L’adolescent veut un jeu qu’il sortira devant ses amis ; l’amateur, un jeu qui respecte ses habitudes de belote ou de tarot. Codenames répond au premier par les mots et les équipes, KYRAN au second par les plis et le pari. Ni l’un ni l’autre ne convient à un tête-à-tête : la partie standard de Codenames demande quatre joueurs, et KYRAN ne se joue jamais à deux.</p>`,
+        html: `<p>L’adolescent (voir nos <a class="text-link" href="/blog/jeux-cartes-ados.html">jeux de cartes pour ados</a>) veut un jeu qu’il sortira devant ses amis ; l’amateur, un jeu qui respecte ses habitudes de belote ou de tarot. Codenames répond au premier par les mots et les équipes, KYRAN au second par les plis et le pari. Ni l’un ni l’autre ne convient à un tête-à-tête : la partie standard de Codenames demande quatre joueurs, et KYRAN ne se joue jamais à deux.</p>`,
         ids: [`codenames`, `kyran`]
       }
     ]

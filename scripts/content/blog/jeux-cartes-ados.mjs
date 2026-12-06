@@ -23,7 +23,7 @@ export default {
 <h3>Le regard des autres</h3>
 <p>Un ado ne supporte pas d’être traité en enfant, et l’étiquette d’âge d’une boîte pèse parfois plus que le jeu. Un jeu de bluff comme Skull ou Saboteur offre un terrain adulte : on y mène les autres en bateau, on s’accuse, on rit de s’être fait avoir. Les jeux de cartes à scores comme Skyjo ou les jeux de plis comme KYRAN attirent, eux, ceux qui aiment calculer ce que feront les autres. Le bon choix dépend donc du groupe : plutôt bavard, plutôt agité, ou plutôt calculateur.</p>
 <h3>Le nombre de joueurs</h3>
-<p>Une bande d’amis dépasse vite les quatre joueurs. Saboteur (3 à 10), Jungle Speed (2 à 10) et 6 qui prend! (2 à 10) absorbent une grande tablée sans changer de jeu ; Skull, plafonné à six, et KYRAN, qui ne se joue pas à deux, conviennent à un groupe plus resserré. Choisissez le jeu en fonction de ceux qui viendront, pas de ceux que vous espérez.</p>
+<p>Une bande d’amis dépasse vite les quatre joueurs. Saboteur (3 à 10), Jungle Speed (2 à 10) et <a class="text-link" href="/blog/jeux-comme-6-qui-prend.html">6 qui prend!</a> (2 à 10) absorbent une grande tablée sans changer de jeu ; Skull, plafonné à six, et KYRAN, qui ne se joue pas à deux, conviennent à un groupe plus resserré. Choisissez le jeu en fonction de ceux qui viendront, pas de ceux que vous espérez.</p>
 <h3>Ce que dit l’étiquette d’âge</h3>
 <p>Les âges publiés pour un même jeu diffèrent selon l’édition et le revendeur : Skull est donné dès 13 ans chez un vendeur américain, dès 10 ans ailleurs ; 6 qui prend! dès 8 ans sur la fiche d’Auchan, dès 10 ans sur celle de l’édition des trente ans (Play-in). Ces écarts rappellent qu’il s’agit d’un minimum de compréhension, jamais d’une promesse d’intérêt pour un adolescent.</p>`
   },

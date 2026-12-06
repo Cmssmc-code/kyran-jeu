@@ -221,7 +221,7 @@ export default {
     },
     {
       q: 'Quel jeu entre amis quand on est plus de huit ?',
-      a: 'Au-delà de huit, préférez les jeux simultanés ou par équipes : Codenames en grandes équipes, Jungle Speed, 6 qui prend ! ou Saboteur jusqu’à dix. KYRAN s’arrête à six joueurs. La page <a class="text-link" href="/blog/jeux-grands-groupes.html">jeux pour grands groupes</a> donne le plafond de chaque titre.'
+      a: 'Au-delà de huit, préférez les jeux simultanés ou par équipes : Codenames en grandes équipes, Jungle Speed, <a class="text-link" href="/blog/jeux-comme-6-qui-prend.html">6 qui prend !</a> ou Saboteur jusqu’à dix. KYRAN s’arrête à six joueurs. La page <a class="text-link" href="/blog/jeux-grands-groupes.html">jeux pour grands groupes</a> donne le plafond de chaque titre.'
     },
     {
       q: 'Quel est le meilleur jeu d’ambiance pour une soirée entre adultes ?',

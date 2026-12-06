@@ -6,6 +6,23 @@ Historique de l'ancienne routine santé (jusqu'au 2026-10-21) : [`suivi-sante.md
 
 ---
 
+## 2026-12-06 — passage planifié (04:07 UTC)
+
+État : 🟢 site et paiement · 🟢 serveur et incidents · 🟢 workflows, code et veille. Rapport e-mail non envoyé : pas
+de gros problème. Rapport complet : [`docs/rapports/surveillance/2026-12-06.md`](../docs/rapports/surveillance/2026-12-06.md).
+
+| Domaine | État | Constat (preuve) |
+|---|---|---|
+| Concours de l'Avent | réparé | route publique pouvait marquer « équipe » (hors tirage) un joueur déjà inscrit → bloqué, v1.17.1 (PR #440) |
+| Trafic | OK | 1 128 requêtes en 25 h (vrais joueurs du concours), 0 × 5xx |
+| Ventes | 1 | 05/12 15:48 UTC, livraison |
+| Achat | OK | Stripe : 9,99 € + 2,99 € = 12,98 € |
+| Site | OK | 76 URL × 1280/390 px sans erreur ; 553 liens |
+| Incidents | 0 | aucun en attente |
+| Versions | à jour | `compatibility_date` 2026-12-06 ; 1.17.0 montée par le propriétaire |
+
+Point à vérifier par le propriétaire avant le 14/12 : aucun joueur marqué `equipe` à tort dans l'export.
+
 ## 2026-12-05 — passage planifié (04:07 UTC)
 
 État : 🟢 site et paiement · 🟢 serveur et incidents · 🟢 workflows, code et veille. Pas de passage les 03 et 04/12

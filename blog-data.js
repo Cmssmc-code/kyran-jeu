@@ -3,6 +3,22 @@ const BLOG_CATEGORIES = ["Tous","Apéro","Famille","Cadeaux","Alternatives","Car
 
 const BLOG_ITEMS = [
   {
+    "slug": "cadeau-noel-derniere-minute",
+    "title": "Cadeau de Noël de dernière minute : 6 jeux de cartes, et quoi faire après le 16 décembre",
+    "category": "Cadeaux",
+    "date": "2026-12-08",
+    "readMinutes": 7,
+    "excerpt": "Il reste quelques jours avant Noël ? Six jeux de cartes à règle courte, les dates de livraison à respecter et le bon cadeau à imprimer après le 16 décembre.",
+    "image": "/blog/images/cadeau-noel-derniere-minute.jpg",
+    "webp": "/blog/images/cadeau-noel-derniere-minute.webp",
+    "gameCount": 6,
+    "related": [
+      "cadeau-noel",
+      "idees-cadeaux-jeu-de-cartes",
+      "cadeau-moins-de-10-euros"
+    ]
+  },
+  {
     "slug": "jeux-cartes-6-7-ans",
     "title": "Jeux de cartes pour enfants de 6 et 7 ans : 6 idées de cadeau pour Noël",
     "category": "Cadeaux",
@@ -16,22 +32,6 @@ const BLOG_ITEMS = [
       "jeux-cartes-enfants-8-ans",
       "jeux-famille",
       "cadeau-noel"
-    ]
-  },
-  {
-    "slug": "cadeau-noel-derniere-minute",
-    "title": "Cadeau de Noël de dernière minute : 6 jeux de cartes, et quoi faire après le 16 décembre",
-    "category": "Cadeaux",
-    "date": "2026-12-07",
-    "readMinutes": 7,
-    "excerpt": "Il reste quelques jours avant Noël ? Six jeux de cartes à règle courte, les dates de livraison à respecter et le bon cadeau à imprimer après le 16 décembre.",
-    "image": "/blog/images/cadeau-noel-derniere-minute.jpg",
-    "webp": "/blog/images/cadeau-noel-derniere-minute.webp",
-    "gameCount": 6,
-    "related": [
-      "cadeau-noel",
-      "idees-cadeaux-jeu-de-cartes",
-      "cadeau-moins-de-10-euros"
     ]
   },
   {

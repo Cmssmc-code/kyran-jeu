@@ -49,7 +49,14 @@ for (const width of [1280, 390]) {
     page.on('requestfailed', r => {
       if (r.url().includes('kyran-jeu.fr') && r.failure()?.errorText !== 'net::ERR_ABORTED') errs.push('failed: ' + r.url() + ' ' + r.failure()?.errorText);
     });
-    page.on('response', r => { if (r.status() >= 400 && r.url().includes('kyran-jeu.fr')) errs.push(r.status() + ' ' + r.url()); });
+    // 07/12/2026 : 503 passagers de GitHub Pages sur des images (/dojo/img/perle-orange.webp : 200 sur 8 essais
+    // juste après). Un 5xx sur une ressource du site (hors page) est redemandé une fois avant d'être relevé.
+    const ressources5xx = new Set();
+    page.on('response', r => {
+      if (r.status() < 400 || !r.url().includes('kyran-jeu.fr')) return;
+      if (r.status() >= 500 && r.request().resourceType() !== 'document') ressources5xx.add(r.url());
+      else errs.push(r.status() + ' ' + r.url());
+    });
     let st = 0;
     try {
       // 07/12/2026 : /communaute.html à 390 px a dépassé 60 s sur `load` alors que la page répond en 0,6 s.
@@ -78,6 +85,11 @@ for (const width of [1280, 390]) {
       links: [...document.querySelectorAll('a[href]')].map(a => a.href).filter(h => /^https?:/.test(h)).map(h => h.split('#')[0]),
     })).catch(() => ({ overflow: 0, broken: [], links: [] }));
     info.links.forEach(l => links.add(l));
+    for (const r of ressources5xx) {
+      await page.waitForTimeout(3000);
+      const st2 = await ctx.request.get(r).then(x => x.status()).catch(() => 0);
+      if (st2 === 0 || st2 >= 400) errs.push(`${st2 || 'échec'} ${r} (après un nouvel essai)`);
+    }
     if (st >= 400 || errs.length || info.overflow > 1 || info.broken.length) problems.push({ width, u, st, errs, overflow: info.overflow, broken: info.broken });
     await page.close();
   }

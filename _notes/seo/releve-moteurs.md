@@ -89,3 +89,14 @@ Méthode, pour chaque moteur :
 - Top 3 larges Brave : « jeux de cartes 2027 » 1er (blog marché 2026-2027) ; les 29 autres hors top 3 (« idée cadeau jeu de cartes » 14, « jeu de cartes voyage » 15, « jeux de cartes 2026 » 20).
 - Cibles 31/12 : n°1 « kyran jeu » et « kyran jeu de cartes » sur Brave et DuckDuckGo ; « kyran jeu de pli » 1er sur Brave (DuckDuckGo bloqué). Kyran top 3 Google : non mesuré. Tarot africain Google : non mesuré.
 - IA : KYRAN non cité par Google IA (un lien sans titre vers `meilleurs-jeux-de-cartes-2026` figure dans les sources), Copilot non lu (page vide), Brave IA non cité, ChatGPT non cité (sans compte, sans source).
+
+## Relevé du 07/12
+
+- DuckDuckGo : 40 requêtes « bloqué ». Chaque page renvoyée est le défi anti-bot (« bots use DuckDuckGo too »), relance après 1 minute comprise. Aucune position ni absence déduite.
+- Google (Search Console) : outil absent de la session, rien mesuré (aucune ligne gsc-28j).
+- Brave (profil concours, 40 sur 40 lues) : marque kyran 2, kyran jeu 1, kyran jeu de cartes 1, kyran jeu de pli 1, kyran maître des mystiques 2 ; tarot africain 4, règle 1, en ligne 6.
+- Cibles 31/12 : n°1 « kyran jeu », « kyran jeu de cartes », « kyran jeu de pli » sur Brave ; « kyran » 2e sur Brave (1re page). Google et DuckDuckGo non mesurés.
+- Top 3 larges sur Brave : 3 sur 30 (« meilleur jeu de cartes 2026 » 3e, « jeux de cartes 2027 » 2e, « jeu de cartes rapide » 3e). « jeu de cartes noël 2026 » 11e.
+- IA, sans compte : KYRAN cité par aucune. Google IA : Flip 7, The Crew, Skyjo ; sources Ludum, Monsieur Dé. Copilot : Skyjo, Trio, Sea Salt & Paper ; source cardsflow.fr. Brave IA : Flip 7, Skyjo, Ipso ; sources boutiques en ligne.
+- ChatGPT, sans compte : Flip 7, Skyjo, Trio ; KYRAN n'apparaît que comme libellé de source (« KYRAN +3 »), pas dans la sélection.
+- ChatGPT Business Hub : non lu (session du profil corentin expirée, aucun mot de passe connu de Trio).

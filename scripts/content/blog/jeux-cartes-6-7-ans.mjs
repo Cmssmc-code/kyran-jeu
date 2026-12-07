@@ -5,7 +5,7 @@ export default {
   metaTitle: `Jeux de cartes dès 6 et 7 ans : 6 idées de cadeau`,
   description: `Six jeux de cartes à mettre sous le sapin d’un enfant de 6 ou 7 ans : âge de la boîte, joueurs, durée, prix indicatif et ce que la règle demande de savoir lire.`,
   category: `Cadeaux`,
-  date: `2026-12-09`,
+  date: `2026-12-07`,
   heroTitle: `Jeux de cartes <span class="accent">dès 6 et 7 ans</span> : six cadeaux pour Noël`,
   heroSubtitle: `Âge de la boîte, nombre de joueurs, durée et ce que la règle exige d’un enfant qui lit encore lentement.`,
   heroImage: "/blog/images/jeux-cartes-6-7-ans.jpg",

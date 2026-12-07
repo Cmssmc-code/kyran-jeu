@@ -5,12 +5,12 @@ export default {
   metaTitle: `Cadeau de Noël de dernière minute : jeux de cartes`,
   description: `Il reste quelques jours avant Noël ? Six jeux de cartes à règle courte, les dates de livraison à respecter et le bon cadeau à imprimer après le 16 décembre.`,
   category: `Cadeaux`,
-  date: `2026-12-12`,
+  date: `2026-12-07`,
   heroTitle: `Cadeau de Noël de dernière minute : <span class="accent">six jeux de cartes</span> et un plan B`,
   heroSubtitle: `Les dates à retenir, six jeux à règle courte et le bon cadeau à imprimer quand le colis n’arrive plus à temps.`,
   heroImage: "/blog/images/cadeau-noel-derniere-minute.jpg",
   heroCaption: "Illustration générée par IA pour KYRAN, sans visuel officiel : une personne pressée emballe un petit paquet à la table de la cuisine, entre des rouleaux de papier cadeau et des ciseaux, avec une horloge au mur et un sapin décoré en arrière-plan.",
-  intro: `<p>Quand on cherche un cadeau le dernier week-end avant Noël, deux contraintes comptent plus que le goût : le délai et la règle. Un colis commandé trop tard n’arrivera pas, et un jeu dont la règle prend vingt minutes à expliquer restera dans sa boîte le soir du réveillon. Cette page part donc du calendrier. Elle donne d’abord les dates qui comptent pour une commande en ligne, puis six jeux de cartes dont la règle tient en une phrase, et enfin le plan B pour qui a dépassé la limite : <a class="text-link" href="/bon-cadeau.html">le bon cadeau à imprimer</a>, à glisser sous le sapin.</p>`,
+  intro: `<p>Quand on cherche un cadeau à quelques jours de Noël, deux contraintes comptent plus que le goût : le délai et la règle. Un colis commandé trop tard n’arrivera pas, et un jeu dont la règle prend vingt minutes à expliquer restera dans sa boîte le soir du réveillon. Cette page part donc du calendrier. Elle donne d’abord les dates qui comptent pour une commande en ligne, puis six jeux de cartes dont la règle tient en une phrase, et enfin le plan B pour qui a dépassé la limite : <a class="text-link" href="/bon-cadeau.html">le bon cadeau à imprimer</a>, à glisser sous le sapin.</p>`,
   layout: {
     shopLinks: true,
     numbered: false,
@@ -42,7 +42,7 @@ export default {
     heading: `Le calendrier d’une commande avant Noël`,
     html: `<p>Pour un cadeau commandé en ligne, la date compte avant le titre. Les dates ci-dessous sont celles de la boutique KYRAN ; chez un autre vendeur, elles changent, et c’est à vérifier sur sa page.</p>
 <h3>Jusqu’au 16 décembre : le colis</h3>
-<p>Sur la boutique du jeu, le colis part sous 24 à 48 heures ouvrées après le paiement, puis arrive en 2 à 4 jours ouvrés en France, en envoi suivi. Une commande passée le 16 décembre arrive donc en principe avant le 24, sans marge pour un imprévu de transport. Le site précise lui-même qu’au-delà du 16 décembre, la livraison par colis avant Noël n’est plus garantie. Plus vous commandez tôt, plus le risque diminue.</p>
+<p>Sur la boutique du jeu, le colis part sous 24 à 48 heures ouvrées après le paiement, puis arrive en 2 à 4 jours ouvrés en France, en envoi suivi. Une commande passée le 16 décembre peut arriver juste à temps, sans marge pour un imprévu de transport. Le site précise lui-même qu’au-delà du 16 décembre, la livraison par colis avant Noël n’est plus garantie. Plus vous commandez tôt, plus le risque diminue.</p>
 <h3>Après le 16 décembre : le bon cadeau</h3>
 <p>Le jeu ne sera plus sous le sapin, mais le cadeau peut l’être. La boutique propose un bon cadeau : on commande le jeu comme d’habitude, on remplit un bon (pour qui, de la part de qui, un petit mot), on l’imprime ou on l’enregistre en PDF, et on le glisse sous le sapin. Le jeu part ensuite par colis suivi, au plus tard le 28 décembre, à l’adresse donnée au paiement : la vôtre, ou celle de la personne.</p>
 <h3>En magasin : à vérifier avant de se déplacer</h3>
@@ -128,7 +128,7 @@ export default {
     },
     {
       q: `Le bon cadeau coûte-t-il plus cher que le jeu ?`,
-      a: `Non : on paie le jeu à son prix habituel de 9,99 €, plus le port selon le nombre de jeux, à partir de 2,99 €. Le bon se génère et s’imprime gratuitement depuis la page dédiée.`
+      a: `Non : on paie le jeu à son prix habituel de 9,99 €, plus le port selon le nombre de jeux, à partir de 2,99 €. Le bon est à imprimer vous-même depuis la page dédiée.`
     },
     {
       q: `Quel jeu offrir sans connaître les goûts de la personne ?`,

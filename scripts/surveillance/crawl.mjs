@@ -31,8 +31,9 @@ const CONSOLE_TIERS = /directive 'upgrade-insecure-requests' is ignored when del
 // 04/12/2026 : les encarts Instagram de /communaute.html posent un écouteur `unload`, que Chrome refuse
 // (« Permissions policy violation: unload is not allowed in this document. »). Le site n'utilise jamais `unload` :
 // le message n'est ignoré que s'il vient d'un cadre instagram.com.
-const UNLOAD_TIERS = /Permissions policy violation: unload is not allowed/;
-const CADRE_TIERS = /^https:\/\/([a-z0-9-]+\.)*(instagram\.com|cdninstagram\.com)\//;
+// 07/12/2026 : le lecteur YouTube de /video-regles.html demande `compute-pressure`, refusé de la même façon.
+const UNLOAD_TIERS = /Permissions policy violation: (unload|compute-pressure) is not allowed/;
+const CADRE_TIERS = /^https:\/\/([a-z0-9-]+\.)*(instagram\.com|cdninstagram\.com|youtube\.com|youtube-nocookie\.com)\//;
 const bruitTiers = m => CONSOLE_TIERS.test(m.text())
   || (UNLOAD_TIERS.test(m.text()) && CADRE_TIERS.test(m.location()?.url || ''));
 
@@ -55,6 +56,13 @@ for (const width of [1280, 390]) {
       // Les encarts Instagram (iframes tierces) retardent l'événement `load` : on attend le HTML du site,
       // puis `load` 30 s au plus sans en faire un défaut. Les requêtes du site en échec restent relevées.
       st = (await page.goto(u, { waitUntil: 'domcontentloaded', timeout: 60000 }))?.status() || 0;
+      if (st >= 500) {
+        // 07/12/2026 : un 503 passager de GitHub Pages sur une page qui répond 200 juste après.
+        // Un seul nouvel essai 5 s plus tard ; une panne réelle reste en défaut.
+        await page.waitForTimeout(5000);
+        errs.length = 0;
+        st = (await page.goto(u, { waitUntil: 'domcontentloaded', timeout: 60000 }))?.status() || 0;
+      }
       await page.waitForLoadState('load', { timeout: 30000 }).catch(() => {});
       await page.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; }));
       await page.evaluate(async () => {

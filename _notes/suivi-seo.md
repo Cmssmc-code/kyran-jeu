@@ -10,6 +10,18 @@ Journal des titres (règle des 28 jours) : [`../docs/SUIVI-BLOG-SEO.md`](../docs
 
 ## Entrées
 
+### 2026-12-08 : run quotidien n° 45 (mardi)
+
+**Verdict : Stable (PR en attente de sortie).**
+
+- **Contexte** : worktree `wt-seo-2026-12-08` créé depuis `kyran-site` ; `reste-a-faire.json` lu (ouvrier sans IA en erreur, consigne : passe normale) puis supprimé. Build par `build-commit.yml` (succès). Route `sortie` du hub : 404 « Route inconnue » (outil `monde.py sortie`), demande de sortie impossible ce soir.
+- **Google** (28 j, 10/11 au 07/12, données finales) : 271 clics, 10 870 impressions, CTR 2,49 %, position 9,0 ; au 08/12 provisoire : 267 clics. t108 (300 au 31/12) : reste 29 sur la mesure finale ; la valeur du 07/12 (280) était provisoire.
+- **Indexation** : 83 URL au sitemap, 11 pages envoyées à Bing et par IndexNow, 31 inspectées Google, 0 hors index, 0 demande Google à faire.
+- **Santé du site** : 83 pages sur 83 en 200, aucun canonical faux, JSON-LD valide, PageSpeed mobile 100, LCP p75 1,31 s. Seule anomalie : titre de `jeux-cartes-adultes` à 66 caractères (accord du PDG requis).
+- **Action** : PR #457 ouverte (brouillon, NON fusionnée) : description de `tarot-africain` recentrée sur « règle » (155 caractères, titre inchangé, réévaluation le 05/01/2027). Texte avant/après et preuves dans `C:/Users/coren/.claude-trio/tmp-gsc/sortie-pr457.md`. Sortie demandée, en attente (route 404) : à fusionner seulement après validation, sans changer le texte, puis `M sortie kyran --de specialiste-seo-et-geo fait s<N> --preuve <URL>`.
+- **Vers le blog** : `sujets-kyran.md` réécrit (566 requêtes lues, 28 en position 8 à 20 avec 5 impressions ou plus ; aucun nouvel article justifié).
+- **À décider** : accord PDG pour retitrer `jeux-cartes-adultes` (proposition 58 caractères) ; valider la sortie de la PR #457.
+
 ### 2026-12-07 : run quotidien n° 44 (lundi)
 
 **Verdict : En progrès.**

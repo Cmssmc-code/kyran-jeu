@@ -51,7 +51,11 @@ for (const width of [1280, 390]) {
     page.on('response', r => { if (r.status() >= 400 && r.url().includes('kyran-jeu.fr')) errs.push(r.status() + ' ' + r.url()); });
     let st = 0;
     try {
-      st = (await page.goto(u, { waitUntil: 'load', timeout: 60000 }))?.status() || 0;
+      // 07/12/2026 : /communaute.html à 390 px a dépassé 60 s sur `load` alors que la page répond en 0,6 s.
+      // Les encarts Instagram (iframes tierces) retardent l'événement `load` : on attend le HTML du site,
+      // puis `load` 30 s au plus sans en faire un défaut. Les requêtes du site en échec restent relevées.
+      st = (await page.goto(u, { waitUntil: 'domcontentloaded', timeout: 60000 }))?.status() || 0;
+      await page.waitForLoadState('load', { timeout: 30000 }).catch(() => {});
       await page.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; }));
       await page.evaluate(async () => {
         for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 120)); }

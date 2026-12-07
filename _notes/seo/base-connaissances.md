@@ -147,8 +147,8 @@ Robots d'IA : pas de mesure possible (GitHub Pages, pas de proxy Cloudflare).
 |---|---|
 | Ludovox, Ludochrono (31/01/2026) | vidéo 5 min, aucun lien vers le site |
 | Le Pirate Ludique (YouTube) | vidéo « Kyran maître des mystiques » |
-| BoardGameGeek 480678 | 0 note ; description corrigée ; site, catégories, « Trick-taking » et vidéos encore vides (API, 21/10 ; site et catégories toujours vides le 09/11) |
-| Wikidata Q141623753 | libellés fr et en, P31, P2093, P577, P1872, P1873, P856 (site), P407 ; 0 référence ; dans les `sameAs` de `#game` (accueil, 19/10) et de `#boardgame` (commander, 06/11) |
+| BoardGameGeek 480678 | site https://kyran-jeu.fr/, catégories Bluffing et Card Game, mécanismes Predictive Bid et Trick-taking (API geekdo et page Credits, 07/12 ; capture preuves/i65-bgg-480678-credits-2026-12-07.jpg) |
+| Wikidata Q141623753 | 13 déclarations (dont P2339 BGG, P14915 Tric Trac, P14579 Myludo, P136, P2899, P2047) ; références P854 https://kyran-jeu.fr/ + P813 sur P31, P2093, P577, P1872, P1873, P407, P136, P2899, P2047, P2339 (posées le 17/11 par Kyranjeu, relues le 07/12) ; à sourcer : P856, P14915, P14579 ; dans les `sameAs` de `#game` et `#boardgame` |
 | Amazon.fr | 4,7/5 sur 33 évaluations |
 | BoardGamesFlix | fiche avec auteur et illustratrice ; réglée par Corentin le 21/10, la routine n'y passe plus |
 | YouTube @Kyran-jeu | 1 vidéo, 101 vues |

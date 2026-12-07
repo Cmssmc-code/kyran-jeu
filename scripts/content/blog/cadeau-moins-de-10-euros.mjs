@@ -52,7 +52,7 @@ export default {
       id: `kyran`,
       subtitle: `le jeu de plis et de paris à 9,99 €`,
       type: `Plis et paris`,
-      pick: `Pour une famille ou des amis qui aiment la belote ou le tarot`,
+      pick: `Pour une famille ou des amis qui aiment les jeux de plis`,
       paragraphs: [
         `KYRAN est le jeu de ce site : nous le vendons 9,99 €. Le jeu KYRAN contient 45 cartes de jeu, soit 36 cartes Nombre, 8 cartes Pouvoir et une Mystique. Avant chaque manche, chacun annonce le nombre de plis qu’il pense remporter, et chaque pli d’écart avec ce pari coûte une Vie. On commence avec sept cartes en main, puis six, puis cinq, jusqu’à la dernière manche, jouée avec une seule carte tenue contre le front, visible de tous sauf de soi. Une partie dure environ 30 minutes, de 3 à 6 joueurs, dès 8 ans.`,
         `Comme nous ne sommes pas neutres, voici un avis extérieur. Sur le blog Vin d’jeu, Vincent lui a donné 7/10 le 18 novembre 2026 et écrit que « le matériel est de bonne qualité et les cartes sont agréables à jouer ». Il note aussi que le jeu ne renouvelle pas la mécanique du pari sur les plis, qu’il pratiquait étudiant sous le nom d’Ascenseur. <a href="https://www.vindjeu.eu/prd/2026/11/18/kyran-maitre-des-mystiques/">Sa chronique complète est en ligne</a>. Si la personne possède déjà un jeu de ce genre, tenez-en compte.`,
@@ -130,7 +130,7 @@ export default {
     },
     {
       q: `Quel jeu prendre pour un Père Noël secret à 10 euros ?`,
-      a: `Prenez un jeu dont le prix reste sous le plafond et dont la règle s’explique en une phrase. Dobble convient à presque tout le monde, mais beaucoup de foyers l’ont déjà. Monopoly Deal parle à tous par son nom. KYRAN convient à un collègue qui joue à la belote ou au tarot et reçoit au moins deux autres joueurs.`
+      a: `Prenez un jeu dont le prix reste sous le plafond et dont la règle s’explique en une phrase. Dobble convient à presque tout le monde, mais beaucoup de foyers l’ont déjà. Monopoly Deal parle à tous par son nom. KYRAN convient à un collègue qui aime les jeux de plis et reçoit au moins deux autres joueurs.`
     },
     {
       q: `Un jeu de cartes à moins de 10 euros est-il de moins bonne qualité ?`,

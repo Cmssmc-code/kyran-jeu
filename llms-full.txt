@@ -106,7 +106,7 @@
 - [Conditions générales de vente (CGV)](https://kyran-jeu.fr/cgv.html)
 - [Politique de confidentialité (RGPD)](https://kyran-jeu.fr/confidentialite.html)
 
-## Blog — 55 guides
+## Blog — 57 guides
 
 - [Index du blog](https://kyran-jeu.fr/blog/)
 - [Flux RSS](https://kyran-jeu.fr/blog/feed.xml)
@@ -133,6 +133,8 @@
 
 ## Blog : Cadeaux
 
+- [Jeux de cartes pour enfants de 6 et 7 ans : 6 idées de cadeau pour Noël](https://kyran-jeu.fr/blog/jeux-cartes-6-7-ans.html): 6 jeux comparés
+- [Cadeau de Noël de dernière minute : 6 jeux de cartes, et quoi faire après le 16 décembre](https://kyran-jeu.fr/blog/cadeau-noel-derniere-minute.html): 6 jeux comparés
 - [Idées cadeaux jeu de cartes : 7 jeux selon la personne à qui l’offrir](https://kyran-jeu.fr/blog/idees-cadeaux-jeu-de-cartes.html): 7 jeux comparés
 - [Idée cadeau à moins de 10 euros : 6 jeux de cartes qui tiennent le budget](https://kyran-jeu.fr/blog/cadeau-moins-de-10-euros.html): 6 jeux comparés
 - [Jeux de cartes à offrir à Noël : 7 idées selon le destinataire](https://kyran-jeu.fr/blog/cadeau-noel.html): 7 jeux comparés
@@ -237,7 +239,7 @@ Chaque joueur place une carte sur son front, visible des autres et cachée de lu
 - KYRAN est-il un jeu de hasard ? Non, surtout de stratégie : sur 10 000 parties simulées, un joueur de niveau maître gagne 7,6 fois plus souvent qu'un novice, et aucune place à table ne donne d'avantage notable : https://kyran-jeu.fr/simulation.html
 - Comment gagner à KYRAN ? Parier juste plutôt que gros (3 grosses cartes en main : 42 à 50 % de paris exacts, aucune : 71 à 74 %), garder petites cartes et Mystique pour la fin, prendre la tête tôt et ne jamais laisser filer deux Vies : https://kyran-jeu.fr/simulation.html
 
-## Résumé des 55 guides du blog
+## Résumé des 57 guides du blog
 
 ### Jeux de cartes pour Noël en famille : 7 jeux à sortir après le repas, avec prix datés
 
@@ -262,6 +264,18 @@ Chaque joueur place une carte sur son front, visible des autres et cachée de lu
 - URL : https://kyran-jeu.fr/blog/jeux-cartes-enfants-8-ans.html
 - Résumé : Sept jeux de cartes pour un enfant de 8 ans : âge de la fiche, joueurs, durée, prix relevés le 26 novembre 2026 et ce que chaque règle demande à un enfant.
 - Jeux comparés : Trio (3 à 6 joueurs, ~15 min, Mémoire et déduction) ; Flip 7 (3 et plus joueurs, 20 à 30 min, Pioche et risque) ; The Mind (2 à 4 joueurs, ~20 min, Coopératif en silence) ; Hanabi (2 à 5 joueurs, ~25 min, Coopératif) ; Pili Pili (2 à 8 joueurs, ~20 min, Plis, règle qui change) ; Skull King (2 à 8 joueurs, ~30 min, Plis et paris) ; KYRAN (3 à 6 joueurs, ~30 min, Plis, pari obligatoire)
+
+### Jeux de cartes pour enfants de 6 et 7 ans : 6 idées de cadeau pour Noël
+
+- URL : https://kyran-jeu.fr/blog/jeux-cartes-6-7-ans.html
+- Résumé : Six jeux de cartes à mettre sous le sapin d’un enfant de 6 ou 7 ans : âge de la boîte, joueurs, durée, prix indicatif et ce que la règle demande de savoir lire.
+- Jeux comparés : Dobble (2 à 8 joueurs, ~15 min, Réflexe, observation) ; Jungle Speed (2 à 10 joueurs, ~15 min, Réflexe, bruit garanti) ; Uno (2 à 10 joueurs, ~20 min, Défausse) ; Trio (3 à 6 joueurs, ~15 min, Mémoire) ; Odin (2 à 6 joueurs, ~15 min, Défausse numérique) ; Papayoo (3 à 8 joueurs, ~30 min, Plis à éviter)
+
+### Cadeau de Noël de dernière minute : 6 jeux de cartes, et quoi faire après le 16 décembre
+
+- URL : https://kyran-jeu.fr/blog/cadeau-noel-derniere-minute.html
+- Résumé : Il reste quelques jours avant Noël ? Six jeux de cartes à règle courte, les dates de livraison à respecter et le bon cadeau à imprimer après le 16 décembre.
+- Jeux comparés : KYRAN (3 à 6 joueurs, ~30 min, Plis et paris) ; Skyjo (2 à 8 joueurs, ~30 min, Score et chance) ; Uno (2 à 10 joueurs, ~20 min, Défausse) ; Dobble (2 à 8 joueurs, ~15 min, Réflexe) ; Llama (2 à 6 joueurs, ~20 min, Défausse, petit format) ; Monopoly Deal (2 à 5 joueurs, ~15 min, Collection, négociation)
 
 ### Jeux de cartes originaux : 7 boîtes qui changent les habitudes de la table
 

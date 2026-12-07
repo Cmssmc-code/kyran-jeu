@@ -5,7 +5,7 @@ export default {
   metaTitle: `Cadeau de Noël de dernière minute : jeux de cartes`,
   description: `Il reste quelques jours avant Noël ? Six jeux de cartes à règle courte, les dates de livraison à respecter et le bon cadeau à imprimer après le 16 décembre.`,
   category: `Cadeaux`,
-  date: `2026-12-07`,
+  date: `2026-12-08`,
   heroTitle: `Cadeau de Noël de dernière minute : <span class="accent">six jeux de cartes</span> et un plan B`,
   heroSubtitle: `Les dates à retenir, six jeux à règle courte et le bon cadeau à imprimer quand le colis n’arrive plus à temps.`,
   heroImage: "/blog/images/cadeau-noel-derniere-minute.jpg",
@@ -58,7 +58,7 @@ export default {
       pick: `Pour trois à six joueurs, avec un plan B de livraison`,
       paragraphs: [
         `KYRAN, notre jeu, est le seul de cette liste à proposer un bon cadeau à imprimer quand la date limite est passée. Le principe : chacun annonce le nombre exact de plis qu’il compte remporter, et un pari raté coûte autant de cartes Vie que l’écart. Il se joue de trois à six, dès huit ans, en une demi-heure environ, avec 45 cartes.`,
-        `La boîte coûte 9,99 € sur <a class="text-link" href="https://kyran-jeu.fr/commander.html?utm_source=blog&utm_medium=article&utm_content=cadeau-noel-derniere-minute">la page Commander</a>, port en plus à partir de 2,99 €. Sa limite : il ne se joue pas à deux, donc il ne convient pas à un cadeau pour un couple ou un enfant unique. Les <a class="text-link" href="/regle.html">règles</a> se lisent en quelques minutes avant de l’emballer.`
+        `Le jeu KYRAN coûte 9,99 € sur <a class="text-link" href="https://kyran-jeu.fr/commander.html?utm_source=blog&utm_medium=article&utm_content=cadeau-noel-derniere-minute">la page Commander</a>. Sa limite : il ne se joue pas à deux, donc il ne convient pas à un cadeau pour un couple ou un enfant unique. Les <a class="text-link" href="/regle.html">règles</a> se lisent en quelques minutes avant de l’emballer.`
       ]
     },
     {
@@ -128,7 +128,7 @@ export default {
     },
     {
       q: `Le bon cadeau coûte-t-il plus cher que le jeu ?`,
-      a: `Non : on paie le jeu à son prix habituel de 9,99 €, plus le port selon le nombre de jeux, à partir de 2,99 €. Le bon est à imprimer vous-même depuis la page dédiée.`
+      a: `Non : on paie le jeu à son prix habituel de 9,99 €. Le bon est à imprimer vous-même depuis la page dédiée.`
     },
     {
       q: `Quel jeu offrir sans connaître les goûts de la personne ?`,

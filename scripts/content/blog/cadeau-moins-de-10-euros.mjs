@@ -141,9 +141,9 @@ export default {
     {
       id: `secret-santa`,
       heading: `Secret Santa : un cadeau collègue à moins de 10 €`,
-      html: `<p>Pour un secret santa 10 euros, le plafond se lit au centime. KYRAN est vendu 9,99 € sur ce site : il passe sous la barre. Les frais de port se calculent au paiement et s’ajoutent au prix ; si le plafond de l’équipe les inclut, prévenez les organisateurs ou regroupez plusieurs commandes.</p>
+      html: `<p>Pour un secret santa 10 euros, le plafond se lit au centime. KYRAN est vendu 9,99 € sur ce site : il passe sous la barre. Les frais de port se calculent au paiement et s’ajoutent au prix ; si le plafond de l’équipe les inclut, prévoyez le port en plus.</p>
 <p>Côté cadeau collègue petit prix, le jeu a de quoi plaire : 45 cartes, de 3 à 6 joueurs, dès 8 ans, une partie d’environ 30 minutes. Il convient à quelqu’un qui reçoit des amis ou de la famille pendant les fêtes. Il ne se joue pas à deux : pensez-y si la personne vit seule.</p>
-<p>Pour un Père Noël secret livré à temps, commandez avant le 16 décembre sur <a href="/commander.html">la page d’achat</a>.</p>`
+<p>Pour un Père Noël secret livré à temps, commandez avant le 16 décembre sur <a href="https://kyran-jeu.fr/commander.html?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=noel2026&amp;utm_content=secret-santa">la page d’achat</a>.</p>`
     }
   ],
   related: [`cadeau-noel`, `jeux-cartes-moins-de-15-euros`, `cadeau-anniversaire`]

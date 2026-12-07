@@ -5,7 +5,7 @@ export default {
   metaTitle: `Cadeau de Noël de dernière minute : jeux de cartes`,
   description: `Il reste quelques jours avant Noël ? Six jeux de cartes à règle courte, les dates de livraison à respecter et le bon cadeau à imprimer après le 16 décembre.`,
   category: `Cadeaux`,
-  date: `2026-12-08`,
+  date: `2026-12-07`,
   heroTitle: `Cadeau de Noël de dernière minute : <span class="accent">six jeux de cartes</span> et un plan B`,
   heroSubtitle: `Les dates à retenir, six jeux à règle courte et le bon cadeau à imprimer quand le colis n’arrive plus à temps.`,
   heroImage: "/blog/images/cadeau-noel-derniere-minute.jpg",

@@ -6,6 +6,22 @@ Historique de l'ancienne routine santé (jusqu'au 2026-10-21) : [`suivi-sante.md
 
 ---
 
+## 2026-12-07 — passage planifié (04:07 UTC)
+
+État : 🟢 site et paiement · 🟢 serveur et incidents · 🟢 workflows, code et veille. Rapport e-mail non envoyé : pas
+de gros problème. Rapport complet : [`docs/rapports/surveillance/2026-12-07.md`](../docs/rapports/surveillance/2026-12-07.md).
+
+| Domaine | État | Constat (preuve) |
+|---|---|---|
+| Achat | OK | Stripe : 9,99 € + 2,99 € = 12,98 € |
+| Site | OK | 76 URL × 1280/390 px sans erreur ; 553 liens |
+| Serveur | OK | v1.17.1 ; 1 046 requêtes (concours), 0 × 5xx ; aucune vente |
+| Incidents | 0 | aucun en attente |
+| Workflows, code | OK | `main` vert ; 0 faille ; pas de changement serveur |
+| Versions | à jour | `compatibility_date` 2026-12-07 |
+
+Point toujours ouvert pour le propriétaire avant le 14/12 : export du concours sans joueur marqué `equipe` à tort.
+
 ## 2026-12-06 — passage planifié (04:07 UTC)
 
 État : 🟢 site et paiement · 🟢 serveur et incidents · 🟢 workflows, code et veille. Rapport e-mail non envoyé : pas

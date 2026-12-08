@@ -14,6 +14,9 @@ test('commander.html transmet ref à Stripe en client_reference_id', () => {
   const html = read('commander.html');
   assert.match(html, /URLSearchParams\(window\.location\.search\)\.get\('ref'\)/);
   assert.match(html, /\?client_reference_id=' \+ checkoutRef/);
+  // Réécrit au clic seulement : au chargement, les robots suivaient le lien et ouvraient des sessions Stripe.
+  assert.match(html, /addEventListener\('pointerdown', poser\)/);
+  assert.doesNotMatch(html, /if \(link\) link\.href = checkoutHref/);
 });
 
 test('tarot-africain.html : liens d\'achat avec ref', () => {

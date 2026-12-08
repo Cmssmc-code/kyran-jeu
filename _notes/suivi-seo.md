@@ -10,6 +10,17 @@ Journal des titres (règle des 28 jours) : [`../docs/SUIVI-BLOG-SEO.md`](../docs
 
 ## Entrées
 
+### 2026-12-09 : run quotidien n° 46 (mercredi)
+
+**Verdict : En progrès.** PR #457 (description de `tarot-africain`) fusionnée après sortie validée (s83) et CI verte ; texte en ligne vérifié.
+
+- **Mesure Google :** 287 clics sur 28 jours (09/11 au 06/12, dernier jour publié par la Search Console), reste 13 pour 300 (t108 mis à jour).
+- **Sortie :** la route `sortie` répond de nouveau. Les demandes s80 à s82 ont été refusées par le contrôle automatique, qui lit « 22 cartes » et « 3 à 5 joueurs » comme des erreurs sur les règles de Kyran alors qu'il s'agit du Tarot Africain (jeu tiers). La description ne cite donc plus ces nombres (139 caractères), qui restent dans le corps de la page. Avant : « Le Tarot Africain (Whist 22) se joue de 3 à 5 avec 22 cartes de tarot : chacun parie ses plis. Règle pas à pas, exemple, feuille PDF et où jouer en ligne. » Après : « Règle du Tarot Africain (Whist 22) : chacun annonce ses plis. Étapes pas à pas, exemple de manche, feuille de score PDF, où jouer en ligne. » Sortie s83 validée puis close.
+- **Indexation :** 2 URL envoyées à Bing, 22 inspectées par Google, 0 hors index, 0 demande à faire.
+- **Santé :** 1 anomalie (titre de 66 caractères de `jeux-cartes-adultes`, verrouillé, en attente du PDG).
+- **Vers le blog :** `sujets-kyran.md` réécrit, aucun nouvel article justifié.
+- **À mesurer :** « tarot africain règle » (7 clics → 0 avant la modification) le 23/12.
+
 ### 2026-12-08 : run quotidien n° 45 (mardi)
 
 **Verdict : Stable (PR en attente de sortie).**

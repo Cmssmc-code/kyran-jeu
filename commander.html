@@ -1953,12 +1953,18 @@
       // client_reference_id, paramètre reconnu des Payment Links : visible sur chaque
       // paiement du tableau de bord Stripe. La quantité, elle, se choisit sur la page
       // de paiement : le Payment Link ignore toute quantité passée dans l'URL.
+      // Le lien n'est réécrit qu'au moment du clic, jamais au chargement : les robots
+      // d'indexation qui exécutent le JavaScript suivaient chaque lien réécrit et ouvraient
+      // une session Stripe par article et par encart (22 sessions sur 32 du 03 au 07/12/2026).
       var checkoutRef = new URLSearchParams(window.location.search).get('ref');
       if (checkoutRef && /^[A-Za-z0-9_-]{1,64}$/.test(checkoutRef)) {
         var checkoutHref = 'https://buy.stripe.com/eVqeVfaWz4k02yY1UqaEE00?client_reference_id=' + checkoutRef;
         ['stripe-checkout-link', 'sticky-buy-cta'].forEach(function (id) {
           var link = document.getElementById(id);
-          if (link) link.href = checkoutHref;
+          if (!link) return;
+          var poser = function () { link.href = checkoutHref; };
+          link.addEventListener('pointerdown', poser);
+          link.addEventListener('keydown', poser);
         });
       }
 

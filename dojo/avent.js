@@ -272,6 +272,18 @@ const estEquipe = (() => {
 })();
 const avecSource = (corps) => (estEquipe ? { ...corps, source: 'equipe' } : corps);
 
+/** Provenance de la visite (utm_* de l'adresse d'arrivée), gardée pour l'onglet : envoyée à l'inscription (p45). */
+const CLE_UTM = 'kyran-utm';
+const utmVisite = (() => {
+  try {
+    const q = new URLSearchParams(location.search);
+    const utm = {};
+    for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) if (q.get(k)) utm[k] = q.get(k);
+    if (Object.keys(utm).length) sessionStorage.setItem(CLE_UTM, JSON.stringify(utm));
+    return JSON.parse(sessionStorage.getItem(CLE_UTM) || '{}');
+  } catch (e) { return {}; }
+})();
+
 /** Compteur anonyme (totaux par jour côté serveur, sans cookie ni identifiant). Ne bloque jamais la page. */
 function compter(type) {
   try {
@@ -667,7 +679,7 @@ function inscrireNouvelles(email, siteWeb) {
   try {
     fetch(API_INSCRIPTION, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, source: 'avent', consentement: true, utm: {}, site_web: siteWeb })
+      body: JSON.stringify({ email, source: 'avent', consentement: true, utm: utmVisite, site_web: siteWeb })
     }).catch(() => {});
   } catch (e) { /* fetch indisponible */ }
 }
@@ -758,7 +770,7 @@ function creerConcours(jouerDuJour = () => false) {
   }
 
   async function participer(adresse, avecAccord) {
-    const d = await appelConcours('participer', avecSource({ email: adresse, consentement: avecAccord, site_web: piege.value }));
+    const d = await appelConcours('participer', avecSource({ email: adresse, consentement: avecAccord, utm: utmVisite, site_web: piege.value }));
     mail = adresse;
     try { localStorage.setItem(CLE_MAIL, mail); } catch (e) { /* stockage indisponible */ }
     garder(d);

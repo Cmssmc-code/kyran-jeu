@@ -200,8 +200,8 @@ export function createAventStore({ file = null } = {}) {
   }
 
   return {
-    /** Inscrit l'adresse (une seule fois). `equipe` : marque d'essai de l'équipe, à l'inscription seulement. Renvoie 'created' ou 'deja'. */
-    participer(email, now = Date.now(), { equipe = false } = {}) {
+    /** Inscrit l'adresse (une seule fois). `equipe` : marque d'essai de l'équipe ; `utm` : provenance ; à l'inscription seulement. Renvoie 'created' ou 'deja'. */
+    participer(email, now = Date.now(), { equipe = false, utm = {} } = {}) {
       // Une adresse déjà inscrite garde sa source : sinon n'importe qui connaissant l'adresse d'un joueur
       // pourrait la marquer « équipe » par la route publique et l'écarter du tirage. Marque d'une adresse
       // existante : POST /api/avent/marquer (admin) seulement.
@@ -211,6 +211,8 @@ export function createAventStore({ file = null } = {}) {
       }
       participants[email] = { date: new Date(now).toISOString(), consentement: AVENT_CONSENT_TEXT, cases: [], partages: [], essais: {},
         source: equipe || estAdresseEquipe(email) ? 'equipe' : 'public' };
+      // Provenance de la visite (utm_*, déjà nettoyés par l'appelant), gardée à l'inscription seulement (p45).
+      if (utm && typeof utm === 'object' && Object.keys(utm).length) participants[email].utm = { ...utm };
       save();
       return 'created';
     },
@@ -301,7 +303,7 @@ export function createAventStore({ file = null } = {}) {
         email, date: p.date, source: sourceDe(email, p), chances: chancesDe(p),
         cases: p.cases.map(c => c.jour),
         partages: compter(p, 'validee'), enVerification: compter(p, 'a_verifier'), refusees: compter(p, 'refusee'),
-        pseudos: p.pseudos || {}
+        pseudos: p.pseudos || {}, utm: { ...(p.utm || {}) }
       }));
     },
 

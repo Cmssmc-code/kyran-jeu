@@ -8,7 +8,7 @@
 
 | Prio | Sujet | Constat (preuve) | Action proposée | Ajouté le |
 |---|---|---|---|---|
-| P2 | Audit du 07/12, action 3 : description de `tarot-africain` | « tarot africain règle » 7 clics → 0 (225 → 149 impressions) ; description changée le 10/11 | le 08/12 : nouvelle description (texte dans `audit-hebdo-2026-12-07.md`), à vérifier contre la page | 2026-12-07 |
+| P2 | Audit du 07/12, action 3 : description de `tarot-africain` | « tarot africain règle » 7 clics → 0 (225 → 149 impressions) ; description changée le 10/11 | le 08/12 : nouvelle description (texte dans `audit-hebdo-2026-12-07.md`), à vérifier contre la page | 2026-12-07 | **08/12 : PR #457 ouverte (brouillon), sortie demandée, en attente de validation.**
 | P2 | Audit du 07/12, action 4 : titre de `blog/jeux-cartes-adultes` (66 car.) | position 8,0 → 22,2 ; verrouillage 28 jours levé le 07/12 | **Accord du PDG requis** (liste de contrôle, section 6) avant de retitrer ; proposition 58 caractères | 2026-12-07 |
 | P2 | Audit du 07/12, action 5 : section « à 6 avec un paquet classique » de `jeux-cartes-6-joueurs` | 9 → 3 clics, position 7,9 → 11,5 ; GEO question 14 non citée | Président, Menteur, Nain jaune : faits à vérifier à la source | 2026-12-07 |
 | P2 | Audit du 07/12, actions 1, 2, 7, 8 : liens vers 6 qui prend, ados, Exploding Kittens, Codenames | 6 à 9 pages liantes par guide | **Fait le 07/12** (7 liens) ; mesurer le 21/12 et le 04/01 | 2026-12-07 |

@@ -962,7 +962,7 @@ async function handleAvent(req, res, pathname) {
     if (typeof data.site_web === 'string' && data.site_web.trim()) return sendJson(res, 200, { ok: true, chances: 0, cases: [] });
     if (data.consentement !== true) return sendJson(res, 400, { error: 'Coche la case d’accord pour participer.' });
     if (rateLimited(`avent-inscrire:${clientIp(req)}`, 10, 60 * 60 * 1000)) return sendJson(res, 429, { error: 'Trop d’essais, réessaie plus tard' });
-    const etat = avent.participer(email, now, { equipe: data.source === 'equipe' });
+    const etat = avent.participer(email, now, { equipe: data.source === 'equipe', utm: cleanUtm(data.utm) });
     await avent.flush();
     return sendJson(res, etat === 'created' ? 201 : 200, { ok: true, nouveau: etat === 'created', consentement: AVENT_CONSENT_TEXT, ...avent.bilan(email, now) });
   }

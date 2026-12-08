@@ -251,3 +251,14 @@ test('API : origine, accord, piège, chances, partage, export et effacement admi
   assert.deepEqual(await eff.json(), { efface: true });
   assert.equal(JSON.parse(fs.readFileSync(FILE, 'utf8')).participants['a@example.fr'], undefined);
 });
+
+test('provenance (p45) : utm gardés à l\'inscription, jamais écrasés ensuite', () => {
+  const s = createAventStore({ file: path.join(tmp, 'utm.json') });
+  const now = Date.parse(HORLOGE);
+  s.participer('u@example.fr', now, { utm: { utm_source: 'instagram', utm_medium: 'story' } });
+  s.participer('u@example.fr', now, { utm: { utm_source: 'autre' } });
+  s.participer('v@example.fr', now);
+  const lignes = Object.fromEntries(s.list().map(l => [l.email, l.utm]));
+  assert.deepEqual(lignes['u@example.fr'], { utm_source: 'instagram', utm_medium: 'story' });
+  assert.deepEqual(lignes['v@example.fr'], {});
+});

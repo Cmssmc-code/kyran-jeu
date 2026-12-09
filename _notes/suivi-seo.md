@@ -10,6 +10,15 @@ Journal des titres (règle des 28 jours) : [`../docs/SUIVI-BLOG-SEO.md`](../docs
 
 ## Entrées
 
+### 2026-12-10 (jeudi) — Stable, en progrès sur Gemini
+
+- **Google, 28 jours** (10/11 au 07/12, dernier jour publié) : 305 clics, seuil de 300 atteint (t108, à confirmer sur données finales ; 287 le 09/12 pour 09/11-06/12).
+- **Indexation** : 2 URL envoyées à Bing/IndexNow, 22 + 30 inspectées par Google, 0 hors index, aucune demande Google. Santé 68 URL testées, 0 erreur, PSI mobile accueil 100, LCP p75 1 300 ms ; seule anomalie : titre de 66 caractères de `jeux-cartes-adultes` (accord du PDG requis).
+- **GEO réel (20 questions)** : Google mode IA 10/20 (12 la semaine du 03/12), Gemini 11/20 (6), ChatGPT 3/20 (3), claude-websearch 0/20 ; Perplexity et Copilot `bloque` (connexion). Gemini cite KYRAN sur 5 nouvelles questions (2, 6, 14, 15, 17). Questions à 0 partout : 4 (3 joueurs), 19 (Uno adultes), 20 (solo). Concurrents : Philibert, Board Game Arena, Ludum, YouTube.
+- **Action** : PR #465 fusionnée (sortie s103 validée, en ligne vérifiée) : paragraphe « Et sans jeu du commerce sous la main ? » et lien vers `jeux-comme-president` dans `jeux-cartes-6-joueurs` (requête « jeu de carte a 5 », position 15,8). Mesurer le 24/12.
+- **À mesurer** : « tarot africain règle » le 23/12 ; 7 liens du 07/12 le 21/12 ; « skyjo avec jeu de carte classique » le 20/12.
+- Écarté : section « à 6 avec paquet classique » complète (Menteur, Nain jaune : faits à vérifier à la source, absents du site).
+
 ### 2026-12-09 : run quotidien n° 46 (mercredi)
 
 **Verdict : En progrès.** PR #457 (description de `tarot-africain`) fusionnée après sortie validée (s83) et CI verte ; texte en ligne vérifié.

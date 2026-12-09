@@ -1,3 +1,22 @@
 {
-  "posts": []
+  "posts": [
+    {
+      "id": "18147665542614508",
+      "permalink": "https://www.instagram.com/reel/Dgshw8tgjKb/",
+      "date": "2026-12-08T17:21:09+00:00",
+      "credit": "mademoisellehibou",
+      "caption": "Merci @mademoisellehibou 💛\n\nDans son vlogmas #6, elle joue à KYRAN en famille et explique les règles. L'entendre dire « j'adore ce jeu » nous a fait un bien fou.\n\nSon vlog en entier est sur sa chaîne YouTube Mams'elle Hibou, allez lui faire un petit coucou.\n\nKYRAN, c'est 45 cartes, de 3 à 6 joueurs, dès 8 ans, environ 30 minutes la partie. Pour Noël, commande avant le 16/12 sur kyran-jeu.fr (lien en bio).\n\n#kyran #jeudecartes #jeudesociete #vlogmas #jeuenfamille #ideecadeau #noel",
+      "type": "reel",
+      "media": [
+        {
+          "type": "video",
+          "src": "/communaute/kyran-2026-12-08-mademoisellehibou-614508.mp4",
+          "poster": "/communaute/kyran-2026-12-08-mademoisellehibou-614508-poster.jpg",
+          "width": 1080,
+          "height": 1350,
+          "duration": 16
+        }
+      ]
+    }
+  ]
 }

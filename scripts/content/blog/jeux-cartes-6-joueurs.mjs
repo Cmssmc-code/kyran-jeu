@@ -58,8 +58,8 @@ export default {
 </ul>
 <h3>Voulez-vous un camp ?</h3>
 <p>Les rôles cachés (Saboteur, Bang!) créent des groupes inégaux et secrets, Codenames deux équipes visibles, tandis que les jeux de plis à paris (KYRAN, Oh Hell!, Wizard) restent chacun pour soi. Un groupe qui préfère gagner ensemble trouvera son bonheur à cinq, pas à six : les jeux coopératifs de cartes les plus connus plafonnent à cinq joueurs.</p>
-<h3>Et sans boîte sous la main ?</h3>
-<p>Un simple paquet de cartes classique suffit pour jouer au Président (Trou du cul), un jeu de défausse où le premier qui vide sa main devient Président de la manche suivante. Pour retrouver ce principe en boîte, voir nos <a class="text-link" href="/blog/jeux-comme-president.html">jeux comme le Président</a>.</p>`
+<h3>Et sans jeu du commerce sous la main ?</h3>
+<p>Un simple paquet de cartes classique suffit pour jouer au Président (Trou du cul), un jeu de défausse où le premier qui vide sa main devient Président de la manche suivante. Pour retrouver ce principe dans un jeu édité, voir nos <a class="text-link" href="/blog/jeux-comme-president.html">jeux comme le Président</a>.</p>`
   },
   games: [
     {

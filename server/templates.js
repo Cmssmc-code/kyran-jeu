@@ -533,7 +533,7 @@ function followUpContent(step, { hello, quantity }) {
         ] },
         ['Astuce : jouez la première manche cartes visibles. En 2 minutes, tout le monde a compris comment se gagne un pli.'],
         { buttons: [L(FOLLOW_UP_LINKS.videoRegles, 'Voir les règles en vidéo →')] },
-        ['Une question sur les règles ? Répondez à ce mail, je vous réponds moi-même.'],
+        ['Une question sur les règles ? Répondez à cet email, je vous réponds moi-même.'],
         ['Belles parties,']
       ]
     };

@@ -518,7 +518,7 @@ export function renderReviewRequestEmail({ customerName = '', unsubscribeUrl = '
     </div>
 
     <p style="margin: 0 0 8px 0; font-size: 14px; color: #475569; line-height: 1.6;">
-      Une remarque, une règle pas claire, un souci avec le jeu&nbsp;? Répondez à ce mail, je lis tout.
+      Une remarque, une règle pas claire, un souci avec le jeu&nbsp;? Répondez à cet email, je lis tout.
     </p>
     <p style="margin: 0; font-size: 14px; color: #0f172a;">Corentin, auteur de KYRAN</p>
 
@@ -540,7 +540,7 @@ J'édite KYRAN moi-même, sans magasin ni publicité : un avis de quelques ligne
 - Avis sur Amazon : ${REVIEW_LINKS.amazon}
 - Note sur BoardGameGeek : ${REVIEW_LINKS.bgg}
 
-Une remarque ou un souci ? Répondez à ce mail, je lis tout.
+Une remarque ou un souci ? Répondez à cet email, je lis tout.
 
 Corentin, auteur de KYRAN
 ${unsubHref ? `\nVous recevez ce mail une seule fois. Ne plus recevoir de demande d'avis : ${unsubHref}\n` : ''}`;

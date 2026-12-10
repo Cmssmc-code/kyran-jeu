@@ -151,6 +151,7 @@ function cardEl(card, opts = {}) {
     // Dans une main resserrée, les cartes se chevauchent et cachent leur chiffre central :
     // la valeur est rappelée dans le coin visible.
     if (opts.index) el.appendChild(h('span', { class: 'dj-idx is-' + card.kind, 'aria-hidden': 'true', text: card.kind === 'mystique' ? '0/37' : String(card.value) }));
+    if (card.kind === 'power') el.title = `${E.POWERS[card.power].name} : ${E.POWERS[card.power].text}`;
   }
   return el;
 }
@@ -865,6 +866,8 @@ function renderTrick(orderOverride) {
     const slot = h('div', { class: 'dj-slot' + (pid === 0 ? ' is-me' : ''), 'data-pid': pid });
     if (play) {
       const el = cardEl(play.card);
+      el.classList.add('is-zoomable');
+      el.addEventListener('click', () => showZoom(play.card));
       if (play.forced) el.classList.add('is-forced');
       if (play.card.kind !== 'number' || play.value !== play.card.value) setValueBadge(el, play.value == null ? '?' : play.value, play.card.kind === 'mystique' ? null : play.card.value);
       slot.appendChild(el);
@@ -1021,6 +1024,8 @@ function layoutHand() {
   const scroll = n > 1 && w + gap < MIN_VISIBLE;
   if (scroll) gap = MIN_VISIBLE - w;
   wrap.classList.toggle('is-scroll', scroll);
+  // Le rappel de valeur dans le coin ne sert que si les cartes se cachent beaucoup
+  wrap.classList.toggle('is-tight', n > 1 && gap < -w * 0.4);
   wrap.style.setProperty('--ov', gap.toFixed(1) + 'px');
   // Léger éventail quand les cartes se chevauchent
   const fan = !scroll && n > 2 && gap < 2;
@@ -1034,22 +1039,74 @@ function layoutHand() {
 
 function onCardClick(card) {
   const sess = S;
-  if (!sess || !sess.resolveHuman) return;
+  if (!sess) return;
   const pend = sess.state.pending;
-  if (!pend || pend.type !== 'play') return;
+  const canPlay = sess.resolveHuman && pend && pend.type === 'play' && pend.pid === 0;
+  if (!canPlay) return showZoom(card);
   if (sess.gate && sess.gate.cards && !sess.gate.cards.includes(card.id)) {
     coachSay('Pas tout de suite : suis la consigne du Bokonon.', { tone: 'warn' });
     return;
   }
-  if (sess.selected === card.id) return playCard(card);
   sess.selected = card.id;
-  renderHand();
-  renderPlayBar(card);
-  const btn = ROOT.querySelector(`#dj-hand .dj-card[data-id="${card.id}"]`);
-  if (btn) btn.focus({ preventScroll: true });
+  markSelected();
+  showZoom(card, {
+    onPlay: () => playCard(card),
+    onCancel: () => { if (S === sess && sess.selected === card.id) { sess.selected = null; markSelected(); } }
+  });
+}
+
+/** Bascule la carte choisie sans reconstruire la main : la carte se soulève en douceur. */
+function markSelected() {
+  for (const el of ROOT.querySelectorAll('#dj-hand .dj-card')) {
+    el.classList.toggle('is-selected', !!S && S.selected != null && el.dataset.id === String(S.selected));
+  }
+}
+
+let zoomOff = null;
+function closeZoom() {
+  const z = document.querySelector('.dj-zoom');
+  if (z) z.remove();
+  if (zoomOff) { zoomOff(); zoomOff = null; }
+}
+
+/** Aperçu d'une carte en grand, pour la lire. onPlay : bouton « Jouer » ; onCancel : appelé à la fermeture sans jouer. */
+function showZoom(card, { onPlay, onCancel } = {}) {
+  closeZoom();
+  const prev = document.activeElement;
+  const openedAt = performance.now();
+  const pw = card.kind === 'power' ? E.POWERS[card.power] : null;
+  const tip = pw && onPlay && S ? AI.powerTip(S.state, 0, card.power) : '';
+  const warn = tip && !tip.startsWith('Effet') ? tip : '';
+  const cancel = () => {
+    closeZoom();
+    if (onCancel) onCancel();
+    if (prev && prev.focus && document.contains(prev)) prev.focus({ preventScroll: true });
+  };
+  const big = cardEl(card);
+  big.classList.add('is-zoom');
+  const box = h('div', {
+    class: 'dj-zoom', role: 'dialog', 'aria-modal': 'true', 'aria-label': cardName(card),
+    // Le second clic d'un double clic ne referme pas l'aperçu
+    onclick: e => { if (e.target === box && performance.now() - openedAt > 350) cancel(); }
+  },
+    h('div', { class: 'dj-zoom-inner' },
+      big,
+      warn ? h('p', { class: 'dj-zoom-warn', text: warn }) : null,
+      h('div', { class: 'dj-zoom-actions' },
+        onPlay ? h('button', { type: 'button', class: 'dj-btn dj-btn-primary dj-btn-lg', onclick: () => { closeZoom(); onPlay(); } }, 'Jouer') : null,
+        h('button', { type: 'button', class: 'dj-btn dj-btn-ghost dj-btn-lg', onclick: cancel }, onPlay ? 'Annuler' : 'Fermer')
+      )
+    )
+  );
+  // Dans body : au-dessus du bandeau du site (la table coupe ce qui dépasse)
+  document.body.appendChild(box);
+  zoomOff = onDocKey(e => { if (e.key === 'Escape') cancel(); });
+  const f = box.querySelector('.dj-btn-primary') || box.querySelector('button');
+  if (f) f.focus({ preventScroll: true });
 }
 
 function playCard(card) {
+  closeZoom();
   act0({ type: 'play', pid: 0, cardId: card.id });
 }
 
@@ -1068,7 +1125,7 @@ function renderActions(sess, pend) {
   const st = sess.state;
   setActive(pend.type === 'reveal' ? null : 0);
   if (pend.type === 'bet') a.appendChild(betPanel(sess));
-  else if (pend.type === 'play') a.appendChild(h('p', { class: 'dj-hint-line', text: 'Touche une carte pour la choisir, puis touche-la encore (ou « Jouer ») pour la poser.' }));
+  else if (pend.type === 'play') { /* la main suffit : toucher une carte l'affiche en grand */ }
   else if (pend.type === 'mysticValue') a.appendChild(mysticPanel(sess));
   else if (pend.type === 'target') a.appendChild(targetPanel(sess, pend));
   else if (pend.type === 'reveal') {
@@ -1093,11 +1150,18 @@ function renderPlayBar(card) {
   if (!a) return;
   a.innerHTML = '';
   const st = S.state;
-  const tip = card.kind === 'power' ? AI.powerTip(st, 0, card.power) : '';
-  a.appendChild(h('div', { class: 'dj-playbar' },
+  const pw = card.kind === 'power' ? E.POWERS[card.power] : null;
+  // L'effet est déjà écrit dans l'encart : seule une alerte (effet annulé) s'ajoute dessous
+  const tip = pw ? AI.powerTip(st, 0, card.power) : '';
+  const warn = tip.startsWith('Effet') ? '' : tip;
+  a.appendChild(h('div', { class: 'dj-playbar' + (pw ? ' has-power' : '') },
+    pw ? h('div', { class: 'dj-power-info' },
+      h('strong', { class: 'dj-power-name', text: `${pw.name} · ${card.value}` }),
+      h('p', { class: 'dj-power-text', text: pw.text })
+    ) : null,
     h('button', { type: 'button', class: 'dj-btn dj-btn-primary', onclick: () => playCard(card) }, `Jouer ${card.kind === 'mystique' ? 'la Mystique' : card.kind === 'power' ? E.POWERS[card.power].name.split(' ')[0] + ' ' + card.value : 'le ' + card.value}`),
-    h('button', { type: 'button', class: 'dj-btn dj-btn-ghost', onclick: () => { S.selected = null; renderHand(); renderActions(S, S.state.pending); } }, 'Annuler'),
-    tip ? h('p', { class: 'dj-playbar-tip', text: tip }) : null
+    h('button', { type: 'button', class: 'dj-btn dj-btn-ghost', onclick: () => { S.selected = null; markSelected(); renderActions(S, S.state.pending); } }, 'Annuler'),
+    warn ? h('p', { class: 'dj-playbar-tip', text: warn }) : null
   ));
 }
 
@@ -1639,12 +1703,11 @@ function segmented(label, key, options) {
   return h('div', { class: 'dj-field' }, h('span', { class: 'dj-field-label', text: label }), group);
 }
 
-let moreOpen = false;
-
 function renderLobby(keepFocus) {
   const focusedText = keepFocus && document.activeElement && ROOT.contains(document.activeElement) ? document.activeElement.textContent : null;
   const focusedGroup = focusedText && document.activeElement.closest('.dj-seg') ? document.activeElement.closest('.dj-seg').getAttribute('aria-label') : null;
   S = null;
+  closeZoom();
   resetUi();
   syncState();
   ROOT.innerHTML = '';
@@ -1655,7 +1718,7 @@ function renderLobby(keepFocus) {
   const st = store.stats;
   const pctExact = st.bets ? Math.round((st.exact / st.bets) * 100) : null;
 
-  // Accueil volontairement minimal : deux gros boutons, le reste replié dans « Plus de choix »
+  // Accueil : deux gros boutons, puis les réglages et les leçons
   const hero = h('div', { class: 'dj-hero' },
     h('div', { class: 'dj-sensei is-big', 'aria-hidden': 'true' }),
     h('div', { class: 'dj-hero-text' },
@@ -1668,23 +1731,23 @@ function renderLobby(keepFocus) {
     )
   );
 
-  const more = h('details', { class: 'dj-more' },
-    h('summary', { text: 'Plus de choix' }),
+  // Réglages et leçons toujours visibles, en clair
+  const more = h('div', { class: 'dj-more' },
     h('div', { class: 'dj-settings' },
       segmented('Adversaires', 'opponents', [[2, '2'], [3, '3'], [4, '4'], [5, '5']]),
       segmented('Niveau', 'level', [['novice', 'Facile'], ['adepte', 'Moyen'], ['maitre', 'Difficile']]),
-      segmented('Durée', 'length', [['rapide', 'Courte'], ['complete', 'Longue']]),
-      segmented('Cartes Pouvoir', 'rules', [['completes', 'Oui'], ['initiation', 'Non']])
+      segmented('Manches', 'length', [['rapide', '4 manches'], ['complete', 'Jusqu’à 0 Vie']]),
+      segmented('Pouvoirs', 'rules', [['completes', 'Avec'], ['initiation', 'Sans']])
     ),
-    // Une seule ligne compacte : une perle par leçon (le bouton « Apprendre » ouvre déjà la suivante)
-    h('div', { class: 'dj-field dj-pick' },
-      h('span', { class: 'dj-field-label', id: 'dj-pick-label', text: 'Choisir une leçon' }),
+    h('details', { class: 'dj-pick' },
+      h('summary', { class: 'dj-pick-title', id: 'dj-pick-label', text: `Leçons · ${earned}/${LESSONS.length}` }),
       h('ol', { class: 'dj-pick-list', 'aria-labelledby': 'dj-pick-label' }, LESSONS.map((L, i) => {
         const done = !!store.belts[L.id];
         const name = `Leçon ${i + 1} : ${L.title}` + (done ? ' (réussie)' : '');
         return h('li', {},
-          h('button', { type: 'button', class: 'dj-pick-btn' + (done ? ' is-done' : '') + (nl === L ? ' is-next' : ''), 'aria-label': name, title: name, onclick: () => openLesson(L) },
-            beadIcon(L.bead, false, true)
+          h('button', { type: 'button', class: 'dj-pick-btn' + (done ? ' is-done' : '') + (nl === L ? ' is-next' : ''), 'aria-label': name, onclick: () => openLesson(L) },
+            beadIcon(L.bead, false, true),
+            h('span', { class: 'dj-pick-name' }, h('span', { class: 'dj-pick-num', text: String(i + 1) }), L.title)
           )
         );
       }))
@@ -1696,8 +1759,6 @@ function renderLobby(keepFocus) {
       h('div', {}, h('dt', { text: 'Meilleure série' }), h('dd', { text: String(st.bestStreak) }))
     ) : null
   );
-  if (moreOpen) more.open = true;
-  more.addEventListener('toggle', () => { moreOpen = more.open; });
 
   ROOT.appendChild(h('div', { class: 'dj-lobby' }, hero, more));
   ROOT.appendChild(h('div', { class: 'dj-modal-layer', id: 'dj-modal-layer' }));

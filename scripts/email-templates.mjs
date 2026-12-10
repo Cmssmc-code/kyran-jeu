@@ -46,7 +46,7 @@ function baseLayout({ title, previewText, contentHtml }) {
           <tr>
             <td style="padding: 20px 32px 28px 32px; border-top: 1px solid #f1f5f9; font-size: 12px; color: #94a3b8; line-height: 1.5;">
               <div style="margin-bottom: 8px;">
-                Une question ? Répondez simplement à cet email ou écrivez à <a href="mailto:contact@kyran-jeu.fr" style="color: #0f172a; text-decoration: underline;">contact@kyran-jeu.fr</a>.
+                Une question ? Répondez à cet email ou écrivez à <a href="mailto:contact@kyran-jeu.fr" style="color: #0f172a; text-decoration: underline;">contact@kyran-jeu.fr</a>.
               </div>
               <div>
                 KYRAN · Édition officielle · <a href="https://kyran-jeu.fr" style="color: #94a3b8; text-decoration: none;">kyran-jeu.fr</a>

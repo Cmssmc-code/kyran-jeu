@@ -169,6 +169,9 @@ Liens entrants : **0** (Search Console et Bing ; Bing `GetLinkCounts` du 09/11 :
 - Données chiffrées citables : section « Simulation de 10 000 parties » dans `llms.txt` et deux réponses dans
   `llms-full.txt` (hasard ou stratégie, comment gagner), source `/simulation.html` (15/11/2026).
 - Prompts : `_notes/geo-tests.md`.
+- Première vente attribuée à une IA (dit par Corentin le 11/12/2026) : un acheteur leboncoin (3 jeux, soirée Au
+  Dé 12 du 10/12) a connu KYRAN par Gemini en demandant une alternative à Skull King. À creuser au prochain passage
+  GEO : quelles formulations « alternative à Skull King » nous citent, sur quelles IA, quelle page est reprise.
 
 ## 10. Netlinking
 

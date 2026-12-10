@@ -3,6 +3,22 @@ const BLOG_CATEGORIES = ["Tous","Apéro","Famille","Cadeaux","Alternatives","Car
 
 const BLOG_ITEMS = [
   {
+    "slug": "cadeau-grands-parents-jeu-de-cartes",
+    "title": "Cadeau pour les grands-parents : 6 jeux de cartes à jouer ensemble",
+    "category": "Cadeaux",
+    "date": "2026-12-10",
+    "readMinutes": 8,
+    "excerpt": "Quel jeu de cartes offrir à ses grands-parents ? Six jeux à règle claire, à jouer avec les petits-enfants, et les dates de commande avant Noël.",
+    "image": "/blog/images/cadeau-grands-parents-jeu-de-cartes.jpg",
+    "webp": "/blog/images/cadeau-grands-parents-jeu-de-cartes.webp",
+    "gameCount": 6,
+    "related": [
+      "jeux-cartes-seniors",
+      "cadeau-noel",
+      "cadeau-noel-derniere-minute"
+    ]
+  },
+  {
     "slug": "jeux-cartes-6-7-ans",
     "title": "Jeux de cartes pour enfants de 6 et 7 ans : 6 idées de cadeau pour Noël",
     "category": "Cadeaux",

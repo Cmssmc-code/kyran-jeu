@@ -185,9 +185,17 @@
 
   <url>
     <loc>https://kyran-jeu.fr/blog/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
 
+  <url>
+    <loc>https://kyran-jeu.fr/blog/cadeau-grands-parents-jeu-de-cartes.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image>
+      <image:loc>https://kyran-jeu.fr/blog/images/cadeau-grands-parents-jeu-de-cartes.jpg</image:loc>
+      <image:title>Cadeau pour les grands-parents : 6 jeux de cartes à jouer ensemble</image:title>
+    </image:image>
+  </url>
   <url>
     <loc>https://kyran-jeu.fr/blog/jeux-cartes-6-7-ans.html</loc>
     <lastmod>2026-12-07</lastmod>

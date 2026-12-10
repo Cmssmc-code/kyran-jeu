@@ -106,7 +106,7 @@
 - [Conditions générales de vente (CGV)](https://kyran-jeu.fr/cgv.html)
 - [Politique de confidentialité (RGPD)](https://kyran-jeu.fr/confidentialite.html)
 
-## Blog — 57 guides
+## Blog — 58 guides
 
 - [Index du blog](https://kyran-jeu.fr/blog/)
 - [Flux RSS](https://kyran-jeu.fr/blog/feed.xml)
@@ -133,6 +133,7 @@
 
 ## Blog : Cadeaux
 
+- [Cadeau pour les grands-parents : 6 jeux de cartes à jouer ensemble](https://kyran-jeu.fr/blog/cadeau-grands-parents-jeu-de-cartes.html): 6 jeux comparés
 - [Jeux de cartes pour enfants de 6 et 7 ans : 6 idées de cadeau pour Noël](https://kyran-jeu.fr/blog/jeux-cartes-6-7-ans.html): 6 jeux comparés
 - [Cadeau de Noël de dernière minute : 6 jeux de cartes, et quoi faire après le 16 décembre](https://kyran-jeu.fr/blog/cadeau-noel-derniere-minute.html): 6 jeux comparés
 - [Idées cadeaux jeu de cartes : 7 jeux selon la personne à qui l’offrir](https://kyran-jeu.fr/blog/idees-cadeaux-jeu-de-cartes.html): 7 jeux comparés

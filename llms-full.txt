@@ -106,7 +106,7 @@
 - [Conditions générales de vente (CGV)](https://kyran-jeu.fr/cgv.html)
 - [Politique de confidentialité (RGPD)](https://kyran-jeu.fr/confidentialite.html)
 
-## Blog — 57 guides
+## Blog — 58 guides
 
 - [Index du blog](https://kyran-jeu.fr/blog/)
 - [Flux RSS](https://kyran-jeu.fr/blog/feed.xml)
@@ -133,6 +133,7 @@
 
 ## Blog : Cadeaux
 
+- [Cadeau pour les grands-parents : 6 jeux de cartes à jouer ensemble](https://kyran-jeu.fr/blog/cadeau-grands-parents-jeu-de-cartes.html): 6 jeux comparés
 - [Jeux de cartes pour enfants de 6 et 7 ans : 6 idées de cadeau pour Noël](https://kyran-jeu.fr/blog/jeux-cartes-6-7-ans.html): 6 jeux comparés
 - [Cadeau de Noël de dernière minute : 6 jeux de cartes, et quoi faire après le 16 décembre](https://kyran-jeu.fr/blog/cadeau-noel-derniere-minute.html): 6 jeux comparés
 - [Idées cadeaux jeu de cartes : 7 jeux selon la personne à qui l’offrir](https://kyran-jeu.fr/blog/idees-cadeaux-jeu-de-cartes.html): 7 jeux comparés
@@ -239,7 +240,7 @@ Chaque joueur place une carte sur son front, visible des autres et cachée de lu
 - KYRAN est-il un jeu de hasard ? Non, surtout de stratégie : sur 10 000 parties simulées, un joueur de niveau maître gagne 7,6 fois plus souvent qu'un novice, et aucune place à table ne donne d'avantage notable : https://kyran-jeu.fr/simulation.html
 - Comment gagner à KYRAN ? Parier juste plutôt que gros (3 grosses cartes en main : 42 à 50 % de paris exacts, aucune : 71 à 74 %), garder petites cartes et Mystique pour la fin, prendre la tête tôt et ne jamais laisser filer deux Vies : https://kyran-jeu.fr/simulation.html
 
-## Résumé des 57 guides du blog
+## Résumé des 58 guides du blog
 
 ### Jeux de cartes pour Noël en famille : 7 jeux à sortir après le repas, avec prix datés
 
@@ -276,6 +277,12 @@ Chaque joueur place une carte sur son front, visible des autres et cachée de lu
 - URL : https://kyran-jeu.fr/blog/cadeau-noel-derniere-minute.html
 - Résumé : Il reste quelques jours avant Noël ? Six jeux de cartes à règle courte, les dates de livraison à respecter et le bon cadeau à imprimer après le 16 décembre.
 - Jeux comparés : KYRAN (3 à 6 joueurs, ~30 min, Plis et paris) ; Skyjo (2 à 8 joueurs, ~30 min, Score et chance) ; Uno (2 à 10 joueurs, ~20 min, Défausse) ; Dobble (2 à 8 joueurs, ~15 min, Réflexe) ; Llama (2 à 6 joueurs, ~20 min, Défausse, petit format) ; Monopoly Deal (2 à 5 joueurs, ~15 min, Collection, négociation)
+
+### Cadeau pour les grands-parents : 6 jeux de cartes à jouer ensemble
+
+- URL : https://kyran-jeu.fr/blog/cadeau-grands-parents-jeu-de-cartes.html
+- Résumé : Quel jeu de cartes offrir à ses grands-parents ? Six jeux à règle claire, à jouer avec les petits-enfants, et les dates de commande avant Noël.
+- Jeux comparés : The Game (1 à 5 joueurs, ~20 min, Coopératif) ; No Thanks! (3 à 7 joueurs, ~20 min, Pari léger) ; Skyjo (2 à 8 joueurs, ~30 min, Score et chance) ; Uno (2 à 10 joueurs, ~20 min, Défausse) ; 6 qui prend ! (2 à 10 joueurs, ~45 min, Rangées et pénalités) ; KYRAN (3 à 6 joueurs, ~30 min, Plis et paris)
 
 ### Jeux de cartes originaux : 7 boîtes qui changent les habitudes de la table
 

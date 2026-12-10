@@ -2,7 +2,7 @@ export default {
   slug: 'jeux-cartes-adultes',
   title: 'Jeux de cartes pour adultes : 7 jeux sans humour gras, classés par ce que la table attend',
   shortTitle: 'Jeux de cartes adultes',
-  metaTitle: 'Jeu de cartes pour adultes : 7 jeux pour parier, bluffer, coopérer',
+  metaTitle: 'Jeu de cartes pour adultes : 7 jeux malins sans humour gras',
   description: `Sept jeux de cartes pour adultes sans humour gras (Wizard, Coup, Skull, The Crew, KYRAN…) : joueurs, durée et défauts de chacun, selon votre table.`,
   category: 'Soirée',
   date: '2026-09-11',

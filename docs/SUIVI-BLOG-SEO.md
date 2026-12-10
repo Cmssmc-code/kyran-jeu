@@ -42,6 +42,7 @@ Un titre (`metaTitle` et `description`) ne se retouche pas avant 28 jours. Réé
 
 | Date | Page | Requête n° 1 | Ancien `metaTitle` | Nouveau `metaTitle` | Réévaluer le |
 |---|---|---|---|---|---|
+| 2026-12-10 | `/blog/jeux-cartes-adultes.html` | jeux de cartes adultes (position 31, 0 clic sur 28 jours au 08/12) | Jeu de cartes pour adultes : 7 jeux pour parier, bluffer, coopérer | Jeu de cartes pour adultes : 7 jeux malins sans humour gras | 2027-01-07 (mesure de position le 2026-12-24) |
 | 2026-11-09 | `/blog/alternatives-uno.html` | alternative uno (ex aequo avec « jeu comme le uno ») | Alternatives à Uno : 8 jeux de cartes plus fun en 2026 | Alternative à Uno : 8 jeux de cartes, dès 6 ans ou entre adultes | 2026-12-07 |
 | 2026-11-09 | `/blog/jeux-cartes-adultes.html` | jeu de cartes pour adultes | Jeux de cartes pour adultes : 7 choix selon la table | Jeu de cartes pour adultes : 7 jeux pour parier, bluffer, coopérer | 2026-12-07 |
 | 2026-10-08 à 11 | `/tarot-africain.html`, autres pages (rapport du 13 octobre) | voir `docs/rapports/seo-mesure-2026-10-18.md` | — | — | 2026-11-05 |

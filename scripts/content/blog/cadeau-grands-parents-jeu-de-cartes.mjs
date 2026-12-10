@@ -16,7 +16,7 @@ export default {
     numbered: false,
     answerFirst: true,
     criteriaAfter: true,
-    criteriaShort: `Les quatre repères`,
+    criteriaShort: `Les six repères`,
     compare: { position: 'after' },
     groups: [
       {
@@ -39,7 +39,7 @@ export default {
     related: `Pour continuer`
   },
   criteria: {
-    heading: `Quatre repères pour choisir`,
+    heading: `Six repères pour choisir`,
     html: `<p>Il n’existe pas de jeu « de grands-parents » : chacun a ses goûts et ses habitudes. Ces repères portent sur le jeu et la table, jamais sur les capacités de quelqu’un.</p>
 <h3>La règle d’abord</h3>
 <p>Un cadeau se déballe devant tout le monde et se joue souvent dans l’heure. Choisissez un jeu dont la règle se résume en une ou deux phrases, et dont le livret reste lisible : une règle qu’il faut relire trois fois pour la comprendre fait rarement rejouer.</p>
@@ -105,7 +105,7 @@ export default {
       type: `Rangées et pénalités`,
       pick: `Pour une grande tablée aux fêtes de famille`,
       paragraphs: [
-        `Chacun choisit une carte en secret, puis toutes sont révélées ensemble et rangées en colonnes ; celui qui pose la sixième carte d’une colonne la ramasse, avec ses pénalités. Personne n’attend son tour, ce qui convient aux grandes tables.`,
+        `Chacun choisit une carte en secret, puis toutes sont révélées ensemble et rangées en colonnes ; celui qui pose la sixième carte d’une colonne ramasse les cinq premières, avec leurs pénalités. Personne n’attend son tour, ce qui convient aux grandes tables.`,
         `La fiche indique deux à dix joueurs, dès dix ans, environ quarante-cinq minutes. Le prix se relève sur la fiche du vendeur le jour de l’achat. Limite : la règle demande une première partie d’apprentissage, et la durée en fait un jeu d’après-midi plutôt que de fin de repas.`,
         `La première partie peut se jouer en cartes visibles : chacun annonce la carte qu’il choisirait, ce qui permet de comprendre le principe des colonnes sans subir de pénalité. Dès la deuxième manche, on passe aux choix secrets, et l’ambiance autour de la table change nettement.`
       ]
@@ -117,7 +117,7 @@ export default {
       pick: `Pour un trio ou une tablée qui aime anticiper`,
       paragraphs: [
         `KYRAN, notre jeu, se joue de trois à six, dès huit ans, en une demi-heure environ, avec 45 cartes : chacun annonce le nombre de plis qu’il pense remporter, et un pari raté coûte autant de cartes Vie que l’écart. Il convient à qui aime réfléchir sans avoir à mémoriser beaucoup de choses.`,
-        `Il coûte 9,99 € sur <a class="text-link" href="https://kyran-jeu.fr/commander.html?utm_source=blog&utm_medium=article&utm_content=cadeau-grands-parents-jeu-de-cartes">la page Commander</a>. Limite : il ne se joue pas à deux, et il se range mal parmi les jeux sans pari, car il faut accepter de se tromper dans ses annonces. Les <a class="text-link" href="/regle.html">règles</a> se lisent en quelques minutes avant de l’emballer, ce qui permet de l’expliquer soi-même le jour du cadeau.`,
+        `Il coûte 9,99 € sur <a class="text-link" href="https://kyran-jeu.fr/commander.html?utm_source=blog&utm_medium=article&utm_content=cadeau-grands-parents-jeu-de-cartes">la page Commander</a>. Limite : il ne se joue pas à deux, et il faut accepter de se tromper dans ses annonces, ce qui peut dérouter ceux qui n’ont jamais parié aux cartes. Les <a class="text-link" href="/regle.html">règles</a> se lisent en quelques minutes avant de l’emballer, ce qui permet de l’expliquer soi-même le jour du cadeau.`,
         `Pour la première partie, jouez une manche en annonçant vos paris à voix haute, cartes en main, avant de passer au jeu normal : cela rassure ceux qui n’ont jamais joué à un jeu de paris et montre vite comment se comptent les plis remportés par chacun.`
       ]
     }

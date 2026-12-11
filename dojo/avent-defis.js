@@ -80,7 +80,7 @@ export const DEFIS = [
       '2': ['n27', 'n31', 'n12', 'n22']
     },
     reponse: 2,
-    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 5 ou ton 18, c'est 2 plis sûrs ; ouvrir avec ton 26 ou ton 32, seulement 1 pli. Joue au mieux, tous les autres contre toi : 2 plis."
+    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 5 ou ton 18, c'est 2 tours sûrs ; ouvrir avec ton 26 ou ton 32, seulement 1 tour. Joue au mieux, tous les autres contre toi : 2 tours."
   },
   {
     jour: 4,
@@ -95,7 +95,7 @@ export const DEFIS = [
       '3': ['n19', 'n7', 'n27', 'n23']
     },
     reponse: 1,
-    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 3 ou ton 12, c'est 1 pli sûr ; ouvrir avec ton 26 ou ton 34, seulement 0 pli. Joue au mieux, tous les autres contre toi : 1 pli."
+    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 3 ou ton 12, c'est 1 tour sûr ; ouvrir avec ton 26 ou ton 34, seulement 0 tour. Joue au mieux, tous les autres contre toi : 1 tour."
   },
   {
     jour: 5,
@@ -109,7 +109,7 @@ export const DEFIS = [
       '2': ['n10', 'n25', 'n30', 'n35', 'n32']
     },
     reponse: 2,
-    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 1, ton 13 ou ton 16, c'est 2 plis sûrs ; ouvrir avec ton 31 ou ton 33, seulement 1 pli. Joue au mieux, tous les autres contre toi : 2 plis."
+    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 1, ton 13 ou ton 16, c'est 2 tours sûrs ; ouvrir avec ton 31 ou ton 33, seulement 1 tour. Joue au mieux, tous les autres contre toi : 2 tours."
   },
   {
     jour: 6,
@@ -124,7 +124,7 @@ export const DEFIS = [
       '3': ['n10', 'n22', 'n36', 'n30']
     },
     reponse: 1,
-    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 2, ton 16 ou ton 20, c'est 1 pli sûr ; ouvrir avec ton 28, seulement 0 pli. Joue au mieux, tous les autres contre toi : 1 pli."
+    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 2, ton 16 ou ton 20, c'est 1 tour sûr ; ouvrir avec ton 28, seulement 0 tour. Joue au mieux, tous les autres contre toi : 1 tour."
   },
   {
     jour: 7,
@@ -138,7 +138,7 @@ export const DEFIS = [
       '2': ['n15', 'n20', 'n23', 'n29', 'n36']
     },
     reponse: 2,
-    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 10, ton 16 ou ton 18, c'est 2 plis sûrs ; ouvrir avec ton 24 ou ton 35, seulement 1 pli. Joue au mieux, tous les autres contre toi : 2 plis."
+    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 10, ton 16 ou ton 18, c'est 2 tours sûrs ; ouvrir avec ton 24 ou ton 35, seulement 1 tour. Joue au mieux, tous les autres contre toi : 2 tours."
   },
   {
     jour: 8,
@@ -153,7 +153,7 @@ export const DEFIS = [
       '3': ['n2', 'n11', 'n18', 'n24']
     },
     reponse: 1,
-    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 6, ton 23, ton 28 ou ta Mystique à 37, c'est 1 pli sûr ; ouvrir avec ta Mystique à 0, seulement 0 pli. Joue au mieux, tous les autres contre toi : 1 pli."
+    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 6, ton 23, ton 28 ou ta Mystique à 37, c'est 1 tour sûr ; ouvrir avec ta Mystique à 0, seulement 0 tour. Joue au mieux, tous les autres contre toi : 1 tour."
   },
   {
     jour: 9,
@@ -167,7 +167,7 @@ export const DEFIS = [
       '2': ['n2', 'n15', 'n11', 'n35', 'n24']
     },
     reponse: 2,
-    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 25 ou ton 27, c'est 2 plis sûrs ; ouvrir avec ta Mystique à 0, seulement 0 pli. Joue au mieux, tous les autres contre toi : 2 plis."
+    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 25 ou ton 27, c'est 2 tours sûrs ; ouvrir avec ta Mystique à 0, seulement 0 tour. Joue au mieux, tous les autres contre toi : 2 tours."
   },
   {
     jour: 10,
@@ -182,7 +182,7 @@ export const DEFIS = [
       '3': ['n10', 'n20', 'n25', 'n16']
     },
     reponse: 1,
-    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 29, ton 33 ou ton 35, c'est 1 pli sûr ; ouvrir avec ton 7, seulement 0 pli. Joue au mieux, tous les autres contre toi : 1 pli."
+    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 29, ton 33 ou ton 35, c'est 1 tour sûr ; ouvrir avec ton 7, seulement 0 tour. Joue au mieux, tous les autres contre toi : 1 tour."
   },
   {
     jour: 11,
@@ -197,7 +197,7 @@ export const DEFIS = [
       '3': ['n14', 'n7', 'n11', 'n28']
     },
     reponse: 1,
-    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 17 ou ton Pouvoir 20, c'est 1 pli sûr ; ouvrir avec ton 6 ou ton 34, seulement 0 pli. Joue au mieux, tous les autres contre toi : 1 pli."
+    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 17 ou ton Pouvoir 20, c'est 1 tour sûr ; ouvrir avec ton 6 ou ton 34, seulement 0 tour. Joue au mieux, tous les autres contre toi : 1 tour."
   },
   {
     jour: 12,
@@ -211,7 +211,7 @@ export const DEFIS = [
       '2': ['n10', 'n21', 'n24', 'n6', 'n28']
     },
     reponse: 1,
-    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 11, ton 15, ton 19 ou ton 33, c'est 1 pli sûr ; ouvrir avec ton 25, seulement 0 pli. Joue au mieux, tous les autres contre toi : 1 pli."
+    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 11, ton 15, ton 19 ou ton 33, c'est 1 tour sûr ; ouvrir avec ton 25, seulement 0 tour. Joue au mieux, tous les autres contre toi : 1 tour."
   },
   {
     jour: 13,
@@ -226,7 +226,7 @@ export const DEFIS = [
       '3': ['n1', 'n12', 'n2', 'n6']
     },
     reponse: 2,
-    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 21, ton 23 ou ton 32, c'est 2 plis sûrs ; ouvrir avec ton Pouvoir 3, seulement 1 pli. Joue au mieux, tous les autres contre toi : 2 plis."
+    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 21, ton 23 ou ton 32, c'est 2 tours sûrs ; ouvrir avec ton Pouvoir 3, seulement 1 tour. Joue au mieux, tous les autres contre toi : 2 tours."
   },
   {
     jour: 14,
@@ -241,7 +241,7 @@ export const DEFIS = [
       '3': ['n8', 'n6', 'n30', 'n17']
     },
     reponse: 1,
-    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 2, ton 22 ou ton 27, c'est 1 pli sûr ; ouvrir avec ton 33, seulement 0 pli. Joue au mieux, tous les autres contre toi : 1 pli."
+    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 2, ton 22 ou ton 27, c'est 1 tour sûr ; ouvrir avec ton 33, seulement 0 tour. Joue au mieux, tous les autres contre toi : 1 tour."
   },
   {
     jour: 15,
@@ -256,7 +256,7 @@ export const DEFIS = [
       '3': ['n12', 'n18', 'n2', 'n17']
     },
     reponse: 2,
-    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 22, ton 25 ou ta Mystique à 37, c'est 2 plis sûrs ; ouvrir avec ton Pouvoir 3 ou ta Mystique à 0, seulement 1 pli. Joue au mieux, tous les autres contre toi : 2 plis."
+    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 22, ton 25 ou ta Mystique à 37, c'est 2 tours sûrs ; ouvrir avec ton Pouvoir 3 ou ta Mystique à 0, seulement 1 tour. Joue au mieux, tous les autres contre toi : 2 tours."
   },
   {
     jour: 16,
@@ -271,7 +271,7 @@ export const DEFIS = [
       '3': ['n28', 'n1', 'n6', 'n33']
     },
     reponse: 1,
-    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 11 ou ton 20, c'est 1 pli sûr ; ouvrir avec ton Pouvoir 27 ou ton 30, seulement 0 pli. Joue au mieux, tous les autres contre toi : 1 pli."
+    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 11 ou ton 20, c'est 1 tour sûr ; ouvrir avec ton Pouvoir 27 ou ton 30, seulement 0 tour. Joue au mieux, tous les autres contre toi : 1 tour."
   },
   {
     jour: 17,
@@ -287,7 +287,7 @@ export const DEFIS = [
       '4': ['n4', 'n30', 'n5', 'n6']
     },
     reponse: 1,
-    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 9, ton 11 ou ton 22, c'est 1 pli sûr ; ouvrir avec ton Pouvoir 34, seulement 0 pli. Joue au mieux, tous les autres contre toi : 1 pli."
+    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 9, ton 11 ou ton 22, c'est 1 tour sûr ; ouvrir avec ton Pouvoir 34, seulement 0 tour. Joue au mieux, tous les autres contre toi : 1 tour."
   },
   {
     jour: 18,
@@ -301,7 +301,7 @@ export const DEFIS = [
       '2': ['n34', 'n4', 'n16', 'n8', 'n2']
     },
     reponse: 2,
-    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 5, ton 19, ton Pouvoir 20, ton 27 ou ta Mystique à 37, c'est 2 plis sûrs ; ouvrir avec ta Mystique à 0, seulement 1 pli. Joue au mieux, tous les autres contre toi : 2 plis."
+    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 5, ton 19, ton Pouvoir 20, ton 27 ou ta Mystique à 37, c'est 2 tours sûrs ; ouvrir avec ta Mystique à 0, seulement 1 tour. Joue au mieux, tous les autres contre toi : 2 tours."
   },
   {
     jour: 19,
@@ -316,7 +316,7 @@ export const DEFIS = [
       '3': ['n31', 'n14', 'n8', 'n5']
     },
     reponse: 2,
-    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 10, c'est 2 plis sûrs ; ouvrir avec ton Pouvoir 20, ton 35 ou ton 36, seulement 1 pli. Joue au mieux, tous les autres contre toi : 2 plis."
+    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 10, c'est 2 tours sûrs ; ouvrir avec ton Pouvoir 20, ton 35 ou ton 36, seulement 1 tour. Joue au mieux, tous les autres contre toi : 2 tours."
   },
   {
     jour: 20,
@@ -331,7 +331,7 @@ export const DEFIS = [
       '3': ['n4', 'n7', 'n26', 'n27']
     },
     reponse: 2,
-    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 5, ton 30, ton 34 ou ta Mystique à 37, c'est 2 plis sûrs ; ouvrir avec ta Mystique à 0, seulement 1 pli. Joue au mieux, tous les autres contre toi : 2 plis."
+    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 5, ton 30, ton 34 ou ta Mystique à 37, c'est 2 tours sûrs ; ouvrir avec ta Mystique à 0, seulement 1 tour. Joue au mieux, tous les autres contre toi : 2 tours."
   },
   {
     jour: 21,
@@ -346,7 +346,7 @@ export const DEFIS = [
       '3': ['n8', 'n22', 'n7', 'n3']
     },
     reponse: 2,
-    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 19 ou ta Mystique à 37, c'est 2 plis sûrs ; ouvrir avec ton Pouvoir 3, ton 28 ou ta Mystique à 0, seulement 1 pli. Joue au mieux, tous les autres contre toi : 2 plis."
+    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 19 ou ta Mystique à 37, c'est 2 tours sûrs ; ouvrir avec ton Pouvoir 3, ton 28 ou ta Mystique à 0, seulement 1 tour. Joue au mieux, tous les autres contre toi : 2 tours."
   },
   {
     jour: 22,
@@ -360,7 +360,7 @@ export const DEFIS = [
       '2': ['m', 'n17', 'n2', 'n28', 'n8']
     },
     reponse: 2,
-    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 18, ton 29 ou ton 32, c'est 2 plis sûrs ; ouvrir avec ton Pouvoir 3 ou ton 22, seulement 1 pli. Joue au mieux, tous les autres contre toi : 2 plis."
+    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 18, ton 29 ou ton 32, c'est 2 tours sûrs ; ouvrir avec ton Pouvoir 3 ou ton 22, seulement 1 tour. Joue au mieux, tous les autres contre toi : 2 tours."
   },
   {
     jour: 23,
@@ -375,7 +375,7 @@ export const DEFIS = [
       '3': ['n18', 'n17', 'n10', 'n13']
     },
     reponse: 2,
-    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 5, ton 27, ton 28 ou ta Mystique à 37, c'est 2 plis sûrs ; ouvrir avec ta Mystique à 0, seulement 1 pli. Joue au mieux, tous les autres contre toi : 2 plis."
+    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 5, ton 27, ton 28 ou ta Mystique à 37, c'est 2 tours sûrs ; ouvrir avec ta Mystique à 0, seulement 1 tour. Joue au mieux, tous les autres contre toi : 2 tours."
   },
   {
     jour: 24,
@@ -390,7 +390,7 @@ export const DEFIS = [
       '3': ['p27', 'n17', 'n8', 'n31']
     },
     reponse: 1,
-    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 11, ton 29, ton 34 ou ta Mystique à 37, c'est 1 pli sûr ; ouvrir avec ta Mystique à 0, seulement 0 pli. Joue au mieux, tous les autres contre toi : 1 pli."
+    explication: "Tout se joue sur ta carte d'ouverture : ouvrir avec ton 11, ton 29, ton 34 ou ta Mystique à 37, c'est 1 tour sûr ; ouvrir avec ta Mystique à 0, seulement 0 tour. Joue au mieux, tous les autres contre toi : 1 tour."
   }
 ];
 

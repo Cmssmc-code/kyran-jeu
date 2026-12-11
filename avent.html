@@ -42,12 +42,12 @@
   <link rel="stylesheet" href="/css/motion.css?v=b238e66be0" />
   <script src="/js/motion.js?v=b238e66be0" defer></script>
   <script src="components.js?v=b238e66be0" defer></script>
-  <link rel="stylesheet" href="/dojo/avent.css?v=a2bcec8f54" />
+  <link rel="stylesheet" href="/dojo/avent.css?v=b81dfb9a09" />
   <link rel="modulepreload" href="/dojo/engine.js?v=617bc536b5" />
-  <link rel="modulepreload" href="/dojo/avent-defis.js?v=5c405fc17f" />
+  <link rel="modulepreload" href="/dojo/avent-defis.js?v=d683eef7eb" />
   <link rel="modulepreload" href="/dojo/avent-jeu.js?v=489fd67021" />
   <link rel="modulepreload" href="/dojo/avent-deroules.js?v=7ca1814520" />
-  <script type="module" src="/dojo/avent.js?v=8bd06fde71"></script>
+  <script type="module" src="/dojo/avent.js?v=2bc900c876"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -189,15 +189,17 @@
 
     <section class="av-section">
       <div class="container av-etroit">
-        <details class="av-regles">
-          <summary>Comment ça marche ?</summary>
-          <ul>
-            <li>À chaque <strong>tour</strong>, chaque joueur pose une carte. La plus forte gagne le tour.</li>
-            <li>Toutes les cartes sont visibles. Les autres joueurs jouent contre toi.</li>
-            <li>Devine combien de tours tu vas gagner, puis regarde la partie se jouer.</li>
-          </ul>
-          <p>Toutes les règles : <a href="/regle.html">la règle du jeu</a>.</p>
-        </details>
+        <!-- Règles de l'énigme : 3 phrases courtes au plus, sans mot du jeu non expliqué (« tour », jamais « pli »).
+             Seul endroit à modifier : dojo/avent.js recopie ce bloc au-dessus des cartes de chaque case. -->
+        <div class="av-regles" id="av-regles">
+          <p class="av-regles-titre">Comment ça marche ?</p>
+          <ol>
+            <li>Chaque joueur pose une carte. La plus forte gagne le tour.</li>
+            <li>Tu vois les cartes de tout le monde, et tous jouent contre toi.</li>
+            <li>Touche le nombre de tours que tu es sûr de gagner.</li>
+          </ol>
+          <a class="av-regles-lien" href="/regle.html">Lire toutes les règles du jeu KYRAN</a>
+        </div>
       </div>
     </section>
 

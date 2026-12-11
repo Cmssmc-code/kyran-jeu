@@ -5,13 +5,15 @@
  *   jouée, elle reste consultable ; pas jouée, elle est « manquée ». Les jours futurs restent
  *   verrouillés, même demandés par ?jour=.
  * - Avant le 1er décembre : défi d'essai jouable et compte à rebours.
- * - Ouverture animée au clic (porte, neige). Une consigne courte, ta main en grand, les autres en petit.
+ * - Ouverture animée au clic (porte, cartes qui arrivent une à une, 0,6 s au plus). En haut : nombre de
+ *   joueurs et règles de l'énigme (bloc #av-regles de avent.html), puis les mains nommées (« Toi »,
+ *   « Rival 1 »…), la question, une ligne par carte spéciale (ligneCarteSpeciale) et la réponse.
  * - Réponse en nombre de plis, avec une 2e chance (l'indice s'affiche après la 1re erreur), puis le
  *   verdict tout de suite ; la partie rejouée pli par pli vient sur demande (« Voir la partie » :
  *   avent-jeu.js, avent-deroules.js).
  * - Résultats gardés sur l'appareil (localStorage) ; « Défier un ami » partage le lien nu du jour
  *   kyran-jeu.fr/avent?jour=N (Web Share API ou presse-papiers).
- * - prefers-reduced-motion : ni porte, ni neige, ni déroulé animé.
+ * - prefers-reduced-motion : ni porte, ni cartes animées, ni étincelles, ni déroulé animé.
  * - Lien d’achat suivi (/commander.html?ref=avent, transmis à Stripe en client_reference_id) ;
  *   après une case réussie et jusqu'au 16/12, rappel de Noël avec utm_content=case-reussie.
  *
@@ -19,7 +21,7 @@
  * démarre que dans une page qui contient #avent.
  */
 import { cardById, POWERS } from './engine.js?v=617bc536b5';
-import { defiDuJour } from './avent-defis.js?v=5c405fc17f';
+import { defiDuJour } from './avent-defis.js?v=77fc4add3f';
 import { rejouer } from './avent-jeu.js?v=489fd67021';
 import { DEROULES } from './avent-deroules.js?v=7ca1814520';
 import { INDICES } from './avent-indices.js?v=2fc128f3bc';
@@ -187,6 +189,41 @@ const CONSIGNES = {
   1: 'Tu commences. Combien de tours es-tu sûr de gagner, même contre tous ?'
 };
 
+// Même numérotation que les explications : joueur 1 à ta gauche, puis dans le sens des aiguilles d'une montre.
+const nomJoueur = (pid) => (pid === 0 ? 'Toi' : 'Rival ' + pid);
+
+/** Accroche en haut de chaque case. */
+const ACCROCHE = 'Une énigme de cartes, 1 minute pour jouer';
+/** Sous le résultat (cases 1 à 24 : le concours compte chaque bonne réponse). */
+const LIGNE_CHANCE = 'Case réussie = 1 chance de gagner un KYRAN';
+
+/**
+ * Ce que fait chaque carte Pouvoir, en mots simples (pour toi, pour un rival). Le pouvoir, la
+ * valeur et le cas « sans effet » viennent des données du moteur (POWERS de engine.js).
+ */
+const POUVOIR_SIMPLE = {
+  clairvoyance: { toi: 'tu regardes en secret la plus forte carte d’un rival.', rival: 'il regarde en secret la plus forte carte d’un rival.' },
+  sceau: { toi: 'tu tires au hasard une carte d’un rival, qui doit la jouer tout de suite.', rival: 'il tire au hasard une carte d’un rival, qui doit la jouer tout de suite.' },
+  benediction: { toi: 'un rival doit jouer sa plus petite carte.', rival: 'un rival, peut-être toi, doit jouer sa plus petite carte.' },
+  voile: { toi: 'tu peux échanger sa valeur avec une carte déjà posée par un rival.', rival: 'il peut échanger sa valeur avec une carte déjà posée par un autre joueur, peut-être toi.' }
+};
+const SANS_EFFET = { last: ' Sans effet si elle est posée en dernier.', first: ' Sans effet si elle est posée en premier.' };
+
+/** Ligne qui explique une carte spéciale (Pouvoir ou Mystique) d'une main ; null pour une carte Nombre. */
+export function ligneCarteSpeciale(id, pid) {
+  const card = cardById(id);
+  const toi = pid === 0;
+  if (card.kind === 'mystique') {
+    return (toi ? 'Ta carte Mystique' : nomJoueur(pid) + ' a la carte Mystique') + ' : elle vaut 0 ou ' + card.value + ', au choix.';
+  }
+  if (card.kind !== 'power') return null;
+  const def = POWERS[card.power];
+  const simple = POUVOIR_SIMPLE[card.power];
+  const effet = simple ? (toi ? simple.toi : simple.rival) : def.text;
+  return (toi ? 'Ta carte Pouvoir ' + card.value : nomJoueur(pid) + ' a une carte Pouvoir ' + card.value)
+    + ' : ' + effet + (SANS_EFFET[def.cancel] || '');
+}
+
 const CARD_DIR = '/dojo/img/cartes/';
 
 function cardImage(card) {
@@ -271,8 +308,6 @@ function compter(type) {
   } catch (e) { /* fetch indisponible */ }
 }
 
-// Même numérotation que les explications : joueur 1 à ta gauche, puis dans le sens des aiguilles d'une montre.
-const nomJoueur = (pid) => (pid === 0 ? 'Toi' : 'Joueur ' + pid);
 const calme = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const dateDuJour = (jour) => (jour === 1 ? '1er décembre' : jour + ' décembre');
 
@@ -283,13 +318,13 @@ function flocons(parent, n, classe) {
   for (let k = 0; k < n; k++) {
     const f = h('span', { class: 'av-flocon' });
     f.style.setProperty('--x', Math.round(Math.random() * 100) + '%');
-    f.style.setProperty('--d', (Math.random() * 0.5).toFixed(2) + 's');
-    f.style.setProperty('--t', (1.2 + Math.random() * 0.9).toFixed(2) + 's');
+    f.style.setProperty('--d', (Math.random() * 0.1).toFixed(2) + 's');
+    f.style.setProperty('--t', (0.4 + Math.random() * 0.1).toFixed(2) + 's');
     f.style.setProperty('--s', (4 + Math.random() * 6).toFixed(0) + 'px');
     nuee.appendChild(f);
   }
   parent.appendChild(nuee);
-  setTimeout(() => nuee.remove(), 2600);
+  setTimeout(() => nuee.remove(), 700);
 }
 
 function init(root) {
@@ -303,6 +338,9 @@ function init(root) {
   const bilan = h('p', { class: 'av-bilan' });
   const grille = h('ul', { class: 'av-grille', 'aria-label': 'Les 24 cases du calendrier' });
   const panneau = h('section', { class: 'av-defi', id: 'avent-defi', 'aria-live': 'polite' });
+  // Règles de l'énigme : écrites une seule fois dans avent.html (#av-regles), recopiées dans chaque case.
+  const reglesModele = document.getElementById('av-regles');
+  if (reglesModele) (reglesModele.closest('.av-section') || reglesModele).remove();
   // Inscrit sans chance : le bouton du concours ouvre la case du jour (06/12/2026 : 43 inscrits sur 117 sans case réussie).
   const concours = creerConcours(() => {
     const d = dateParis();
@@ -391,10 +429,30 @@ function init(root) {
     rendreGrille();
     rendrePanneau();
     if (porte) ouvrirPorte(jour);
-    if (defiler && panneau.scrollIntoView) panneau.scrollIntoView({ behavior: calme() ? 'auto' : 'smooth', block: 'start' });
+    if (porte && !calme()) panneau.classList.add('est-arrivee');
+    if (defiler) defilerVersCase();
   }
 
-  /** Porte qui s'ouvre sur le défi, avec un peu de neige (seulement au clic, jamais au chargement). */
+  /**
+   * Amène la case à l'écran : le haut de la case sous l'en-tête, et, si l'écran est trop court
+   * (téléphone), assez bas pour que les boutons de réponse ne passent pas sous la barre du bas.
+   * Défilement doux, immédiat si prefers-reduced-motion.
+   */
+  function defilerVersCase() {
+    if (typeof window.scrollTo !== 'function' || !panneau.getBoundingClientRect) return;
+    const entete = 68;
+    const barre = document.querySelector('.mobile-bottom-nav');
+    const basLibre = window.innerHeight - (barre && barre.getBoundingClientRect().top < window.innerHeight ? barre.offsetHeight : 0) - 10;
+    let cible = panneau.getBoundingClientRect().top - entete;
+    const choix = panneau.querySelector('.av-choix');
+    if (choix) {
+      const bas = choix.getBoundingClientRect().bottom - cible;
+      if (bas > basLibre) cible += bas - basLibre;
+    }
+    window.scrollTo({ top: Math.max(0, window.scrollY + cible), behavior: calme() ? 'auto' : 'smooth' });
+  }
+
+  /** Porte qui s'ouvre sur le défi (seulement au clic, jamais au chargement), en 0,5 s. */
   function ouvrirPorte(jour) {
     if (calme()) return;
     const porte = h('div', { class: 'av-porte', 'aria-hidden': 'true' }, [
@@ -404,19 +462,20 @@ function init(root) {
     ]);
     panneau.appendChild(porte);
     requestAnimationFrame(() => requestAnimationFrame(() => porte.classList.add('est-ouverte')));
-    setTimeout(() => porte.remove(), 1400);
-    flocons(panneau, 16, 'est-neige');
+    setTimeout(() => porte.remove(), 650);
   }
 
   function rendrePanneau() {
     const monJeton = ++jeton;
     const enCours = () => monJeton === jeton;
     panneau.textContent = '';
+    panneau.classList.remove('est-arrivee');
     const jour = actif;
     if (demande && !caseOuverte(demande, today) && demande >= 1 && demande <= DERNIER_JOUR && jour !== demande) {
       panneau.appendChild(h('p', { class: 'av-note', text: 'La case ' + demande + ' s’ouvre le ' + dateDuJour(demande) + '.' }));
     }
     const defi = defiDuJour(jour);
+    panneau.appendChild(h('p', { class: 'av-accroche', text: ACCROCHE }));
     panneau.appendChild(h('h2', { class: 'av-titre', text: jour === 0 ? 'Défi d’entraînement' : 'Case du ' + dateDuJour(jour) }));
     if (!defi) {
       panneau.appendChild(h('p', { class: 'av-bientot', text: 'Bientôt prêt. Reviens un peu plus tard !' }));
@@ -428,29 +487,55 @@ function init(root) {
     }
     const ouvreur = (defi.donneur + 1) % defi.joueurs;
     const consigne = CONSIGNES[jour] || ((ouvreur === 0 ? 'Tu commences. ' : nomJoueur(ouvreur) + ' commence. ') + QUESTION);
-    panneau.appendChild(h('p', { class: 'av-consigne', text: consigne }));
 
-    // Ta main en grand, les autres en petit.
+    // Nombre de joueurs, puis les règles de l'énigme (bloc #av-regles de avent.html), avant les cartes.
+    const rivaux = defi.joueurs - 1;
+    panneau.appendChild(h('p', { class: 'av-table-info' }, [
+      h('span', { class: 'av-pastille', text: defi.joueurs + ' joueurs' }),
+      h('span', { text: 'toi et ' + rivaux + (rivaux > 1 ? ' rivaux' : ' rival') + ', ' + defi.cartes + ' cartes chacun' })
+    ]));
+    if (reglesModele) {
+      const regles = reglesModele.cloneNode(true);
+      regles.removeAttribute('id');
+      panneau.appendChild(regles);
+    }
+
+    // Chaque main porte son nom : la tienne en grand, les autres en petit. Les cartes arrivent une à une.
     const cartesEnMain = {};
+    const lignesSpeciales = [];
+    let rang = 0;
     const main = (pid) => {
       const bloc = h('div', { class: 'av-main' + (pid === 0 ? ' av-main--toi' : '') });
-      bloc.appendChild(h('p', { class: 'av-main-nom', text: pid === 0 ? 'Tes cartes' : nomJoueur(pid) }));
+      bloc.appendChild(h('p', { class: 'av-main-nom', text: nomJoueur(pid) }));
       const cartes = h('div', { class: 'av-cartes' });
       const ids = defi.mains[pid] || [];
       for (let k = 0; k < defi.cartes; k++) {
         const el = cardEl(ids[k], !ids[k]);
-        if (ids[k]) cartesEnMain[ids[k]] = el;
+        el.style.setProperty('--i', String(rang++));
+        if (ids[k]) {
+          cartesEnMain[ids[k]] = el;
+          const ligne = ligneCarteSpeciale(ids[k], pid);
+          if (ligne) lignesSpeciales.push(ligne);
+        }
         cartes.appendChild(el);
       }
       bloc.appendChild(cartes);
       return bloc;
     };
+    const maMain = main(0);
     const autres = h('div', { class: 'av-autres' });
     for (let pid = 1; pid < defi.joueurs; pid++) autres.appendChild(main(pid));
-    panneau.append(main(0), autres);
+    panneau.append(maMain, autres);
+
+    // La question, ce que font les cartes spéciales, puis la réponse juste dessous.
+    panneau.appendChild(h('p', { class: 'av-consigne', text: consigne }));
+    if (lignesSpeciales.length) {
+      panneau.appendChild(h('ul', { class: 'av-speciales' }, lignesSpeciales.map(t => h('li', { text: t }))));
+    }
+    panneau.appendChild(h('p', { class: 'av-reponse-titre', id: 'av-reponse-titre', text: 'Ta réponse : combien de tours ?' }));
 
     // Réponse : une 2e chance avec l'indice.
-    const choix = h('div', { class: 'av-choix', role: 'group', 'aria-label': 'Ta réponse, en nombre de tours' });
+    const choix = h('div', { class: 'av-choix', role: 'group', 'aria-labelledby': 'av-reponse-titre' });
     for (let b = 0; b <= defi.cartes; b++) {
       const btn = h('button', { type: 'button', class: 'av-rep', text: String(b), 'aria-label': b + (b > 1 ? ' tours' : ' tour') });
       btn.addEventListener('click', () => repondre(b));
@@ -599,11 +684,14 @@ function init(root) {
       const ok = r.ok;
       choix.querySelectorAll('button').forEach((btn, i) => btn.classList.toggle('est-bonne', i === defi.reponse));
       verdict.textContent = '';
+      const anime = !ancien && !calme();
       const plis = defi.reponse + (defi.reponse > 1 ? ' tours' : ' tour');
-      verdict.appendChild(h('p', { class: 'av-resultat ' + (ok ? 'est-ok' : 'est-ko') }, [
+      if (anime && ok) choix.children[r.choix]?.classList.add('est-pop');
+      verdict.appendChild(h('p', { class: 'av-resultat ' + (ok ? 'est-ok' : 'est-ko') + (anime ? ' est-anime' : '') }, [
         h('span', { class: 'av-resultat-emoji', 'aria-hidden': 'true', text: ok ? '⭐' : '🎄' }),
         h('span', { text: ok ? 'Bravo, ' + plis + ' !' : 'Raté : c’était ' + plis + '.' })
       ]));
+      if (jour !== 0) verdict.appendChild(h('p', { class: 'av-chance', text: LIGNE_CHANCE }));
       if (ok && !ancien) flocons(verdict, 18, 'est-etincelles');
       verdict.appendChild(h('p', { class: 'av-explication', text: defi.explication }));
       noel.hidden = !(ok && rappelNoelActif(dateParis()));

@@ -23,7 +23,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
   - Joueur 2 : n25, n9, n1
 - Question : Combien de tours fais-tu ?
 - Réponse : 2
-- Explication : Ton 36 gagne toujours. Le 30 de Joueur 1 bat ton 26 ou ton 10, mais une seule fois, et le 25 de Joueur 2 ne bat que ton 10. Quoi qu'ils fassent, tu gardes de quoi gagner un deuxième tour : 2.
+- Explication : Ton 36 gagne toujours. Le 30 de Rival 1 bat ton 26 ou ton 10, mais une seule fois, et le 25 de Rival 2 ne bat que ton 10. Quoi qu'ils fassent, tu gardes de quoi gagner un deuxième tour : 2.
 - Contrôle : 2 tours au mieux contre tous (game designer, solveur, 30/11/2026).
 
 ## Jour 2
@@ -53,7 +53,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
   - Joueur 2 : n27, n31, n12, n22
 - Question : Combien de tours fais-tu ?
 - Réponse : 2
-- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 5 ou ton 18, c'est 2 plis sûrs ; ouvrir avec ton 26 ou ton 32, seulement 1 pli. Joue au mieux, tous les autres contre toi : 2 plis.
+- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 5 ou ton 18, c'est 2 tours sûrs ; ouvrir avec ton 26 ou ton 32, seulement 1 tour. Joue au mieux, tous les autres contre toi : 2 tours.
 - Contrôle : 2 plis au mieux contre tous ; de 1 à 3 si tout le monde joue n'importe comment (game designer, solveur, 02/12/2026).
 
 ## Jour 4
@@ -69,7 +69,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
   - Joueur 3 : n19, n7, n27, n23
 - Question : Combien de tours fais-tu ?
 - Réponse : 1
-- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 3 ou ton 12, c'est 1 pli sûr ; ouvrir avec ton 26 ou ton 34, seulement 0 pli. Joue au mieux, tous les autres contre toi : 1 pli.
+- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 3 ou ton 12, c'est 1 tour sûr ; ouvrir avec ton 26 ou ton 34, seulement 0 tour. Joue au mieux, tous les autres contre toi : 1 tour.
 - Contrôle : 1 pli au mieux contre tous ; de 0 à 3 si tout le monde joue n'importe comment (game designer, solveur, 02/12/2026).
 
 ## Jour 5
@@ -84,7 +84,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
   - Joueur 2 : n10, n25, n30, n35, n32
 - Question : Combien de tours fais-tu ?
 - Réponse : 2
-- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 1, ton 13 ou ton 16, c'est 2 plis sûrs ; ouvrir avec ton 31 ou ton 33, seulement 1 pli. Joue au mieux, tous les autres contre toi : 2 plis.
+- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 1, ton 13 ou ton 16, c'est 2 tours sûrs ; ouvrir avec ton 31 ou ton 33, seulement 1 tour. Joue au mieux, tous les autres contre toi : 2 tours.
 - Contrôle : 2 plis au mieux contre tous ; de 0 à 3 si tout le monde joue n'importe comment (game designer, solveur, 02/12/2026).
 
 ## Jour 6
@@ -100,7 +100,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
   - Joueur 3 : n10, n22, n36, n30
 - Question : Combien de tours fais-tu ?
 - Réponse : 1
-- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 2, ton 16 ou ton 20, c'est 1 pli sûr ; ouvrir avec ton 28, seulement 0 pli. Joue au mieux, tous les autres contre toi : 1 pli.
+- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 2, ton 16 ou ton 20, c'est 1 tour sûr ; ouvrir avec ton 28, seulement 0 tour. Joue au mieux, tous les autres contre toi : 1 tour.
 - Contrôle : 1 pli au mieux contre tous ; de 0 à 2 si tout le monde joue n'importe comment (game designer, solveur, 02/12/2026).
 
 ## Jour 7
@@ -115,7 +115,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
   - Joueur 2 : n15, n20, n23, n29, n36
 - Question : Combien de tours fais-tu ?
 - Réponse : 2
-- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 10, ton 16 ou ton 18, c'est 2 plis sûrs ; ouvrir avec ton 24 ou ton 35, seulement 1 pli. Joue au mieux, tous les autres contre toi : 2 plis.
+- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 10, ton 16 ou ton 18, c'est 2 tours sûrs ; ouvrir avec ton 24 ou ton 35, seulement 1 tour. Joue au mieux, tous les autres contre toi : 2 tours.
 - Contrôle : 2 plis au mieux contre tous ; de 0 à 3 si tout le monde joue n'importe comment (game designer, solveur, 02/12/2026).
 
 ## Jour 8
@@ -131,7 +131,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
   - Joueur 3 : n2, n11, n18, n24
 - Question : Combien de tours fais-tu ?
 - Réponse : 1
-- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 6, ton 23, ton 28 ou ta Mystique à 37, c'est 1 pli sûr ; ouvrir avec ta Mystique à 0, seulement 0 pli. Joue au mieux, tous les autres contre toi : 1 pli.
+- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 6, ton 23, ton 28 ou ta Mystique à 37, c'est 1 tour sûr ; ouvrir avec ta Mystique à 0, seulement 0 tour. Joue au mieux, tous les autres contre toi : 1 tour.
 - Contrôle : 1 pli au mieux contre tous ; de 0 à 3 si tout le monde joue n'importe comment (game designer, solveur, 02/12/2026).
 
 ## Jour 9
@@ -146,7 +146,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
   - Joueur 2 : n2, n15, n11, n35, n24
 - Question : Combien de tours fais-tu ?
 - Réponse : 2
-- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 25 ou ton 27, c'est 2 plis sûrs ; ouvrir avec ta Mystique à 0, seulement 0 pli. Joue au mieux, tous les autres contre toi : 2 plis.
+- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 25 ou ton 27, c'est 2 tours sûrs ; ouvrir avec ta Mystique à 0, seulement 0 tour. Joue au mieux, tous les autres contre toi : 2 tours.
 - Contrôle : 2 plis au mieux contre tous ; de 0 à 5 si tout le monde joue n'importe comment (game designer, solveur, 02/12/2026).
 
 ## Jour 10
@@ -162,7 +162,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
   - Joueur 3 : n10, n20, n25, n16
 - Question : Combien de tours fais-tu ?
 - Réponse : 1
-- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 29, ton 33 ou ton 35, c'est 1 pli sûr ; ouvrir avec ton 7, seulement 0 pli. Joue au mieux, tous les autres contre toi : 1 pli.
+- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 29, ton 33 ou ton 35, c'est 1 tour sûr ; ouvrir avec ton 7, seulement 0 tour. Joue au mieux, tous les autres contre toi : 1 tour.
 - Contrôle : 1 pli au mieux contre tous ; de 0 à 3 si tout le monde joue n'importe comment (game designer, solveur, 02/12/2026).
 
 ## Jour 11
@@ -178,7 +178,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
   - Joueur 3 : n14, n7, n11, n28
 - Question : Combien de tours fais-tu ?
 - Réponse : 1
-- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 17 ou ton Pouvoir 20, c'est 1 pli sûr ; ouvrir avec ton 6 ou ton 34, seulement 0 pli. Joue au mieux, tous les autres contre toi : 1 pli.
+- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 17 ou ton Pouvoir 20, c'est 1 tour sûr ; ouvrir avec ton 6 ou ton 34, seulement 0 tour. Joue au mieux, tous les autres contre toi : 1 tour.
 - Contrôle : 1 pli au mieux contre tous ; de 0 à 3 si tout le monde joue n'importe comment (game designer, solveur, 02/12/2026).
 
 ## Jour 12
@@ -193,7 +193,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
   - Joueur 2 : n10, n21, n24, n6, n28
 - Question : Combien de tours fais-tu ?
 - Réponse : 1
-- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 11, ton 15, ton 19 ou ton 33, c'est 1 pli sûr ; ouvrir avec ton 25, seulement 0 pli. Joue au mieux, tous les autres contre toi : 1 pli.
+- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 11, ton 15, ton 19 ou ton 33, c'est 1 tour sûr ; ouvrir avec ton 25, seulement 0 tour. Joue au mieux, tous les autres contre toi : 1 tour.
 - Contrôle : 1 pli au mieux contre tous ; de 0 à 4 si tout le monde joue n'importe comment (game designer, solveur, 02/12/2026).
 
 ## Jour 13
@@ -209,7 +209,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
   - Joueur 3 : n1, n12, n2, n6
 - Question : Combien de tours fais-tu ?
 - Réponse : 2
-- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 21, ton 23 ou ton 32, c'est 2 plis sûrs ; ouvrir avec ton Pouvoir 3, seulement 1 pli. Joue au mieux, tous les autres contre toi : 2 plis.
+- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 21, ton 23 ou ton 32, c'est 2 tours sûrs ; ouvrir avec ton Pouvoir 3, seulement 1 tour. Joue au mieux, tous les autres contre toi : 2 tours.
 - Contrôle : 2 plis au mieux contre tous ; de 1 à 3 si tout le monde joue n'importe comment (game designer, solveur, 02/12/2026).
 
 ## Jour 14
@@ -225,7 +225,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
   - Joueur 3 : n8, n6, n30, n17
 - Question : Combien de tours fais-tu ?
 - Réponse : 1
-- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 2, ton 22 ou ton 27, c'est 1 pli sûr ; ouvrir avec ton 33, seulement 0 pli. Joue au mieux, tous les autres contre toi : 1 pli.
+- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 2, ton 22 ou ton 27, c'est 1 tour sûr ; ouvrir avec ton 33, seulement 0 tour. Joue au mieux, tous les autres contre toi : 1 tour.
 - Contrôle : 1 pli au mieux contre tous ; de 0 à 3 si tout le monde joue n'importe comment (game designer, solveur, 02/12/2026).
 
 ## Jour 15
@@ -241,7 +241,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
   - Joueur 3 : n12, n18, n2, n17
 - Question : Combien de tours fais-tu ?
 - Réponse : 2
-- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 22, ton 25 ou ta Mystique à 37, c'est 2 plis sûrs ; ouvrir avec ton Pouvoir 3 ou ta Mystique à 0, seulement 1 pli. Joue au mieux, tous les autres contre toi : 2 plis.
+- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 22, ton 25 ou ta Mystique à 37, c'est 2 tours sûrs ; ouvrir avec ton Pouvoir 3 ou ta Mystique à 0, seulement 1 tour. Joue au mieux, tous les autres contre toi : 2 tours.
 - Contrôle : 2 plis au mieux contre tous ; de 0 à 4 si tout le monde joue n'importe comment (game designer, solveur, 02/12/2026).
 
 ## Jour 16
@@ -257,7 +257,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
   - Joueur 3 : n28, n1, n6, n33
 - Question : Combien de tours fais-tu ?
 - Réponse : 1
-- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 11 ou ton 20, c'est 1 pli sûr ; ouvrir avec ton Pouvoir 27 ou ton 30, seulement 0 pli. Joue au mieux, tous les autres contre toi : 1 pli.
+- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 11 ou ton 20, c'est 1 tour sûr ; ouvrir avec ton Pouvoir 27 ou ton 30, seulement 0 tour. Joue au mieux, tous les autres contre toi : 1 tour.
 - Contrôle : 1 pli au mieux contre tous ; de 0 à 3 si tout le monde joue n'importe comment (game designer, solveur, 02/12/2026).
 
 ## Jour 17
@@ -274,7 +274,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
   - Joueur 4 : n4, n30, n5, n6
 - Question : Combien de tours fais-tu ?
 - Réponse : 1
-- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 9, ton 11 ou ton 22, c'est 1 pli sûr ; ouvrir avec ton Pouvoir 34, seulement 0 pli. Joue au mieux, tous les autres contre toi : 1 pli.
+- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 9, ton 11 ou ton 22, c'est 1 tour sûr ; ouvrir avec ton Pouvoir 34, seulement 0 tour. Joue au mieux, tous les autres contre toi : 1 tour.
 - Contrôle : 1 pli au mieux contre tous ; de 0 à 2 si tout le monde joue n'importe comment (game designer, solveur, 02/12/2026).
 
 ## Jour 18
@@ -289,7 +289,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
   - Joueur 2 : n34, n4, n16, n8, n2
 - Question : Combien de tours fais-tu ?
 - Réponse : 2
-- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 5, ton 19, ton Pouvoir 20, ton 27 ou ta Mystique à 37, c'est 2 plis sûrs ; ouvrir avec ta Mystique à 0, seulement 1 pli. Joue au mieux, tous les autres contre toi : 2 plis.
+- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 5, ton 19, ton Pouvoir 20, ton 27 ou ta Mystique à 37, c'est 2 tours sûrs ; ouvrir avec ta Mystique à 0, seulement 1 tour. Joue au mieux, tous les autres contre toi : 2 tours.
 - Contrôle : 2 plis au mieux contre tous ; de 0 à 5 si tout le monde joue n'importe comment (game designer, solveur, 02/12/2026).
 
 ## Jour 19
@@ -305,7 +305,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
   - Joueur 3 : n31, n14, n8, n5
 - Question : Combien de tours fais-tu ?
 - Réponse : 2
-- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 10, c'est 2 plis sûrs ; ouvrir avec ton Pouvoir 20, ton 35 ou ton 36, seulement 1 pli. Joue au mieux, tous les autres contre toi : 2 plis.
+- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 10, c'est 2 tours sûrs ; ouvrir avec ton Pouvoir 20, ton 35 ou ton 36, seulement 1 tour. Joue au mieux, tous les autres contre toi : 2 tours.
 - Contrôle : 2 plis au mieux contre tous ; de 1 à 4 si tout le monde joue n'importe comment (game designer, solveur, 02/12/2026).
 
 ## Jour 20
@@ -321,7 +321,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
   - Joueur 3 : n4, n7, n26, n27
 - Question : Combien de tours fais-tu ?
 - Réponse : 2
-- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 5, ton 30, ton 34 ou ta Mystique à 37, c'est 2 plis sûrs ; ouvrir avec ta Mystique à 0, seulement 1 pli. Joue au mieux, tous les autres contre toi : 2 plis.
+- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 5, ton 30, ton 34 ou ta Mystique à 37, c'est 2 tours sûrs ; ouvrir avec ta Mystique à 0, seulement 1 tour. Joue au mieux, tous les autres contre toi : 2 tours.
 - Contrôle : 2 plis au mieux contre tous ; de 1 à 4 si tout le monde joue n'importe comment (game designer, solveur, 02/12/2026).
 
 ## Jour 21
@@ -337,7 +337,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
   - Joueur 3 : n8, n22, n7, n3
 - Question : Combien de tours fais-tu ?
 - Réponse : 2
-- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 19 ou ta Mystique à 37, c'est 2 plis sûrs ; ouvrir avec ton Pouvoir 3, ton 28 ou ta Mystique à 0, seulement 1 pli. Joue au mieux, tous les autres contre toi : 2 plis.
+- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 19 ou ta Mystique à 37, c'est 2 tours sûrs ; ouvrir avec ton Pouvoir 3, ton 28 ou ta Mystique à 0, seulement 1 tour. Joue au mieux, tous les autres contre toi : 2 tours.
 - Contrôle : 2 plis au mieux contre tous ; de 0 à 3 si tout le monde joue n'importe comment (game designer, solveur, 02/12/2026).
 
 ## Jour 22
@@ -352,7 +352,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
   - Joueur 2 : m, n17, n2, n28, n8
 - Question : Combien de tours fais-tu ?
 - Réponse : 2
-- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 18, ton 29 ou ton 32, c'est 2 plis sûrs ; ouvrir avec ton Pouvoir 3 ou ton 22, seulement 1 pli. Joue au mieux, tous les autres contre toi : 2 plis.
+- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 18, ton 29 ou ton 32, c'est 2 tours sûrs ; ouvrir avec ton Pouvoir 3 ou ton 22, seulement 1 tour. Joue au mieux, tous les autres contre toi : 2 tours.
 - Contrôle : 2 plis au mieux contre tous ; de 0 à 4 si tout le monde joue n'importe comment (game designer, solveur, 02/12/2026).
 
 ## Jour 23
@@ -368,7 +368,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
   - Joueur 3 : n18, n17, n10, n13
 - Question : Combien de tours fais-tu ?
 - Réponse : 2
-- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 5, ton 27, ton 28 ou ta Mystique à 37, c'est 2 plis sûrs ; ouvrir avec ta Mystique à 0, seulement 1 pli. Joue au mieux, tous les autres contre toi : 2 plis.
+- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 5, ton 27, ton 28 ou ta Mystique à 37, c'est 2 tours sûrs ; ouvrir avec ta Mystique à 0, seulement 1 tour. Joue au mieux, tous les autres contre toi : 2 tours.
 - Contrôle : 2 plis au mieux contre tous ; de 1 à 3 si tout le monde joue n'importe comment (game designer, solveur, 02/12/2026).
 
 ## Jour 24
@@ -384,5 +384,5 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
   - Joueur 3 : p27, n17, n8, n31
 - Question : Combien de tours fais-tu ?
 - Réponse : 1
-- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 11, ton 29, ton 34 ou ta Mystique à 37, c'est 1 pli sûr ; ouvrir avec ta Mystique à 0, seulement 0 pli. Joue au mieux, tous les autres contre toi : 1 pli.
+- Explication : Tout se joue sur ta carte d'ouverture : ouvrir avec ton 11, ton 29, ton 34 ou ta Mystique à 37, c'est 1 tour sûr ; ouvrir avec ta Mystique à 0, seulement 0 tour. Joue au mieux, tous les autres contre toi : 1 tour.
 - Contrôle : 1 pli au mieux contre tous ; de 0 à 4 si tout le monde joue n'importe comment (game designer, solveur, 02/12/2026).

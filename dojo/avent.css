@@ -174,7 +174,7 @@
   justify-content: flex-end;
   background: var(--k-terra, #B8432A);
   border: 3px solid var(--k-terra-dark, #8A3220);
-  transition: transform 0.85s cubic-bezier(0.55, 0.05, 0.35, 1), opacity 0.85s ease;
+  transition: transform 0.5s cubic-bezier(0.55, 0.05, 0.35, 1), opacity 0.5s ease;
   backface-visibility: hidden;
 }
 .av-porte-g { transform-origin: left center; border-right-width: 1px; }
@@ -265,7 +265,7 @@
   text-align: center;
   font-weight: 700;
 }
-.av-pose-valeur.est-change { animation: av-change 0.6s ease-out; }
+.av-pose-valeur.est-change { animation: av-change 0.45s ease-out; }
 .av-pose.est-gagnante { background: rgba(230, 171, 38, 0.28); box-shadow: 0 0 0 2px var(--k-saffron, #E6AB26); }
 .av-tapis-note { margin: 0.2rem 0 0.5rem; min-height: 1.4em; text-align: center; }
 .av-historique { margin: 0 0 0.6rem; padding-left: 0; list-style: none; font-size: 0.9rem; opacity: 0.9; }
@@ -273,7 +273,7 @@
 .av-passer[hidden] { display: none; }
 .av-carte.est-jouee { opacity: 0.3; filter: grayscale(1); transition: opacity 0.3s ease; }
 @keyframes av-pose { from { opacity: 0; transform: translateY(-18px) scale(0.92); } to { opacity: 1; transform: none; } }
-@keyframes av-change { 0% { transform: scale(1.6); background: var(--k-saffron, #E6AB26); } 100% { transform: scale(1); } }
+@keyframes av-change { 0% { transform: scale(1.6); } 100% { transform: scale(1); } }
 
 /* ── Médaille et partage ───────────────────────────────────────────────── */
 .av-medaille {
@@ -284,7 +284,7 @@
   font-weight: 700;
   font-size: 1.15rem;
 }
-.av-medaille-emoji { font-size: 2.2rem; line-height: 1; animation: av-medaille 0.7s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.av-medaille-emoji { font-size: 2.2rem; line-height: 1; animation: av-medaille 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
 @keyframes av-medaille { from { transform: scale(0) rotate(-30deg); } to { transform: none; } }
 .av-partage {
   margin: 0 0 1rem;
@@ -380,8 +380,7 @@
 .av-page .av-case.est-reussie .av-case-num { color: #6B4A05; }
 .av-page .av-case.est-ratee { background: #5A1F1B; background-image: none; }
 .av-page .av-case.est-active { box-shadow: 0 0 0 3px #fff; }
-.av-page .av-case.est-du-jour:not(.est-reussie):not(.est-ratee) { animation: av-pulse 1.8s ease-in-out infinite; }
-@keyframes av-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 226, 154, 0.9); } 50% { box-shadow: 0 0 0 7px rgba(255, 226, 154, 0); } }
+.av-page .av-case.est-du-jour:not(.est-reussie):not(.est-ratee) { box-shadow: 0 0 0 3px var(--k-saffron-hi, #F2C14E), inset 0 -4px 0 rgba(0, 0, 0, 0.18); }
 .av-page .av-case-li--essai .av-case { min-height: 56px; }
 .av-page .av-case-li--essai .av-case-num { font-size: 1.05rem; }
 .av-page .av-case.est-neuve .av-case-marque { animation: none; }
@@ -440,7 +439,7 @@
 }
 .av-page .av-resultat.est-ok { background: #1B7F3A; color: #fff; }
 .av-page .av-resultat.est-ko { background: #C2561E; color: #fff; }
-.av-resultat-emoji { font-size: 1.8rem; line-height: 1; animation: av-medaille 0.7s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.av-resultat-emoji { font-size: 1.8rem; line-height: 1; animation: av-medaille 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
 .av-page .av-explication { margin: 0 auto 1rem; max-width: 30em; }
 .av-apres { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
 .av-page .av-actions { justify-content: center; }
@@ -449,12 +448,6 @@
 .av-passer { margin-top: 0.3rem; padding: 0.4rem 0.9rem; min-height: 40px; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 999px; background: transparent; color: #fff; font: inherit; cursor: pointer; }
 .av-page .av-note { text-align: center; }
 
-/* Comment ça marche ? (repliable) */
-details.av-regles { padding: 0.8rem 1rem; border-radius: 14px; background: var(--accent-cream, #FDF3DC); text-align: left; }
-details.av-regles summary { cursor: pointer; font-weight: 700; text-align: center; }
-details.av-regles ul { margin: 0.7rem 0 0.5rem; padding-left: 1.2rem; }
-details.av-regles li { margin-bottom: 0.35rem; }
-details.av-regles p { margin: 0; }
 .av-page .av-cta h2 { margin-bottom: 0.3rem; }
 .av-page .av-cta p { margin: 0 0 1rem; }
 
@@ -476,7 +469,7 @@ details.av-regles p { margin: 0; }
   background: #E6AB26;
   color: #fff;
   font-size: 2.4rem;
-  transition: opacity 0.4s ease, transform 0.6s ease;
+  transition: opacity 0.3s ease, transform 0.45s ease;
 }
 .av-page .av-porte.est-ouverte .av-porte-num { opacity: 0; transform: translate(-50%, -50%) scale(1.6); }
 
@@ -585,3 +578,162 @@ details.av-regles p { margin: 0; }
 .av-pseudo-ok:focus-visible { outline: 3px solid #231F22; outline-offset: -4px; }
 .av-page .av-case.est-manquee { background: rgba(255, 255, 255, 0.06); }
 .av-page .av-case.est-manquee .av-case-num { color: rgba(255, 255, 255, 0.45); text-decoration: line-through; }
+
+/* ── Case simple et belle (11/12/2026) : compris en 5 secondes sur 390 px ──
+   Couleurs et polices du site seulement (variables de style.css). Animations ≤ 0,6 s,
+   transform et opacity, coupées par prefers-reduced-motion. */
+.av-page .av-defi {
+  padding: 1rem 0.85rem 1.3rem;
+  background: var(--k-cream, #FBF6EC);
+  border: 2px solid var(--k-ink, #231F22);
+  box-shadow: var(--shadow-pop, 4px 4px 0 #231F22);
+}
+.av-accroche {
+  display: inline-block;
+  margin: 0 0 0.45rem;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  background: var(--k-ink, #231F22);
+  color: var(--k-saffron-hi, #F2C14E);
+  font-family: var(--font-display, 'Fredoka', sans-serif);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.av-page .av-titre { margin: 0 0 0.4rem; font-family: var(--font-display, 'Fredoka', sans-serif); font-size: 1.3rem; }
+.av-table-info { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.3rem 0.5rem; margin: 0 0 0.6rem; font-size: 0.9rem; }
+.av-pastille {
+  padding: 0.1rem 0.65rem;
+  border: 2px solid var(--k-ink, #231F22);
+  border-radius: 999px;
+  background: var(--k-saffron, #E6AB26);
+  color: var(--k-ink, #231F22);
+  font-family: var(--font-display, 'Fredoka', sans-serif);
+  font-weight: 700;
+}
+
+/* Règles de l'énigme (#av-regles, recopié dans la case) */
+.av-defi .av-regles {
+  margin: 0 auto 0.7rem;
+  padding: 0.55rem 0.8rem 0.6rem;
+  border: 2px dashed var(--k-saffron-deep, #C98A0E);
+  border-radius: 14px;
+  background: var(--accent-cream, #FDF3DC);
+  text-align: left;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+.av-defi .av-regles-titre { margin: 0 0 0.2rem; font-family: var(--font-display, 'Fredoka', sans-serif); font-weight: 700; font-size: 0.95rem; }
+.av-defi .av-regles ol { margin: 0 0 0.25rem; padding-left: 1.2rem; }
+.av-defi .av-regles li { margin: 0 0 0.1rem; }
+.av-defi .av-regles-lien { color: var(--k-terra-dark, #8A3220); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Mains nommées : « Toi » en grand, les rivaux en petit, côte à côte */
+.av-page .av-main { margin: 0 auto 0.55rem; }
+.av-page .av-main--toi {
+  padding: 0.45rem 0.5rem 0.6rem;
+  background: var(--k-saffron-hi, #F2C14E);
+  border: 2px solid var(--k-ink, #231F22);
+  box-shadow: 3px 3px 0 var(--k-ink, #231F22);
+}
+.av-page .av-main--toi .av-main-nom {
+  display: inline-block;
+  margin: 0 0 0.35rem;
+  padding: 0 0.7rem;
+  border-radius: 999px;
+  background: var(--k-ink, #231F22);
+  color: #fff;
+  font-family: var(--font-display, 'Fredoka', sans-serif);
+}
+.av-page .av-main--toi .av-carte { --w: 58px; }
+.av-page .av-autres { gap: 0.4rem; margin-bottom: 0.7rem; }
+.av-page .av-autres .av-main { padding: 0.3rem 0.4rem 0.4rem; background: #fff; border: 1px solid var(--k-line, rgba(35, 31, 34, 0.12)); }
+.av-page .av-autres .av-main-nom { margin: 0 0 0.2rem; font-size: 0.8rem; }
+.av-page .av-autres .av-carte { --w: 30px; border-radius: 3px; }
+@media (min-width: 700px) {
+  .av-page .av-main--toi .av-carte { --w: 78px; }
+  .av-page .av-autres .av-carte { --w: 40px; }
+}
+
+/* Question, cartes spéciales, réponse juste dessous */
+.av-page .av-consigne { margin: 0 auto 0.4rem; font-family: var(--font-display, 'Fredoka', sans-serif); font-size: 1.12rem; line-height: 1.3; }
+.av-speciales {
+  margin: 0 auto 0.5rem;
+  padding: 0.4rem 0.7rem;
+  list-style: none;
+  border-left: 4px solid var(--k-violet, #6B45B8);
+  border-radius: 0 10px 10px 0;
+  background: #fff;
+  text-align: left;
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+.av-speciales li + li { margin-top: 0.25rem; }
+.av-reponse-titre { margin: 0.2rem 0 0.45rem; font-family: var(--font-display, 'Fredoka', sans-serif); font-weight: 700; font-size: 1.05rem; color: var(--k-terra-dark, #8A3220); }
+.av-page .av-choix { gap: 0.6rem; }
+.av-page .av-rep {
+  width: 54px;
+  height: 54px;
+  border: 2px solid var(--k-ink, #231F22);
+  background: var(--k-red, #E0303F);
+  box-shadow: 3px 3px 0 var(--k-ink, #231F22);
+}
+.av-page .av-rep:disabled { background: var(--k-sand, #E8DCC4); color: var(--k-ink, #231F22); box-shadow: none; }
+.av-page .av-rep.est-bonne { background: var(--k-green, #22A34A); color: #fff; }
+.av-page .av-resultat.est-ok { background: var(--k-green, #22A34A); border: 2px solid var(--k-ink, #231F22); box-shadow: var(--shadow-pop, 4px 4px 0 #231F22); }
+.av-page .av-resultat.est-ko { background: var(--accent-cream, #FDF3DC); color: var(--k-terra-dark, #8A3220); border: 2px solid var(--k-terra, #B8432A); }
+.av-chance {
+  display: inline-block;
+  margin: 0 0 0.7rem;
+  padding: 0.25rem 0.85rem;
+  border-radius: 999px;
+  background: var(--k-saffron-hi, #F2C14E);
+  color: var(--k-ink, #231F22);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+/* Ouverture : les cartes arrivent une à une (0,3 s chacune, départs étalés sur 0,28 s au plus) */
+.av-defi.est-arrivee .av-carte {
+  animation: av-arrive 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  animation-delay: min(calc(var(--i, 0) * 35ms), 280ms);
+}
+@keyframes av-arrive { from { opacity: 0; transform: translateY(-16px) rotate(-6deg) scale(0.85); } to { opacity: 1; transform: none; } }
+/* Bonne réponse : effet net (le bouton saute, le bandeau claque) */
+.av-rep.est-pop { animation: av-pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes av-pop { 0% { transform: scale(1); } 45% { transform: scale(1.28); } 100% { transform: scale(1); } }
+.av-resultat.est-ok.est-anime { animation: av-net 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+@keyframes av-net { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: none; } }
+/* Mauvaise réponse : effet doux (petit hochement, bandeau qui apparaît en douceur) */
+.av-rep.est-faux { animation: av-hoche 0.4s ease-in-out; }
+@keyframes av-hoche { 0%, 100% { transform: none; } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.av-resultat.est-ko.est-anime { animation: av-doux 0.5s ease-out both; }
+@keyframes av-doux { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Téléphone : tout tient jusqu'aux boutons de réponse, sans défiler (390 x 844) */
+@media (max-width: 699px) {
+  .av-page .av-defi { padding: 0.55rem 0.6rem 1.1rem; scroll-margin-top: 68px; }
+  .av-accroche { margin-bottom: 0.3rem; font-size: 0.8rem; }
+  .av-page .av-titre { margin-bottom: 0.15rem; font-size: 1.08rem; }
+  .av-table-info { margin-bottom: 0.35rem; font-size: 0.85rem; }
+  .av-defi .av-regles { margin-bottom: 0.5rem; padding: 0.35rem 0.6rem 0.4rem; font-size: 0.8rem; line-height: 1.22; }
+  .av-defi .av-regles-titre { margin: 0 0 0.1rem; font-size: 0.86rem; }
+  .av-defi .av-regles li { margin: 0; }
+  .av-page .av-main--toi, .av-page .av-autres .av-main { display: flex; align-items: center; gap: 0.5rem; }
+  .av-page .av-main--toi { padding: 0.3rem 0.5rem; }
+  .av-page .av-main--toi .av-main-nom { flex: none; margin: 0; padding: 0.1rem 0.6rem; }
+  .av-page .av-main--toi .av-cartes { flex: 1; flex-wrap: nowrap; gap: 0.3rem; }
+  .av-page .av-main--toi .av-carte { --w: 46px; }
+  .av-page .av-autres { flex-direction: column; align-items: stretch; gap: 0.2rem; margin-bottom: 0.45rem; }
+  .av-page .av-autres .av-main { margin: 0; padding: 0.1rem 0.5rem; }
+  .av-page .av-autres .av-main-nom { flex: none; width: 4.8rem; margin: 0; text-align: left; }
+  .av-page .av-autres .av-cartes { flex-wrap: nowrap; justify-content: flex-start; }
+  .av-page .av-autres .av-carte { --w: 25px; }
+  .av-page .av-consigne { font-size: 1rem; margin-bottom: 0.25rem; }
+  .av-speciales { margin-bottom: 0.3rem; padding: 0.25rem 0.55rem; font-size: 0.8rem; line-height: 1.28; }
+  .av-reponse-titre { margin: 0 0 0.3rem; font-size: 1rem; }
+  .av-page .av-rep { width: 50px; height: 50px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-defi.est-arrivee .av-carte, .av-rep.est-pop, .av-rep.est-faux, .av-resultat.est-anime { animation: none !important; }
+}

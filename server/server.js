@@ -11,12 +11,13 @@ import {
   escapeHtml
 } from './templates.js';
 import { createReviewQueue, defaultReviewFile, parseDay } from './reviewRequests.js';
-import { IncidentStore, isBenignClientError } from './incidents.js';
+import { IncidentStore, isBenignClientError, defaultIncidentsFile } from './incidents.js';
 import { verifyGithubOidcToken } from './githubOidc.js';
 import { createAventStore, defaultAventFile, AVENT_CONCOURS, AVENT_CONSENT_TEXT, RESEAUX, normaliserPseudo, estAdresseEquipe } from './avent-chances.js';
 import { createAventStats, defaultStatsFile } from './avent-stats.js';
 import { renderDailyReport } from './autoHealReport.js';
 import { createMailer } from './mailer.js';
+import { lireFichier, ecrireFichier } from './storage.js';
 import { shippingDetails } from './stripeSession.js';
 import { lireCommande, lireSource, creerSession } from './commande.js';
 import { createStripeEventLog, defaultEventsFile, EVENT_STATE } from './stripeEvents.js';
@@ -44,25 +45,27 @@ const ADMIN_ENABLED = ADMIN_SECRET.length >= 32;
 const mailer = createMailer(process.env);
 // Suivi après achat, 5 mails (voir reviewRequests.js). REVIEW_DAY_MS et REVIEW_TICK_MS servent aux tests.
 const PUBLIC_BASE_URL = (process.env.PUBLIC_BASE_URL || 'https://kyran-webhook-production.up.railway.app').replace(/\/+$/, '');
-const reviewQueue = createReviewQueue({
+const creerSuivi = () => createReviewQueue({
   file: defaultReviewFile(),
   secret: process.env.REVIEW_UNSUB_SECRET || STRIPE_WEBHOOK_SECRET,
   dayMs: Number(process.env.REVIEW_DAY_MS) || undefined
 });
+let reviewQueue = creerSuivi();
 const REVIEW_TICK_MS = Number(process.env.REVIEW_TICK_MS) || 60 * 60 * 1000;
 // Inscriptions par mail (voir inscriptions.js) : fichier sur le volume, Brevo seulement si configuré.
-const inscriptions = createInscriptionStore({
+const creerInscriptions = () => createInscriptionStore({
   file: defaultInscriptionsFile(),
   secret: process.env.INSCRIPTION_SECRET || process.env.REVIEW_UNSUB_SECRET || STRIPE_WEBHOOK_SECRET || ADMIN_SECRET
 });
+let inscriptions = creerInscriptions();
 const brevo = createBrevoClient(process.env);
 // Fenêtre d'inscription au concours de Noël ; CONCOURS_DEBUT / CONCOURS_FIN (ISO) servent aux tests.
 const CONCOURS_DEBUT = Date.parse(process.env.CONCOURS_DEBUT || '') || CONCOURS.debut;
 const CONCOURS_FIN = Date.parse(process.env.CONCOURS_FIN || '') || CONCOURS.fin;
 
 // Concours de Noël du calendrier de l'Avent (avent-chances.js). AVENT_HORLOGE (ISO) fige l'heure : tests seulement.
-const avent = createAventStore({ file: defaultAventFile() });
-const aventStats = createAventStats({ file: defaultStatsFile() });
+let avent = createAventStore({ file: defaultAventFile() });
+let aventStats = createAventStats({ file: defaultStatsFile() });
 const aventNow = () => Date.parse(process.env.AVENT_HORLOGE || '') || Date.now();
 
 // Tolérance sur l'horodatage de signature Stripe (valeur par défaut des SDK Stripe)
@@ -100,7 +103,7 @@ const MAX_CLIENT_REPORT_BYTES = 16384;
 const ROUTINE_REPORT_TO = 'kyran.jeu@gmail.com';
 const ROUTINE_REPORT_SUBJECT = /^KYRAN — surveillance & réparation du (\d{2}\/\d{2})$/;
 const MAX_ROUTINE_REPORT_BYTES = 262144;
-const incidents = new IncidentStore();
+let incidents = new IncidentStore();
 
 if (!ADMIN_ENABLED) {
   console.warn('⚠️ ADMIN_SECRET absent ou trop court (< 32 caractères) : routes /api/* désactivées.');
@@ -171,7 +174,7 @@ function sendJson(res, status, body) {
 }
 
 // Idempotence anti-doublon : cycle de vie new → processing → done (voir stripeEvents.js).
-const stripeEvents = createStripeEventLog({ file: defaultEventsFile() });
+let stripeEvents = createStripeEventLog({ file: defaultEventsFile() });
 
 export function verifyStripeSignature(payload, signatureHeader, secret, now = Date.now()) {
   if (!signatureHeader || !secret) return false;
@@ -608,7 +611,9 @@ function routeSalle(req, res, pathname, url) {
   }
 }
 
-const server = http.createServer((req, res) => {
+// Gestionnaire de toutes les requêtes, au format (req, res) de Node. Sous Node, http.createServer le sert
+// directement ; sous Cloudflare, cloudflare/adaptateur.js lui passe des objets (req, res) équivalents.
+export function handler(req, res) {
   let url;
   try {
     url = new URL(req.url, 'http://localhost');
@@ -755,6 +760,20 @@ const server = http.createServer((req, res) => {
     });
   }
 
+  // Copie des fichiers de données (bascule Railway ↔ Cloudflare) : réservé à l'administration.
+  if (pathname === '/admin/export' || pathname === '/admin/import') {
+    if (!requireAdmin(req, res)) return;
+    if (pathname === '/admin/export') {
+      if (req.method !== 'GET') return sendJson(res, 405, { error: 'Method Not Allowed' });
+      return sendJson(res, 200, exporterDonnees());
+    }
+    if (req.method !== 'POST') return sendJson(res, 405, { error: 'Method Not Allowed' });
+    return handleImport(req, res).catch(err => {
+      console.error('[Admin] Import en échec :', err.message);
+      if (!res.headersSent) sendJson(res, err.status === 413 ? 413 : 400, { error: err.status === 413 ? 'Payload too large' : 'Import invalide' });
+    });
+  }
+
   const isCustom = pathname === '/api/send-custom-email' || pathname === '/api/custom-email';
   const isShipping = pathname === '/api/shipping';
   const isWebhook = pathname === '/webhook' || pathname === '/';
@@ -793,7 +812,78 @@ const server = http.createServer((req, res) => {
       if (!res.headersSent) sendJson(res, 500, { error: 'Internal error' });
     }
   });
-});
+}
+
+// Sous Cloudflare (KYRAN_RUNTIME=cloudflare, posé par cloudflare/worker.js), pas de serveur HTTP Node :
+// le Durable Object appelle `handler` et remplace le minuteur de la file des avis par son alarme.
+const SOUS_CLOUDFLARE = process.env.KYRAN_RUNTIME === 'cloudflare';
+const server = SOUS_CLOUDFLARE ? null : http.createServer(handler);
+
+// ---------------------------------------------------------------------------
+// Export / import des six fichiers de données (GET /admin/export, POST /admin/import)
+// ---------------------------------------------------------------------------
+
+// Nom logique → chemin réel (variables *_FILE, volume /data ou dossier local, comme chaque module).
+function fichiersDonnees() {
+  return {
+    'stripe-events.json': defaultEventsFile(),
+    'incidents.json': defaultIncidentsFile(),
+    'inscriptions.json': defaultInscriptionsFile(),
+    'avent-chances.json': defaultAventFile(),
+    'avent-stats.json': defaultStatsFile(),
+    'review-requests.json': defaultReviewFile()
+  };
+}
+const MAX_IMPORT_BYTES = 32 * 1024 * 1024;
+
+function exporterDonnees() {
+  const fichiers = {};
+  for (const [nom, file] of Object.entries(fichiersDonnees())) {
+    try {
+      fichiers[nom] = lireFichier(file);
+    } catch (err) {
+      if (err.code !== 'ENOENT') throw err;
+      fichiers[nom] = null; // fichier pas encore créé
+    }
+  }
+  return { service: 'kyran-webhook', version: VERSION, exporteLe: new Date().toISOString(), fichiers };
+}
+
+// Corps : { fichiers: { "incidents.json": "<texte JSON>", … } } (format de /admin/export). Seuls les six noms
+// connus sont acceptés ; chaque texte doit être du JSON valide ; une valeur null laisse le fichier tel quel.
+// Tout est vérifié avant la première écriture, puis les données en mémoire sont rechargées.
+async function handleImport(req, res) {
+  const corps = JSON.parse((await readBody(req, MAX_IMPORT_BYTES)).toString('utf8') || '{}');
+  const recus = corps && typeof corps.fichiers === 'object' && corps.fichiers ? corps.fichiers : null;
+  if (!recus) return sendJson(res, 400, { error: 'Champ fichiers absent' });
+  const connus = fichiersDonnees();
+  const aEcrire = [];
+  for (const [nom, texte] of Object.entries(recus)) {
+    if (!Object.hasOwn(connus, nom)) return sendJson(res, 400, { error: `Fichier inconnu : ${nom}` });
+    if (texte === null) continue;
+    if (typeof texte !== 'string') return sendJson(res, 400, { error: `Texte attendu : ${nom}` });
+    try {
+      JSON.parse(texte);
+    } catch {
+      return sendJson(res, 400, { error: `JSON invalide : ${nom}` });
+    }
+    aEcrire.push([nom, texte]);
+  }
+  for (const [nom, texte] of aEcrire) await ecrireFichier(connus[nom], texte);
+  rechargerDonnees();
+  console.log(`[Admin] Import : ${aEcrire.map(([nom]) => nom).join(', ') || 'aucun fichier'}.`);
+  return sendJson(res, 200, { importe: aEcrire.map(([nom, texte]) => ({ nom, octets: Buffer.byteLength(texte) })) });
+}
+
+// Relit les six fichiers (après un import) : les modules gardent leurs données en mémoire.
+function rechargerDonnees() {
+  stripeEvents = createStripeEventLog({ file: defaultEventsFile() });
+  incidents = new IncidentStore();
+  inscriptions = creerInscriptions();
+  avent = createAventStore({ file: defaultAventFile() });
+  aventStats = createAventStats({ file: defaultStatsFile() });
+  reviewQueue = creerSuivi();
+}
 
 // ---------------------------------------------------------------------------
 // Auto-Heal : remontée des erreurs (navigateur + serveur) et API du workflow horaire
@@ -1306,7 +1396,7 @@ async function handleInscriptionUnsubscribe(req, res, url) {
   return send(200, 'C’est noté', '<p>Votre adresse est retirée : vous ne recevrez plus les mails de KYRAN.</p><p><a href="https://kyran-jeu.fr">Retour au site</a></p>');
 }
 
-if (process.env.NODE_ENV !== 'test') {
+if (process.env.NODE_ENV !== 'test' && !SOUS_CLOUDFLARE) {
   setTimeout(() => processReviewQueue().catch(err => console.error('[Avis]', err)), Math.min(60 * 1000, REVIEW_TICK_MS)).unref();
   setInterval(() => processReviewQueue().catch(err => console.error('[Avis]', err)), REVIEW_TICK_MS).unref();
   server.listen(PORT, () => {
@@ -1314,14 +1404,17 @@ if (process.env.NODE_ENV !== 'test') {
   });
 }
 
-process.on('uncaughtException', (err) => {
-  console.error('💥 Uncaught Exception :', err);
-  recordServerIncident(err, { path: '-', errorCode: 'UNCAUGHT_EXCEPTION', httpStatus: 500 });
-});
+if (typeof process.on === 'function') {
+  process.on('uncaughtException', (err) => {
+    console.error('💥 Uncaught Exception :', err);
+    recordServerIncident(err, { path: '-', errorCode: 'UNCAUGHT_EXCEPTION', httpStatus: 500 });
+  });
 
-process.on('unhandledRejection', (reason) => {
-  console.error('💥 Unhandled Rejection :', reason);
-  recordServerIncident(reason, { path: '-', errorCode: 'UNHANDLED_REJECTION', httpStatus: 500 });
-});
+  process.on('unhandledRejection', (reason) => {
+    console.error('💥 Unhandled Rejection :', reason);
+    recordServerIncident(reason, { path: '-', errorCode: 'UNHANDLED_REJECTION', httpStatus: 500 });
+  });
+}
 
-export { server };
+// processReviewQueue, rechargerDonnees et REVIEW_TICK_MS : utilisés par le Durable Object (cloudflare/worker.js).
+export { server, processReviewQueue, rechargerDonnees, REVIEW_TICK_MS };

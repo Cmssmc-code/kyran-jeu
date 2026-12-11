@@ -44,7 +44,10 @@ try {
     } else if (s === 'turn:play') {
       const card = page.locator('#dj-hand .dj-card:not([aria-disabled])').first();
       await card.click();
-      if ((await state()) === 'turn:play') await card.click();
+      // Depuis la PR 470, le clic ouvre l'aperçu en grand : on joue par son bouton « Jouer »
+      const jouer = page.locator('.dj-zoom .dj-btn-primary');
+      if (await jouer.isVisible().catch(() => false)) await jouer.click();
+      else if ((await state()) === 'turn:play') await card.click();
       cardsPlayed++;
     } else if (s && s.startsWith('turn:')) {
       await page.locator('#dj-actions button').first().click();

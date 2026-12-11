@@ -7,7 +7,7 @@
  * - Avant le 1er décembre : défi d'essai jouable et compte à rebours.
  * - Ouverture animée au clic (porte, cartes qui arrivent une à une, 0,6 s au plus). En haut : nombre de
  *   joueurs et règles de l'énigme (bloc #av-regles de avent.html), puis les mains nommées (« Toi »,
- *   « Joueur 1 »…), la question, une ligne par carte spéciale (ligneCarteSpeciale) et la réponse.
+ *   « Rival 1 »…), la question, une ligne par carte spéciale (ligneCarteSpeciale) et la réponse.
  * - Réponse en nombre de plis, avec une 2e chance (l'indice s'affiche après la 1re erreur), puis le
  *   verdict tout de suite ; la partie rejouée pli par pli vient sur demande (« Voir la partie » :
  *   avent-jeu.js, avent-deroules.js).
@@ -21,7 +21,7 @@
  * démarre que dans une page qui contient #avent.
  */
 import { cardById, POWERS } from './engine.js?v=617bc536b5';
-import { defiDuJour } from './avent-defis.js?v=d683eef7eb';
+import { defiDuJour } from './avent-defis.js?v=77fc4add3f';
 import { rejouer } from './avent-jeu.js?v=489fd67021';
 import { DEROULES } from './avent-deroules.js?v=7ca1814520';
 import { INDICES } from './avent-indices.js?v=2fc128f3bc';
@@ -190,7 +190,7 @@ const CONSIGNES = {
 };
 
 // Même numérotation que les explications : joueur 1 à ta gauche, puis dans le sens des aiguilles d'une montre.
-const nomJoueur = (pid) => (pid === 0 ? 'Toi' : 'Joueur ' + pid);
+const nomJoueur = (pid) => (pid === 0 ? 'Toi' : 'Rival ' + pid);
 
 /** Accroche en haut de chaque case. */
 const ACCROCHE = 'Une énigme de cartes, 1 minute pour jouer';

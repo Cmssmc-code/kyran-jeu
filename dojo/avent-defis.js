@@ -52,7 +52,7 @@ export const DEFIS = [
       '2': ['n25', 'n9', 'n1']
     },
     reponse: 2,
-    explication: "Ton 36 gagne toujours. Le 30 de Joueur 1 bat ton 26 ou ton 10, mais une seule fois, et le 25 de Joueur 2 ne bat que ton 10. Quoi qu'ils fassent, tu gardes de quoi gagner un deuxième tour : 2."
+    explication: "Ton 36 gagne toujours. Le 30 de Rival 1 bat ton 26 ou ton 10, mais une seule fois, et le 25 de Rival 2 ne bat que ton 10. Quoi qu'ils fassent, tu gardes de quoi gagner un deuxième tour : 2."
   },
   {
     jour: 2,

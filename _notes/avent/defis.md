@@ -23,7 +23,7 @@ Un défi par jour, du 1er au 24 décembre. Rédaction : Game designer (tâche t4
   - Joueur 2 : n25, n9, n1
 - Question : Combien de tours fais-tu ?
 - Réponse : 2
-- Explication : Ton 36 gagne toujours. Le 30 de Joueur 1 bat ton 26 ou ton 10, mais une seule fois, et le 25 de Joueur 2 ne bat que ton 10. Quoi qu'ils fassent, tu gardes de quoi gagner un deuxième tour : 2.
+- Explication : Ton 36 gagne toujours. Le 30 de Rival 1 bat ton 26 ou ton 10, mais une seule fois, et le 25 de Rival 2 ne bat que ton 10. Quoi qu'ils fassent, tu gardes de quoi gagner un deuxième tour : 2.
 - Contrôle : 2 tours au mieux contre tous (game designer, solveur, 30/11/2026).
 
 ## Jour 2

@@ -15,6 +15,7 @@
  * modules net/tls ne sont chargés (import dynamique) qu'au premier envoi SMTP, donc jamais.
  */
 import crypto from 'crypto';
+import { adresseOmbre, journalOmbre } from './ombre.js';
 
 export const DEFAULT_SENDER = 'contact@kyran-jeu.fr';
 const GMAIL_SENDER = 'kyran.jeu@gmail.com';
@@ -156,6 +157,7 @@ export function createMailer(env = process.env) {
   const smtpPermis = env.KYRAN_RUNTIME !== 'cloudflare';
   const smtpPass = smtpPermis ? env.SMTP_PASSWORD || env.OVH_SMTP_PASSWORD || '' : '';
   const resendKey = env.RESEND_API_KEY || '';
+  const ombre = adresseOmbre(env);
   const forced = ['resend', 'smtp'].includes(env.EMAIL_TRANSPORT) ? env.EMAIL_TRANSPORT : '';
   const transport = forced === 'smtp' && smtpPass ? 'smtp'
     : forced === 'resend' && resendKey ? 'resend'
@@ -194,7 +196,17 @@ export function createMailer(env = process.env) {
   }
 
   async function sendEmail({ to, subject, html, text }) {
-    const recipients = Array.isArray(to) ? to : [to];
+    let recipients = Array.isArray(to) ? to : [to];
+    if (ombre) {
+      // Mode ombre : une seule adresse, objet marqué, vrais destinataires rappelés en tête.
+      const prevus = recipients.join(', ');
+      journalOmbre('mail détourné', { destinataires: recipients.length, objet: subject });
+      recipients = [ombre];
+      subject = `[OMBRE] ${subject}`;
+      const note = `Mode ombre : ce mail aurait été envoyé à ${prevus}.`;
+      html = html ? `<p style="color:#888;font-size:12px">${note.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])}</p>${html}` : html;
+      text = text ? `${note}\n\n${text}` : text;
+    }
     if (transport === 'none') {
       console.warn('⚠️ Ni SMTP_PASSWORD ni RESEND_API_KEY : simulation envoi à :', recipients);
       return { simulated: true };
@@ -207,5 +219,5 @@ export function createMailer(env = process.env) {
     return result;
   }
 
-  return { sendEmail, sender, senderName, replyTo, transport };
+  return { sendEmail, sender, senderName, replyTo, transport, ombre };
 }

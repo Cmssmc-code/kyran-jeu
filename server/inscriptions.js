@@ -21,6 +21,7 @@
 import fs from 'fs';
 import path from 'path';
 import { lireFichier, ecrireFichier } from './storage.js';
+import { adresseOmbre, journalOmbre } from './ombre.js';
 import crypto from 'crypto';
 
 export const SOURCES = Object.freeze(['festival-qr', 'avent', 'site', 'concours-noel']);
@@ -200,6 +201,20 @@ export function createBrevoClient(env = process.env, fetchImpl = globalThis.fetc
   const listId = Number.parseInt(env.BREVO_LIST_ID || '', 10);
   if (!key || !Number.isInteger(listId) || listId <= 0) return null;
   const base = (env.BREVO_API_BASE || 'https://api.brevo.com').replace(/\/+$/, '');
+  if (adresseOmbre(env)) {
+    // Mode ombre : aucune écriture chez Brevo, seulement le journal.
+    return {
+      listId,
+      async addContact(email, source) {
+        journalOmbre('Brevo ajout de contact', { liste: listId, source });
+        return true;
+      },
+      async removeContact() {
+        journalOmbre('Brevo retrait de contact', { liste: listId });
+        return true;
+      }
+    };
+  }
 
   async function call(pathname, body) {
     const controller = new AbortController();

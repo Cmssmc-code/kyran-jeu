@@ -45,3 +45,5 @@ DATA_DIR = "/kyran-donnees"
 # Facultatifs, à recopier s'ils sont posés sur Railway : CRON_SECRET, PUBLIC_BASE_URL (adresse des liens de
 # désinscription des mails : laisser l'adresse Railway par défaut pendant l'ombre).
 # SMTP_PASSWORD n'est pas repris : le SMTP n'est jamais utilisé sous Cloudflare.
+# Mode ombre : SHADOW_MAIL_TO (secret ou variable) = une adresse. Tous les mails y partent avec « [OMBRE] » en
+# tête d'objet ; aucune écriture chez Brevo ni Stripe (journal « [OMBRE] aurait fait »). Retirer pour la bascule.

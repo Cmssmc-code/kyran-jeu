@@ -17,6 +17,7 @@ import { createAventStore, defaultAventFile, AVENT_CONCOURS, AVENT_CONSENT_TEXT,
 import { createAventStats, defaultStatsFile } from './avent-stats.js';
 import { renderDailyReport } from './autoHealReport.js';
 import { createMailer } from './mailer.js';
+import { adresseOmbre, journalOmbre } from './ombre.js';
 import { lireFichier, ecrireFichier } from './storage.js';
 import { shippingDetails } from './stripeSession.js';
 import { lireCommande, lireSource, creerSession } from './commande.js';
@@ -43,6 +44,7 @@ const STRIPE_API_BASE = process.env.STRIPE_API_BASE || 'https://api.stripe.com';
 const ADMIN_SECRET = process.env.ADMIN_SECRET || '';
 const ADMIN_ENABLED = ADMIN_SECRET.length >= 32;
 const mailer = createMailer(process.env);
+const MODE_OMBRE = Boolean(adresseOmbre(process.env));
 // Suivi après achat, 5 mails (voir reviewRequests.js). REVIEW_DAY_MS et REVIEW_TICK_MS servent aux tests.
 const PUBLIC_BASE_URL = (process.env.PUBLIC_BASE_URL || 'https://kyran-webhook-production.up.railway.app').replace(/\/+$/, '');
 const creerSuivi = () => createReviewQueue({
@@ -646,7 +648,8 @@ export function handler(req, res) {
       hasWebhookSecret: Boolean(STRIPE_WEBHOOK_SECRET),
       hasCheckoutKey: Boolean(STRIPE_SECRET_KEY),
       adminEnabled: ADMIN_ENABLED,
-      brevo: Boolean(brevo)
+      brevo: Boolean(brevo),
+      ombre: MODE_OMBRE
     });
   }
 
@@ -958,6 +961,10 @@ async function handleCommande(req, res) {
   }
   const commande = lireCommande(body);
   if (commande.erreur) return sendJson(res, 400, { error: commande.erreur });
+  if (MODE_OMBRE) {
+    journalOmbre('Stripe création de session Checkout', { quantite: commande.quantite, mode: commande.mode });
+    return sendJson(res, 503, { error: 'Paiement indisponible' });
+  }
   const url = await creerSession(commande, { cle: STRIPE_SECRET_KEY, apiBase: STRIPE_API_BASE });
   console.log(`[Commande] Session créée : ${commande.quantite} boîte(s), ${commande.mode}, source ${JSON.stringify(commande.source)}.`);
   return sendJson(res, 200, { url });

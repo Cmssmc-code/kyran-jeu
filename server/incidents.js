@@ -9,6 +9,7 @@
  */
 import fs from 'fs';
 import path from 'path';
+import { lireFichier, ecrireFichier } from './storage.js';
 import crypto from 'crypto';
 
 export const MAX_DAILY_AUTO_FIXES = 30;
@@ -34,7 +35,7 @@ export const INCIDENT_STATUS = Object.freeze({
 });
 const { PENDING, AUTO_FIXED, FAILED, IGNORED } = INCIDENT_STATUS;
 
-function defaultFile() {
+export function defaultIncidentsFile() {
   if (process.env.INCIDENTS_FILE) return process.env.INCIDENTS_FILE;
   // Volume Railway monté sur /data ; à défaut (dev, tests), dossier local.
   try {
@@ -97,7 +98,7 @@ export function displayCodeFor(fingerprint, source) {
 }
 
 export class IncidentStore {
-  constructor(file = defaultFile()) {
+  constructor(file = defaultIncidentsFile()) {
     this.file = file;
     this.data = { incidents: [], meta: {} };
     this.writing = Promise.resolve();
@@ -106,7 +107,7 @@ export class IncidentStore {
 
   load() {
     try {
-      const raw = JSON.parse(fs.readFileSync(this.file, 'utf8'));
+      const raw = JSON.parse(lireFichier(this.file));
       if (raw && Array.isArray(raw.incidents)) {
         this.data = { incidents: raw.incidents, meta: raw.meta || {} };
       }
@@ -120,10 +121,7 @@ export class IncidentStore {
     const snapshot = JSON.stringify(this.data);
     this.writing = this.writing.then(async () => {
       try {
-        await fs.promises.mkdir(path.dirname(this.file), { recursive: true });
-        const tmp = `${this.file}.${process.pid}.tmp`;
-        await fs.promises.writeFile(tmp, snapshot, 'utf8');
-        await fs.promises.rename(tmp, this.file);
+        await ecrireFichier(this.file, snapshot);
       } catch (err) {
         console.error('[AutoHeal] Écriture du journal impossible :', err.message);
       }

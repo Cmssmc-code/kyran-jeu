@@ -17,6 +17,7 @@
  */
 import fs from 'fs';
 import path from 'path';
+import { lireFichier, ecrireFichierSync } from './storage.js';
 
 export const EVENT_STATE = Object.freeze({ NEW: 'new', PROCESSING: 'processing', DONE: 'done' });
 
@@ -35,7 +36,7 @@ export function defaultEventsFile() {
 function loadDone(file, now) {
   if (!file) return [];
   try {
-    const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const raw = JSON.parse(lireFichier(file));
     return Object.entries(raw.done || {}).filter(([, at]) => Number.isFinite(at) && now - at <= DONE_TTL_MS);
   } catch (err) {
     if (err.code !== 'ENOENT') console.error('[Stripe] Journal des événements illisible, repart à vide :', err.message);
@@ -52,10 +53,7 @@ export function createStripeEventLog({ file = null, now = Date.now() } = {}) {
     const done = {};
     for (const [id, e] of events) if (e.state === EVENT_STATE.DONE) done[id] = e.at;
     try {
-      fs.mkdirSync(path.dirname(file), { recursive: true });
-      const tmp = `${file}.${process.pid}.tmp`;
-      fs.writeFileSync(tmp, JSON.stringify({ done }), 'utf8');
-      fs.renameSync(tmp, file);
+      ecrireFichierSync(file, JSON.stringify({ done }));
     } catch (err) {
       console.error('[Stripe] Écriture du journal des événements impossible :', err.message);
     }

@@ -20,6 +20,7 @@
  */
 import fs from 'fs';
 import path from 'path';
+import { lireFichier, ecrireFichier } from './storage.js';
 import crypto from 'crypto';
 
 export const SOURCES = Object.freeze(['festival-qr', 'avent', 'site', 'concours-noel']);
@@ -110,7 +111,7 @@ export function createInscriptionStore({ file = null, secret = '' } = {}) {
   let writing = Promise.resolve();
   if (file) {
     try {
-      const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+      const raw = JSON.parse(lireFichier(file));
       if (raw && Array.isArray(raw.inscriptions)) entries = raw.inscriptions;
     } catch (err) {
       if (err.code !== 'ENOENT') console.error('[Inscription] Fichier illisible, repart à vide :', err.message);
@@ -122,10 +123,7 @@ export function createInscriptionStore({ file = null, secret = '' } = {}) {
     const snapshot = JSON.stringify({ inscriptions: entries }, null, 1);
     writing = writing.then(async () => {
       try {
-        await fs.promises.mkdir(path.dirname(file), { recursive: true });
-        const tmp = `${file}.${process.pid}.tmp`;
-        await fs.promises.writeFile(tmp, snapshot, 'utf8');
-        await fs.promises.rename(tmp, file);
+        await ecrireFichier(file, snapshot);
       } catch (err) {
         console.error('[Inscription] Écriture du fichier impossible :', err.message);
       }

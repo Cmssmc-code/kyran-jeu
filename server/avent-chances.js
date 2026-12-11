@@ -24,6 +24,7 @@
  */
 import fs from 'fs';
 import path from 'path';
+import { lireFichier, ecrireFichier } from './storage.js';
 
 // Dates en UTC : 01/12/2026 0h, 24/12/2026 12h et 31/01/2027 0h à Paris (UTC+1).
 export const AVENT_CONCOURS = Object.freeze({
@@ -162,7 +163,7 @@ export function createAventStore({ file = null } = {}) {
   let writing = Promise.resolve();
   if (file) {
     try {
-      const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+      const raw = JSON.parse(lireFichier(file));
       if (raw && raw.participants && typeof raw.participants === 'object') participants = raw.participants;
     } catch (err) {
       if (err.code !== 'ENOENT') console.error('[Avent] Fichier illisible, repart à vide :', err.message);
@@ -174,10 +175,7 @@ export function createAventStore({ file = null } = {}) {
     const snapshot = JSON.stringify({ participants }, null, 1);
     writing = writing.then(async () => {
       try {
-        await fs.promises.mkdir(path.dirname(file), { recursive: true });
-        const tmp = `${file}.${process.pid}.tmp`;
-        await fs.promises.writeFile(tmp, snapshot, 'utf8');
-        await fs.promises.rename(tmp, file);
+        await ecrireFichier(file, snapshot);
       } catch (err) {
         console.error('[Avent] Écriture du fichier impossible :', err.message);
       }

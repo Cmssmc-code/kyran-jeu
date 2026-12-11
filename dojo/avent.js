@@ -181,32 +181,10 @@ export function bilanDePartage(jour, resultats, jourMax) {
 
 /** Consigne courte de chaque case (game designer, 30/11/2026) : qui commence et la question, sans jargon (« tour » pour un pli). */
 const QUESTION = 'Combien de tours es-tu sûr de gagner, même contre tous ?';
+// Cases 2 à 24 : consigne tirée des données (celui qui commence), pour ne plus diverger du défi.
 const CONSIGNES = {
   0: 'Le plus fort gagne chaque tour. Tu commences. Combien de tours es-tu sûr de gagner ?',
-  1: 'Tu commences. Combien de tours es-tu sûr de gagner, même contre tous ?',
-  2: 'Joueur 1 commence. Combien de tours es-tu sûr de gagner, même contre tous ?',
-  3: 'Joueur 2 commence. Combien de tours es-tu sûr de gagner, même contre tous ?',
-  4: 'Tu commences. Combien de tours es-tu sûr de gagner, même contre tous ?',
-  5: 'Tu commences. Combien de tours es-tu sûr de gagner, même contre tous ?',
-  6: 'Joueur 1 commence. Combien de tours es-tu sûr de gagner, même contre tous ?',
-  7: 'Joueur 2 commence. Combien de tours es-tu sûr de gagner, même contre tous ?',
-  8: 'Joueur 5 commence. Combien de tours es-tu sûr de gagner, même contre tous ?',
-  9: 'Tu commences. Combien de tours es-tu sûr de gagner, même contre tous ?',
-  10: 'Joueur 1 commence. Combien de tours es-tu sûr de gagner, même contre tous ?',
-  11: 'Joueur 3 commence. Combien de tours es-tu sûr de gagner, même contre tous ?',
-  12: 'Tu commences. Combien de tours es-tu sûr de gagner, même contre tous ?',
-  13: 'Tu commences. Combien de tours es-tu sûr de gagner, même contre tous ?',
-  14: 'Joueur 1 commence. Combien de tours es-tu sûr de gagner, même contre tous ?',
-  15: 'Joueur 1 commence. Combien de tours es-tu sûr de gagner, même contre tous ?',
-  16: 'Tu commences. Combien de tours es-tu sûr de gagner, même contre tous ?',
-  17: 'Ta carte spéciale vaut 0 ou 37, au choix. Combien de tours sûrs ?',
-  18: 'Ta carte à pouvoir 27 bat une carte 27 ordinaire. Combien de tours sûrs ?',
-  19: 'Ta carte 20 oblige un rival à jouer sa plus faible carte. Tours sûrs ?',
-  20: 'Ta carte 3 échange sa valeur avec la plus forte carte posée. Tours sûrs ?',
-  21: 'Ta carte 3 échange sa valeur, ta carte spéciale vaut 0 ou 37. Tours sûrs ?',
-  22: 'Ta carte 34 échange avec une carte déjà posée, pas avant. Combien de tours sûrs ?',
-  23: 'Un rival a une carte qui vole ta première grosse carte. Combien de tours ?',
-  24: 'Ta carte spéciale vaut 0 ou 37, un rival peut l’échanger. Combien de tours ?'
+  1: 'Tu commences. Combien de tours es-tu sûr de gagner, même contre tous ?'
 };
 
 const CARD_DIR = '/dojo/img/cartes/';

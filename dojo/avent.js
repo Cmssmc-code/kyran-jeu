@@ -195,7 +195,7 @@ const nomJoueur = (pid) => (pid === 0 ? 'Toi' : 'Rival ' + pid);
 /** Accroche en haut de chaque case. */
 const ACCROCHE = 'Une énigme de cartes, 1 minute pour jouer';
 /** Sous le résultat (cases 1 à 24 : le concours compte chaque bonne réponse). */
-const LIGNE_CHANCE = 'Bonne réponse = 1 chance de gagner le jeu';
+const LIGNE_CHANCE = 'Case réussie = 1 chance de gagner un KYRAN';
 
 /**
  * Ce que fait chaque carte Pouvoir, en mots simples (pour toi, pour un rival). Le pouvoir, la
@@ -205,7 +205,7 @@ const POUVOIR_SIMPLE = {
   clairvoyance: { toi: 'tu regardes en secret la plus forte carte d’un rival.', rival: 'il regarde en secret la plus forte carte d’un rival.' },
   sceau: { toi: 'tu tires au hasard une carte d’un rival, qui doit la jouer tout de suite.', rival: 'il tire au hasard une carte d’un rival, qui doit la jouer tout de suite.' },
   benediction: { toi: 'un rival doit jouer sa plus petite carte.', rival: 'un rival, peut-être toi, doit jouer sa plus petite carte.' },
-  voile: { toi: 'tu peux échanger sa valeur avec une carte déjà posée par un rival.', rival: 'il peut échanger sa valeur avec une carte déjà posée par un rival.' }
+  voile: { toi: 'tu peux échanger sa valeur avec une carte déjà posée par un rival.', rival: 'il peut échanger sa valeur avec une carte déjà posée par un autre joueur, peut-être toi.' }
 };
 const SANS_EFFET = { last: ' Sans effet si elle est posée en dernier.', first: ' Sans effet si elle est posée en premier.' };
 

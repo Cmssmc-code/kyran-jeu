@@ -430,7 +430,26 @@ function init(root) {
     rendrePanneau();
     if (porte) ouvrirPorte(jour);
     if (porte && !calme()) panneau.classList.add('est-arrivee');
-    if (defiler && panneau.scrollIntoView) panneau.scrollIntoView({ behavior: calme() ? 'auto' : 'smooth', block: 'start' });
+    if (defiler) defilerVersCase();
+  }
+
+  /**
+   * Amène la case à l'écran : le haut de la case sous l'en-tête, et, si l'écran est trop court
+   * (téléphone), assez bas pour que les boutons de réponse ne passent pas sous la barre du bas.
+   * Défilement doux, immédiat si prefers-reduced-motion.
+   */
+  function defilerVersCase() {
+    if (typeof window.scrollTo !== 'function' || !panneau.getBoundingClientRect) return;
+    const entete = 68;
+    const barre = document.querySelector('.mobile-bottom-nav');
+    const basLibre = window.innerHeight - (barre && barre.getBoundingClientRect().top < window.innerHeight ? barre.offsetHeight : 0) - 10;
+    let cible = panneau.getBoundingClientRect().top - entete;
+    const choix = panneau.querySelector('.av-choix');
+    if (choix) {
+      const bas = choix.getBoundingClientRect().bottom - cible;
+      if (bas > basLibre) cible += bas - basLibre;
+    }
+    window.scrollTo({ top: Math.max(0, window.scrollY + cible), behavior: calme() ? 'auto' : 'smooth' });
   }
 
   /** Porte qui s'ouvre sur le défi (seulement au clic, jamais au chargement), en 0,5 s. */

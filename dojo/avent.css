@@ -711,26 +711,26 @@
 
 /* Téléphone : tout tient jusqu'aux boutons de réponse, sans défiler (390 x 844) */
 @media (max-width: 699px) {
-  .av-page .av-defi { padding: 0.7rem 0.65rem 1.1rem; scroll-margin-top: 68px; }
+  .av-page .av-defi { padding: 0.55rem 0.6rem 1.1rem; scroll-margin-top: 68px; }
   .av-accroche { margin-bottom: 0.3rem; font-size: 0.8rem; }
-  .av-page .av-titre { margin-bottom: 0.25rem; font-size: 1.15rem; }
-  .av-table-info { margin-bottom: 0.45rem; font-size: 0.85rem; }
-  .av-defi .av-regles { margin-bottom: 0.5rem; padding: 0.4rem 0.65rem 0.45rem; font-size: 0.82rem; line-height: 1.28; }
+  .av-page .av-titre { margin-bottom: 0.15rem; font-size: 1.08rem; }
+  .av-table-info { margin-bottom: 0.35rem; font-size: 0.85rem; }
+  .av-defi .av-regles { margin-bottom: 0.5rem; padding: 0.35rem 0.6rem 0.4rem; font-size: 0.8rem; line-height: 1.22; }
   .av-defi .av-regles-titre { margin: 0 0 0.1rem; font-size: 0.86rem; }
   .av-defi .av-regles li { margin: 0; }
   .av-page .av-main--toi, .av-page .av-autres .av-main { display: flex; align-items: center; gap: 0.5rem; }
-  .av-page .av-main--toi { padding: 0.4rem 0.5rem; }
+  .av-page .av-main--toi { padding: 0.3rem 0.5rem; }
   .av-page .av-main--toi .av-main-nom { flex: none; margin: 0; padding: 0.1rem 0.6rem; }
   .av-page .av-main--toi .av-cartes { flex: 1; flex-wrap: nowrap; gap: 0.3rem; }
-  .av-page .av-main--toi .av-carte { --w: 50px; }
-  .av-page .av-autres { flex-direction: column; align-items: stretch; gap: 0.3rem; margin-bottom: 0.55rem; }
-  .av-page .av-autres .av-main { margin: 0; padding: 0.2rem 0.5rem; }
+  .av-page .av-main--toi .av-carte { --w: 46px; }
+  .av-page .av-autres { flex-direction: column; align-items: stretch; gap: 0.2rem; margin-bottom: 0.45rem; }
+  .av-page .av-autres .av-main { margin: 0; padding: 0.1rem 0.5rem; }
   .av-page .av-autres .av-main-nom { flex: none; width: 4.8rem; margin: 0; text-align: left; }
   .av-page .av-autres .av-cartes { flex-wrap: nowrap; justify-content: flex-start; }
-  .av-page .av-autres .av-carte { --w: 27px; }
-  .av-page .av-consigne { font-size: 1.05rem; margin-bottom: 0.3rem; }
-  .av-speciales { margin-bottom: 0.35rem; padding: 0.3rem 0.6rem; font-size: 0.82rem; }
-  .av-reponse-titre { margin: 0.1rem 0 0.35rem; font-size: 1rem; }
+  .av-page .av-autres .av-carte { --w: 25px; }
+  .av-page .av-consigne { font-size: 1rem; margin-bottom: 0.25rem; }
+  .av-speciales { margin-bottom: 0.3rem; padding: 0.25rem 0.55rem; font-size: 0.8rem; line-height: 1.28; }
+  .av-reponse-titre { margin: 0 0 0.3rem; font-size: 1rem; }
   .av-page .av-rep { width: 50px; height: 50px; }
 }
 

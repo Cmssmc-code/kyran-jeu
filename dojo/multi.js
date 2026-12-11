@@ -2,7 +2,7 @@
 // n'affiche que la vue reçue (déjà filtrée côté serveur) et envoie des intentions (parier, jouer).
 // Aucune règle du jeu n'est calculée ici, sauf le pari interdit du dernier parieur (confort :
 // le serveur le refuse de toute façon). Bokonon et conseils : absents de la salle.
-const API = 'https://kyran-webhook-production.up.railway.app';
+const API = 'https://kyran-webhook.claude-trio-relais.workers.dev';
 const STRIPE = 'https://buy.stripe.com/eVqeVfaWz4k02yY1UqaEE00';
 const CARTES = '/dojo/img/cartes/';
 const CLE = 'kyran-salle';

@@ -892,7 +892,7 @@ if (typeof document !== 'undefined') whenParsed(initVideoFacades);
 // qu'aux statistiques.
 const FESTIVAL_KEY = 'kyranFestival';
 const MAIN_PROPRE_STRIPE_URL = 'https://buy.stripe.com/6oU00laWzg2IflK42yaEE01';
-const COMMANDE_API = 'https://kyran-webhook-production.up.railway.app/api/commande';
+const COMMANDE_API = 'https://kyran-webhook.claude-trio-relais.workers.dev/api/commande';
 // Attente maximale de /api/commande avant de basculer sur le lien de paiement Stripe de repli.
 const COMMANDE_DELAI_MS = 8000;
 
@@ -1156,7 +1156,7 @@ if (typeof document !== 'undefined') whenParsed(initPurchaseChoice);
 // avec la source, l'accord (case obligatoire) et les utm de la visite ; champ piège « site_web » caché pour
 // les robots. Avec festival-only, le bloc n'apparaît qu'aux visiteurs venus du QR (repère kyranFestival).
 // Événement GA4 : inscription_mail (paramètre source). Défini ici, après FESTIVAL_KEY (initialisé plus haut).
-const INSCRIPTION_API = 'https://kyran-webhook-production.up.railway.app/api/inscription';
+const INSCRIPTION_API = 'https://kyran-webhook.claude-trio-relais.workers.dev/api/inscription';
 const INSCRIPTION_SOURCES = ['festival-qr', 'avent', 'site', 'concours-noel'];
 const UTM_KEY = 'kyranUtm';
 const INSCRIPTION_ACCORD = "J'accepte de recevoir par mail la règle et les nouvelles de KYRAN (un mail par semaine au plus). Désinscription en un clic.";

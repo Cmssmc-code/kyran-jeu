@@ -1,7 +1,7 @@
 // Smoke des parties entre amis : 3 clients, une salle, lancement, vue sans fuite, flux temps réel, un coup.
 // Une seule salle et un seul coup : léger pour la production, à lancer jeu allumé (voir _notes/partie-test-25-11.md).
 // Usage : node scripts/smoke-salle.mjs [url]   (défaut : serveur Railway ; MULTI_ACTIF=1 requis côté serveur)
-const API = (process.argv[2] || 'https://kyran-webhook-production.up.railway.app').replace(/\/$/, '');
+const API = (process.argv[2] || 'https://kyran-webhook.claude-trio-relais.workers.dev').replace(/\/$/, '');
 const post = async (chemin, corps) => {
   const r = await fetch(API + chemin, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) });
   const data = await r.json().catch(() => ({}));

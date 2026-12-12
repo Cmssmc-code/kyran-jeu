@@ -6,6 +6,24 @@ Historique de l'ancienne routine santé (jusqu'au 2026-10-21) : [`suivi-sante.md
 
 ---
 
+## 2026-12-12 — passage planifié (04:10 UTC)
+
+État : 🟠 synchronisation Instagram · 🟢 site et paiement · 🟢 serveur et incidents · 🟢 workflows, code et veille.
+Pas de passage les 10 et 11/12 (consignes arrivées avec celle du 12/12) : 72 h couvertes. Rapport e-mail **envoyé**
+(Instagram, rappel du tirage). Rapport complet : [`docs/rapports/surveillance/2026-12-12.md`](../docs/rapports/surveillance/2026-12-12.md).
+
+| Domaine | État | Constat (preuve) |
+|---|---|---|
+| Instagram | bloqué | checkpoint du compte demandé par Instagram, en échec depuis le 10/12 |
+| Serveur | réparé | texte des mails modifié sans `VERSION` → 1.18.1 (PR #478), en ligne |
+| Achat | OK | Stripe : 9,99 € + 2,99 € = 12,98 € |
+| Site | OK | 76 URL × 1280/390 px sans erreur ; 577 liens |
+| Serveur | OK | 615 requêtes en 73 h, 1 × 503 `/salle/statut` (voulu) ; aucune vente |
+| Incidents | 0 | aucun en attente |
+| Versions | 2 mises à jour | `@anthropic-ai/sdk` 1.20.0, wrangler 4.173.1, `compatibility_date` 2026-12-12 |
+
+Points ouverts : checkpoint Instagram ; avant le 14/12, export du concours sans joueur marqué `equipe` à tort.
+
 ## 2026-12-09 — passage planifié (04:07 UTC)
 
 État : 🟢 site et paiement · 🟢 serveur et incidents · 🟢 workflows, code et veille. Pas de passage le 08/12 (consigne

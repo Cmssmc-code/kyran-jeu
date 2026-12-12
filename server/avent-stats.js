@@ -6,6 +6,7 @@
  */
 import fs from 'fs';
 import path from 'path';
+import { lireFichier, ecrireFichier } from './storage.js';
 import { dateParis } from './avent-chances.js';
 
 export const TYPES_STAT = Object.freeze(['vue', 'reussie', 'ratee']);
@@ -24,7 +25,7 @@ export function createAventStats({ file = null } = {}) {
   let writing = Promise.resolve();
   if (file) {
     try {
-      const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+      const raw = JSON.parse(lireFichier(file));
       if (raw && raw.jours && typeof raw.jours === 'object') jours = raw.jours;
     } catch (err) {
       if (err.code !== 'ENOENT') console.error('[Avent] Compteur illisible, repart à zéro :', err.message);
@@ -36,10 +37,7 @@ export function createAventStats({ file = null } = {}) {
     const snapshot = JSON.stringify({ jours });
     writing = writing.then(async () => {
       try {
-        await fs.promises.mkdir(path.dirname(file), { recursive: true });
-        const tmp = `${file}.${process.pid}.tmp`;
-        await fs.promises.writeFile(tmp, snapshot, 'utf8');
-        await fs.promises.rename(tmp, file);
+        await ecrireFichier(file, snapshot);
       } catch (err) {
         console.error('[Avent] Écriture du compteur impossible :', err.message);
       }

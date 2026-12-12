@@ -10,10 +10,12 @@
  *     Prioritaire : Railway bloque le SMTP sortant hors offre Pro ;
  *  2. sinon SMTP si SMTP_PASSWORD (ou OVH_SMTP_PASSWORD) est défini : boîte OVH ssl0.ovh.net pour
  *     @kyran-jeu.fr, smtp.gmail.com (mot de passe d'application) pour kyran.jeu@gmail.com.
+ *
+ * Sous Cloudflare (KYRAN_RUNTIME=cloudflare) : Resend seulement. Le SMTP n'y est jamais choisi et les
+ * modules net/tls ne sont chargés (import dynamique) qu'au premier envoi SMTP, donc jamais.
  */
-import net from 'net';
-import tls from 'tls';
 import crypto from 'crypto';
+import { adresseOmbre, journalOmbre } from './ombre.js';
 
 export const DEFAULT_SENDER = 'contact@kyran-jeu.fr';
 const GMAIL_SENDER = 'kyran.jeu@gmail.com';
@@ -88,12 +90,11 @@ export function buildMimeMessage({ fromName, from, to, replyTo, subject, text, h
  * Client SMTP minimal (AUTH LOGIN), sans dépendance. `secure: false` (TCP en clair) ne sert
  * qu'aux tests locaux.
  */
-export function smtpSend({ host, port = 465, secure = true, user, pass, from, to, message, timeoutMs = 10000 }) {
+export async function smtpSend({ host, port = 465, secure = true, user, pass, from, to, message, timeoutMs = 10000 }) {
+  for (const a of [from, ...to]) assertAddress(a);
+  const reseau = secure ? (await import('node:tls')).default : (await import('node:net')).default;
   return new Promise((resolve, reject) => {
-    for (const a of [from, ...to]) assertAddress(a);
-    const socket = secure
-      ? tls.connect({ host, port, servername: host })
-      : net.connect({ host, port });
+    const socket = reseau.connect(secure ? { host, port, servername: host } : { host, port });
     socket.setEncoding('utf8');
     socket.setTimeout(timeoutMs, () => fail(new Error('SMTP : délai dépassé')));
 
@@ -152,8 +153,11 @@ export function createMailer(env = process.env) {
   const sender = resolveSender(env.SENDER_EMAIL);
   const senderName = env.SENDER_NAME || 'KYRAN';
   const replyTo = env.REPLY_TO_EMAIL || DEFAULT_SENDER;
-  const smtpPass = env.SMTP_PASSWORD || env.OVH_SMTP_PASSWORD || '';
+  // Sous Cloudflare, pas de SMTP : seul Resend (fetch) est possible.
+  const smtpPermis = env.KYRAN_RUNTIME !== 'cloudflare';
+  const smtpPass = smtpPermis ? env.SMTP_PASSWORD || env.OVH_SMTP_PASSWORD || '' : '';
   const resendKey = env.RESEND_API_KEY || '';
+  const ombre = adresseOmbre(env);
   const forced = ['resend', 'smtp'].includes(env.EMAIL_TRANSPORT) ? env.EMAIL_TRANSPORT : '';
   const transport = forced === 'smtp' && smtpPass ? 'smtp'
     : forced === 'resend' && resendKey ? 'resend'
@@ -192,7 +196,17 @@ export function createMailer(env = process.env) {
   }
 
   async function sendEmail({ to, subject, html, text }) {
-    const recipients = Array.isArray(to) ? to : [to];
+    let recipients = Array.isArray(to) ? to : [to];
+    if (ombre) {
+      // Mode ombre : une seule adresse, objet marqué, vrais destinataires rappelés en tête.
+      const prevus = recipients.join(', ');
+      journalOmbre('mail détourné', { destinataires: recipients.length, objet: subject });
+      recipients = [ombre];
+      subject = `[OMBRE] ${subject}`;
+      const note = `Mode ombre : ce mail aurait été envoyé à ${prevus}.`;
+      html = html ? `<p style="color:#888;font-size:12px">${note.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])}</p>${html}` : html;
+      text = text ? `${note}\n\n${text}` : text;
+    }
     if (transport === 'none') {
       console.warn('⚠️ Ni SMTP_PASSWORD ni RESEND_API_KEY : simulation envoi à :', recipients);
       return { simulated: true };
@@ -205,5 +219,5 @@ export function createMailer(env = process.env) {
     return result;
   }
 
-  return { sendEmail, sender, senderName, replyTo, transport };
+  return { sendEmail, sender, senderName, replyTo, transport, ombre };
 }

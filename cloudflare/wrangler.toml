@@ -1,0 +1,49 @@
+# Worker « kyran-webhook » : portage du serveur Node (server/, aujourd'hui sur Railway).
+# Un seul Durable Object (KyranEtat, nom « kyran ») garde les six fichiers de données.
+# Aucun KV, R2, D1, Workers AI, AI Gateway, route ni domaine : adresse kyran-webhook.<compte>.workers.dev.
+name = "kyran-webhook"
+main = "worker.js"
+compatibility_date = "2026-12-09"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[[durable_objects.bindings]]
+name = "KYRAN_ETAT"
+class_name = "KyranEtat"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["KyranEtat"]
+
+[observability]
+enabled = true
+
+# Variables non sensibles
+[vars]
+SENDER_EMAIL = "contact@kyran-jeu.fr"
+SENDER_NAME = "KYRAN"
+REPLY_TO_EMAIL = "contact@kyran-jeu.fr"
+ALLOWED_ORIGINS = "https://kyran-jeu.fr,https://www.kyran-jeu.fr"
+# Salles en direct coupées (comme sur Railway le 11/12/2026 : /salle/statut répond {"actif":false}).
+MULTI_ACTIF = "0"
+# Dossier virtuel des fichiers de données (clés du Durable Object, aucun disque).
+DATA_DIR = "/kyran-donnees"
+
+# Secrets : jamais dans ce fichier. Depuis ce dossier, un par un :
+#   npx wrangler secret put STRIPE_WEBHOOK_SECRET      (celui du point de terminaison Stripe du Worker)
+#   npx wrangler secret put STRIPE_SECRET_KEY          (clé restreinte Checkout Sessions, compte KYRAN)
+#   npx wrangler secret put ADMIN_SECRET               (32 caractères min. ; /api/*, /admin/export, /admin/import)
+#   npx wrangler secret put RESEND_API_KEY             (seul transport de mail sous Cloudflare)
+#   npx wrangler secret put BREVO_API_KEY
+#   npx wrangler secret put BREVO_LIST_ID
+#   npx wrangler secret put ADMIN_NOTIFICATION_EMAILS
+#   npx wrangler secret put AUTO_HEAL_REPORT_EMAILS
+#   npx wrangler secret put SUR_PLACE_ALERT_EMAILS
+#   npx wrangler secret put REVIEW_UNSUB_SECRET        (OBLIGATOIRE : valeur de REVIEW_UNSUB_SECRET sur Railway,
+#   npx wrangler secret put INSCRIPTION_SECRET          à défaut celle du STRIPE_WEBHOOK_SECRET de Railway ; sinon les
+#                                                       liens de désinscription déjà envoyés ne marchent plus)
+# Facultatifs, à recopier s'ils sont posés sur Railway : CRON_SECRET, PUBLIC_BASE_URL (adresse des liens de
+# désinscription des mails : laisser l'adresse Railway par défaut pendant l'ombre).
+# SMTP_PASSWORD n'est pas repris : le SMTP n'est jamais utilisé sous Cloudflare.
+# Mode ombre : SHADOW_MAIL_TO (secret ou variable) = une adresse. Tous les mails y partent avec « [OMBRE] » en
+# tête d'objet ; aucune écriture chez Brevo ni Stripe (journal « [OMBRE] aurait fait »). Retirer pour la bascule.

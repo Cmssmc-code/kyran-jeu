@@ -22,6 +22,7 @@
  */
 import fs from 'fs';
 import path from 'path';
+import { lireFichier, ecrireFichierSync } from './storage.js';
 import crypto from 'crypto';
 
 export const DAY_MS = 24 * 60 * 60 * 1000;
@@ -61,7 +62,7 @@ export function createReviewQueue({ file = null, secret = '', dayMs = DAY_MS } =
   let state = { orders: {}, unsubscribed: {}, stats: {} };
   if (file) {
     try {
-      const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+      const raw = JSON.parse(lireFichier(file));
       state = { orders: raw.orders || {}, unsubscribed: raw.unsubscribed || {}, stats: raw.stats || {} };
     } catch (err) {
       if (err.code !== 'ENOENT') console.error('[Suivi] Fichier des demandes illisible, repart à vide :', err.message);
@@ -88,10 +89,7 @@ export function createReviewQueue({ file = null, secret = '', dayMs = DAY_MS } =
   function persist() {
     if (!file) return;
     try {
-      fs.mkdirSync(path.dirname(file), { recursive: true });
-      const tmp = `${file}.${process.pid}.tmp`;
-      fs.writeFileSync(tmp, JSON.stringify(state), 'utf8');
-      fs.renameSync(tmp, file);
+      ecrireFichierSync(file, JSON.stringify(state));
     } catch (err) {
       console.error('[Suivi] Écriture du fichier des demandes impossible :', err.message);
     }

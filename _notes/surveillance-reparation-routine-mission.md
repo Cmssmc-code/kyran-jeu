@@ -394,6 +394,11 @@ ligne, pas d'image, tableaux simples), sans secret ni donnée personnelle. Conte
 6. **Veille** avec sources (liens).
 7. **Comparaison avec la veille** (nouveau, résolu, toujours ouvert).
 
+**Liens (2026-12-12)** : toute adresse web du rapport (e-mail et `.md`) est écrite en entier avec `https://`, en lien
+`<a href="https://…">`. Jamais un nom de site nu (`www.instagram.com`, `instagram.com`), y compris dans une erreur
+recopiée : Gmail le transforme en lien `http://` (rapport du 12/12 : `http://www.instagram.com` et
+`http://instagram.com`). Avant l'envoi, chercher `http://` et les domaines nus dans le HTML et les corriger.
+
 **Envoi** (seulement si une condition ci-dessus est vraie ; dans cet ordre ; la voie utilisée est **dite dans le rapport et le journal**) :
 
 1. **Serveur KYRAN** (seule voie, garde-fou C.11 ; Resend et Gmail demandent une validation que personne ne donne) : route

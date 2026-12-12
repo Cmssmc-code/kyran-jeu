@@ -39,7 +39,7 @@ if (!to) {
 async function send() {
   console.log(`🚀 Déclenchement de l'email d'expédition pour ${to} (Suivi: ${trackingNumber || 'aucun'})...`);
 
-  const serverUrl = process.env.KYRAN_WEBHOOK_URL || 'https://kyran-webhook-production.up.railway.app';
+  const serverUrl = process.env.KYRAN_WEBHOOK_URL || 'https://kyran-webhook.claude-trio-relais.workers.dev';
   const secret = process.env.ADMIN_SECRET || env.ADMIN_SECRET;
   if (!secret) {
     throw new Error('ADMIN_SECRET manquant : définissez-le dans .env ou dans l\'environnement (valeur visible dans les variables Railway).');

@@ -3,7 +3,7 @@
   'use strict';
 
   var currentMode = 'custom';
-  var API_URL = 'https://kyran-webhook-production.up.railway.app';
+  var API_URL = 'https://kyran-webhook.claude-trio-relais.workers.dev';
 
   function setMode(mode) {
     currentMode = mode;

@@ -7,7 +7,7 @@
  */
 (function () {
   'use strict';
-  var ENDPOINT = 'https://kyran-webhook-production.up.railway.app/api/client-error';
+  var ENDPOINT = 'https://kyran-webhook.claude-trio-relais.workers.dev/api/client-error';
   var MAX_REPORTS = 5;
   var host = location.hostname;
   // Uniquement en production : pas de bruit depuis un serveur local ou un aperçu.

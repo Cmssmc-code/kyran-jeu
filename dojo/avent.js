@@ -302,7 +302,7 @@ const utmVisite = (() => {
 /** Compteur anonyme (totaux par jour côté serveur, sans cookie ni identifiant). Ne bloque jamais la page. */
 function compter(type) {
   try {
-    fetch('https://kyran-webhook-production.up.railway.app/api/avent/stat', {
+    fetch('https://kyran-webhook.claude-trio-relais.workers.dev/api/avent/stat', {
       method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(avecSource({ type }))
     }).catch(() => {});
   } catch (e) { /* fetch indisponible */ }
@@ -726,7 +726,7 @@ function init(root) {
 // TikTok (image dessinée sur l'appareil, pseudo déclaré) compte +1 chance par jour une fois vérifiée
 // (toutes les 12 h environ, routes admin /api/avent/a-verifier et /api/avent/verifier).
 const COMPTE_STORY = '@kyran.jeu';
-const API_CONCOURS = 'https://kyran-webhook-production.up.railway.app/api/avent/';
+const API_CONCOURS = 'https://kyran-webhook.claude-trio-relais.workers.dev/api/avent/';
 const CLE_MAIL = 'kyran-avent-mail';
 
 async function appelConcours(route, corps) {
@@ -740,7 +740,7 @@ async function appelConcours(route, corps) {
 
 // Nouvelles de KYRAN : inscription séparée du concours, seulement si la case facultative est cochée.
 // Ne bloque jamais la participation (échec silencieux).
-const API_INSCRIPTION = 'https://kyran-webhook-production.up.railway.app/api/inscription';
+const API_INSCRIPTION = 'https://kyran-webhook.claude-trio-relais.workers.dev/api/inscription';
 function inscrireNouvelles(email, siteWeb) {
   try {
     fetch(API_INSCRIPTION, {
